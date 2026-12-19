@@ -344,6 +344,20 @@ input[type=range]{accent-color:var(--brand);cursor:pointer}
 
 <div class="toast" id="toast"></div>
 
+<div id="sync-overlay" class="modal-overlay hidden" onclick="if(event.target===this)closeSyncPanel()">
+  <div class="copy-week-modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">🔄 Sincronització</div>
+    <div class="modal-sub" id="sync-summary">—</div>
+    <div id="sync-detail" style="font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.5"></div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="closeSyncPanel()">Tancar</button>
+      <button class="btn btn-cancel" id="sync-discard-btn" onclick="discardSyncErrors()">Descartar errors</button>
+      <button class="btn btn-save" onclick="retrySync()">Reintentar</button>
+    </div>
+  </div>
+</div>
+
 <div class="topbar" id="topbar">
   <div style="display:flex;align-items:center">
     <div class="club-badge" id="club-badge">CHT</div>
@@ -351,7 +365,7 @@ input[type=range]{accent-color:var(--brand);cursor:pointer}
       <div class="topbar-title" id="club-name-lbl">Handbol Terrassa</div>
       <div class="topbar-sub">
         <span id="db-dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#aaa;flex-shrink:0"></span>
-        <span id="db-status">Connectant...</span><span id="pend-badge" class="hidden" style="margin-left:6px;background:#fbbf24;color:#422006;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700"></span>
+        <span id="db-status">Connectant...</span><button id="pend-badge" class="hidden" onclick="openSyncPanel()" title="Estat de sincronització" style="margin-left:6px;background:#fbbf24;color:#422006;border:none;cursor:pointer;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:700"></button>
         <button class="refresh-btn" id="refresh-btn" onclick="manualRefresh()">↻</button>
       </div>
     </div>
@@ -385,7 +399,7 @@ input[type=range]{accent-color:var(--brand);cursor:pointer}
       </div>
     </div>
     <div id="sel-toolbar" class="hidden"><div class="sel-toolbar"><span id="sel-count-lbl">0 sessions seleccionades</span><button onclick="copySelSessions()">📋 Copiar</button><button onclick="clearSelSessions()">🗑️ Esborrar</button><button onclick="toggleSelMode()" class="confirm">✓ Fet</button></div></div>
-    <div id="paste-toolbar" class="hidden"><div class="sel-toolbar" style="background:#047857"><span id="paste-count-lbl">Sessions copiades — clica destí</span><button onclick="cancelPaste()" class="confirm" style="background:#fff;color:#047857">Cancel·lar</button></div></div>
+    <div id="paste-toolbar" class="hidden"><div class="sel-toolbar" style="background:#047857"><span id="paste-count-lbl">Sessions copiades — toca el destí</span><button onclick="cancelPaste()" class="confirm" style="background:#fff;color:#047857">Cancel·lar</button></div></div>
     <div class="stats-row">
       <div class="stat"><div class="stat-v" id="sv1">0</div><div class="stat-l">Programades</div></div>
       <div class="stat"><div class="stat-v" id="sv2">0</div><div class="stat-l">Completades</div></div>
@@ -591,6 +605,7 @@ input[type=range]{accent-color:var(--brand);cursor:pointer}
     <label style="display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12px;color:var(--text2);font-weight:700;cursor:pointer">
       <input type="checkbox" id="copy-overwrite" style="width:18px;height:18px;accent-color:var(--brand)">Sobreescriure sessions existents
     </label>
+    <div style="font-size:11px;color:var(--text2);margin:-8px 0 14px">Les sessions copiades neixen sense feedback. Si se sobreescriu una cel·la amb feedback, es demanarà confirmació i aquell feedback s'eliminarà.</div>
     <div class="modal-actions">
       <button class="btn btn-cancel" onclick="closeCopyWeekModal()">Cancel·lar</button>
       <button class="btn btn-save" onclick="doCopyWeek()">Copiar</button>
@@ -1032,20 +1047,39 @@ function changeEntWeek(d){ST.entWeekOff+=d;ST.entDay=null;updateEntLabel();ST.ex
 function openCopyWeekModal(){ST.copyTargetOff=ST.weekOff+1;document.getElementById('copy-target-lbl').textContent=wLabel(ST.copyTargetOff);document.getElementById('copy-week-overlay').classList.remove('hidden');}
 function closeCopyWeekModal(){document.getElementById('copy-week-overlay').classList.add('hidden');}
 function changeCopyTarget(d){ST.copyTargetOff+=d;document.getElementById('copy-target-lbl').textContent=wLabel(ST.copyTargetOff);}
+function confirmOverwriteFeedback(keys){
+  const uniq=[...new Set(keys)];const n=uniq.filter(k=>gF(k)).length;
+  if(!n)return true;
+  return confirm(`⚠️ ${n} cel·la${n>1?'es tenen':' té'} feedback de l'entrenador. En sobreescriure, aquell feedback s'eliminarà perquè la sessió nova neixi sense valorar. Continuar?`);
+}
 async function doCopyWeek(){
   const srcWo=ST.weekOff;const dstWo=ST.copyTargetOff;if(srcWo===dstWo){toast('⚠️ La setmana destí ha de ser diferent');return;}
   const scope=document.getElementById('copy-scope').value;const overwrite=document.getElementById('copy-overwrite').checked;
-  const cats=scope==='cat'?[currentCat()]:getCats();let count=0;const promises=[];
-  cats.forEach(cat=>{(cat.equips||[]).forEach(eq=>{for(let di=0;di<7;di++){const srcKey=sk(cat.name,eq.n,di,srcWo);const dstKey=sk(cat.name,eq.n,di,dstWo);const srcData=gS(srcKey);if(!srcData)continue;if(!overwrite&&gS(dstKey))continue;DB.sessions[fk(dstKey)]={...srcData};count++;promises.push(fbSet('/sessions/'+fk(dstKey),srcData));}});});
-  const results=await Promise.allSettled(promises);const failed=results.filter(r=>r.status==='rejected').length;closeCopyWeekModal();renderPlanner();toast(failed>0?`⚠️ ${count-failed}/${count} copiades, ${failed} han fallat`:`✅ ${count} sessions copiades`);
+  const cats=scope==='cat'?[currentCat()]:getCats();const ops=[];
+  cats.forEach(cat=>{(cat.equips||[]).forEach(eq=>{for(let di=0;di<7;di++){const srcKey=sk(cat.name,eq.n,di,srcWo);const dstKey=sk(cat.name,eq.n,di,dstWo);const srcData=gS(srcKey);if(!srcData)continue;if(!overwrite&&gS(dstKey))continue;ops.push({dstKey,srcData});}});});
+  if(!ops.length){toast('⚠️ Cap sessió per copiar');return;}
+  if(!confirmOverwriteFeedback(ops.map(o=>o.dstKey)))return;
+  const promises=[];
+  ops.forEach(({dstKey,srcData})=>{DB.sessions[fk(dstKey)]={...srcData};delete DB.feedbacks[fk(dstKey)];promises.push(fbSet('/sessions/'+fk(dstKey),srcData));promises.push(fbDel('/feedbacks/'+fk(dstKey)));});
+  await Promise.allSettled(promises);closeCopyWeekModal();renderPlanner();
+  toast(syncPendingCount()>0?`💾 ${ops.length} sessions copiades en aquest dispositiu (pendent de sincronitzar)`:`✅ ${ops.length} sessions copiades i sincronitzades`);
 }
 
 function toggleSelMode(){ST.selMode=!ST.selMode;ST.selCells=[];ST.pasteMode=false;document.getElementById('sel-mode-btn').className='sel-mode-btn'+(ST.selMode?' active':'');document.getElementById('sel-toolbar').classList.toggle('hidden',!ST.selMode);document.getElementById('paste-toolbar').classList.add('hidden');renderPlanner();}
 function toggleCellSel(catName,team,di,wo){const key=sk(catName,team,di,wo);const idx=ST.selCells.findIndex(c=>c.key===key);if(idx>=0)ST.selCells.splice(idx,1);else ST.selCells.push({catName,team,di,wo,key});document.getElementById('sel-count-lbl').textContent=`${ST.selCells.length} sessions seleccionades`;renderPlanner();}
-function copySelSessions(){if(!ST.selCells.length){toast('⚠️ Selecciona almenys una sessió');return;}ST.clipboard=ST.selCells.map(c=>({...c,data:{...gS(c.key)}})).filter(c=>c.data&&c.data.tipo);if(!ST.clipboard.length){toast('⚠️ Les cel·les no tenen sessió');return;}ST.pasteMode=true;ST.selMode=false;ST.selCells=[];document.getElementById('sel-toolbar').classList.add('hidden');document.getElementById('paste-toolbar').classList.remove('hidden');document.getElementById('sel-mode-btn').className='sel-mode-btn';renderPlanner();toast('📋 Clica la cel·la destí');}
+function copySelSessions(){if(!ST.selCells.length){toast('⚠️ Selecciona almenys una sessió');return;}ST.clipboard=ST.selCells.map(c=>({...c,data:{...gS(c.key)}})).filter(c=>c.data&&c.data.tipo);if(!ST.clipboard.length){toast('⚠️ Les cel·les no tenen sessió');return;}ST.pasteMode=true;ST.selMode=false;ST.selCells=[];document.getElementById('sel-toolbar').classList.add('hidden');document.getElementById('paste-toolbar').classList.remove('hidden');document.getElementById('sel-mode-btn').className='sel-mode-btn';renderPlanner();toast('📋 Toca la cel·la destí');}
 function cancelPaste(){ST.pasteMode=false;ST.clipboard=[];document.getElementById('paste-toolbar').classList.add('hidden');renderPlanner();}
-async function pasteFromClipboard(catName,team,di,wo){if(!ST.clipboard.length)return;const firstDi=ST.clipboard[0].di;const diDelta=di-firstDi;const promises=[];let count=0;ST.clipboard.forEach(c=>{const newDi=(c.di+diDelta+7)%7;const newKey=sk(catName,team,newDi,wo);DB.sessions[fk(newKey)]={...c.data};count++;promises.push(fbSet('/sessions/'+fk(newKey),c.data));});const results=await Promise.allSettled(promises);const failed=results.filter(r=>r.status==='rejected').length;cancelPaste();renderPlanner();toast(failed>0?`⚠️ ${count-failed}/${count} enganxades, ${failed} han fallat`:`✅ ${count} sessions enganxades`);}
-async function clearSelSessions(){if(!ST.selCells.length){toast('⚠️ Selecciona sessions primer');return;}if(!confirm(`Eliminar ${ST.selCells.length} sessions?`))return;const promises=[];ST.selCells.forEach(c=>{delete DB.sessions[fk(c.key)];delete DB.feedbacks[fk(c.key)];promises.push(fbDel('/sessions/'+fk(c.key)));promises.push(fbDel('/feedbacks/'+fk(c.key)));});ST.selCells=[];const results=await Promise.allSettled(promises);const failed=results.filter(r=>r.status==='rejected').length;document.getElementById('sel-count-lbl').textContent='0 sessions seleccionades';renderPlanner();toast(failed>0?`⚠️ Eliminades amb ${failed} errors, revisa la connexió`:'🗑️ Sessions eliminades');}
+async function pasteFromClipboard(catName,team,di,wo){
+  if(!ST.clipboard.length)return;const firstDi=ST.clipboard[0].di;const diDelta=di-firstDi;const byKey=new Map();
+  ST.clipboard.forEach(c=>{const newDi=(c.di+diDelta+7)%7;const newKey=sk(catName,team,newDi,wo);byKey.set(newKey,c.data);});
+  const ops=[...byKey.entries()].map(([dstKey,data])=>({dstKey,data}));
+  if(!confirmOverwriteFeedback(ops.map(o=>o.dstKey)))return;
+  const promises=[];
+  ops.forEach(({dstKey,data})=>{DB.sessions[fk(dstKey)]={...data};delete DB.feedbacks[fk(dstKey)];promises.push(fbSet('/sessions/'+fk(dstKey),data));promises.push(fbDel('/feedbacks/'+fk(dstKey)));});
+  await Promise.allSettled(promises);cancelPaste();renderPlanner();
+  toast(syncPendingCount()>0?`💾 ${ops.length} sessions enganxades en aquest dispositiu (pendent de sincronitzar)`:`✅ ${ops.length} sessions enganxades i sincronitzades`);
+}
+async function clearSelSessions(){if(!ST.selCells.length){toast('⚠️ Selecciona sessions primer');return;}if(!confirm(`Eliminar ${ST.selCells.length} sessions?`))return;const promises=[];ST.selCells.forEach(c=>{delete DB.sessions[fk(c.key)];delete DB.feedbacks[fk(c.key)];promises.push(fbDel('/sessions/'+fk(c.key)));promises.push(fbDel('/feedbacks/'+fk(c.key)));});ST.selCells=[];const results=await Promise.allSettled(promises);const failed=results.filter(r=>r.status==='rejected').length;document.getElementById('sel-count-lbl').textContent='0 sessions seleccionades';renderPlanner();toast(syncPendingCount()>0?'🗑️ Sessions eliminades en aquest dispositiu (pendent de sincronitzar)':'🗑️ Sessions eliminades i sincronitzades');}
 
 function onDragStart(e,catName,team,di,wo){ST.dragSrc={catName,team,di,wo};e.dataTransfer.effectAllowed='move';e.currentTarget.closest('.scell').classList.add('dragging-source');}
 function onDragEnd(){document.querySelectorAll('.scell').forEach(c=>{c.classList.remove('dragging-source','drag-over');});ST.dragSrc=null;}
@@ -1056,9 +1090,16 @@ async function onDrop(e,catName,team,di,wo){
   const src=ST.dragSrc;if(src.catName===catName&&src.team===team&&src.di===di&&src.wo===wo)return;
   const srcKey=sk(src.catName,src.team,src.di,src.wo);const dstKey=sk(catName,team,di,wo);
   const srcData=gS(srcKey);if(!srcData)return;const dstData=gS(dstKey);
+  const srcFb=gF(srcKey);const dstFb=gF(dstKey);
   DB.sessions[fk(dstKey)]={...srcData};if(dstData)DB.sessions[fk(srcKey)]={...dstData};else delete DB.sessions[fk(srcKey)];
-  renderPlanner();toast('↔️ Sessió moguda');
-  try{await fbSet('/sessions/'+fk(dstKey),srcData);if(dstData)await fbSet('/sessions/'+fk(srcKey),dstData);else await fbDel('/sessions/'+fk(srcKey));}catch(ex){dbg('DROP ERR: '+ex.message);}
+  if(srcFb)DB.feedbacks[fk(dstKey)]={...srcFb};else delete DB.feedbacks[fk(dstKey)];
+  if(dstData&&dstFb)DB.feedbacks[fk(srcKey)]={...dstFb};else delete DB.feedbacks[fk(srcKey)];
+  renderPlanner();
+  const writes=[fbSet('/sessions/'+fk(dstKey),srcData),srcFb?fbSet('/feedbacks/'+fk(dstKey),srcFb):fbDel('/feedbacks/'+fk(dstKey))];
+  if(dstData){writes.push(fbSet('/sessions/'+fk(srcKey),dstData));writes.push(dstFb?fbSet('/feedbacks/'+fk(srcKey),dstFb):fbDel('/feedbacks/'+fk(srcKey)));}
+  else{writes.push(fbDel('/sessions/'+fk(srcKey)));writes.push(fbDel('/feedbacks/'+fk(srcKey)));}
+  await Promise.allSettled(writes);
+  toast(syncPendingCount()>0?'↔️ Sessió moguda en aquest dispositiu (pendent de sincronitzar)':'↔️ Sessió moguda i sincronitzada');
 }
 
 function setExpTab(t){ST.expTab=t;['resum','partits','feedback'].forEach(x=>{document.getElementById('etab-'+x).className='exp-tab'+(x===t?' active':'');document.getElementById('epanel-'+x).classList.toggle('hidden',x!==t);});renderActiveExport();}
@@ -1107,8 +1148,8 @@ async function doSaveSession(){
   if(!ST.carga){toast('⚠️ Selecciona la càrrega');return;}let data;
   if(ST.modalTab==='libre'){const titol=document.getElementById('m-libre-titol').value.trim();const desc=document.getElementById('m-libre-desc').value.trim();if(!titol){toast('⚠️ Escriu un títol');return;}data={tipo:titol,carga:ST.carga,nota:document.getElementById('m-nota').value||'',esLliure:true,desc};if(document.getElementById('m-libre-save-bib').checked)saveLibreToLibrary(titol,desc);}
   else{const tipo=document.getElementById('m-tipo').value;if(!tipo){toast('⚠️ Selecciona el tipus');return;}data={tipo,carga:ST.carga,nota:document.getElementById('m-nota').value||''};}
-  const key=ST.modal.key;DB.sessions[fk(key)]=data;closeModal();renderPlanner();toast('✅ Sessió guardada');
-  try{await fbSet('/sessions/'+fk(key),data);}catch(e){toast('⚠️ Guardat localment.');}
+  const key=ST.modal.key;const prev=gS(key);if(prev&&gF(key)&&(prev.tipo!==data.tipo||prev.carga!==data.carga)){if(!confirm('⚠️ Aquesta sessió ja té feedback de l\'entrenador i estàs canviant el tipus o la càrrega. El feedback es conservarà. Continuar?'))return;}
+  DB.sessions[fk(key)]=data;closeModal();renderPlanner();await fbSet('/sessions/'+fk(key),data);toast(savedSyncText('Sessió',true));
 }
 async function doDelSession(){const key=ST.modal.key;if(!confirm(gF(key)?'Aquesta sessió té feedback de l\'entrenador i també s\'esborrarà. Continuar?':'Eliminar la sessió?'))return;delete DB.sessions[fk(key)];delete DB.feedbacks[fk(key)];closeModal();renderPlanner();toast('🗑️ Sessió eliminada');try{await fbDel('/sessions/'+fk(key));await fbDel('/feedbacks/'+fk(key));}catch(e){dbg('DEL ERR: '+e.message);}}
 
@@ -1220,7 +1261,7 @@ function renderPlanner(){
       else if(s){
         const sd=fb?{ok:'✓',parcial:'~',no:'✗'}[fb.status]||'':'';const cls=sesCls(s);const short=s.tipo.length>9?s.tipo.slice(0,9)+'…':s.tipo;
         const rpeStr=fb?.rpe?` R:${fb.rpe}`:'';const rpeCol=fb?.rpe?rpeColor(fb.rpe):'';
-        html+=`<div class="spill ${cls}" ${dragAttrs} onclick="event.stopPropagation()" ondblclick="openModal('${esc(cat.name)}','${esc(eq.n)}',${di},${wo})">${short}${sd?' '+sd:''}${fb?.rpe?`<span style="color:${rpeCol};font-weight:900"> ${fb.rpe}</span>`:''}
+        html+=`<div class="spill ${cls}" ${dragAttrs}>${short}${sd?' '+sd:''}${fb?.rpe?`<span style="color:${rpeCol};font-weight:900"> ${fb.rpe}</span>`:''}
 <div class="cbar-wrap"><div class="cbar-fill" style="width:${CV[s.carga]*25}%;background:${CC[s.carga]}"></div></div></div>`;
       }else html+=`<span class="add-icon">+</span>`;
       html+='</div>';
@@ -1381,8 +1422,8 @@ function renderEntContent(){
 
 async function saveFbField(catName,team,di,wo,field,value){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const statusMissing=!prev.status;const data={...prev,[field]:value};if(!data.status)data.status='ok';DB.feedbacks[fk(key)]=data;try{await fbSet('/feedbacks/'+fk(key)+'/'+field,value);if(statusMissing&&field!=='status')await fbSet('/feedbacks/'+fk(key)+'/status','ok');}catch(e){dbg('saveFbField ERR: '+e.message);}}
 async function togglePartit(catName,team,di,wo){const key=sk(catName,team,di,wo);const current=gP(key);if(current){delete DB.partits[fk(key)];toast('Partit eliminat');}else{DB.partits[fk(key)]=true;toast('🤾 Partit marcat!');}renderEntContent();if(ST.mode==='victor')renderPlanner();try{if(current)await fbDel('/partits/'+fk(key));else await fbSet('/partits/'+fk(key),true);}catch(e){dbg('togglePartit ERR: '+e.message);}}
-async function setFb(catName,team,di,wo,status){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const data={...prev,status};DB.feedbacks[fk(key)]=data;renderEntContent();toast('✅ Feedback guardat');try{await fbSet('/feedbacks/'+fk(key)+'/status',status);}catch(e){dbg('setFb ERR: '+e.message);}}
-async function saveFbNote(catName,team,di,wo,silent){const key=sk(catName,team,di,wo);const el=document.getElementById('fbn-'+fk(key));const prev=gF(key)||{};if(el){const data={...prev,note:el.value};DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];if(!silent)toast('📝 Nota guardada');try{await fbSet('/feedbacks/'+fk(key)+'/note',el.value);}catch(e){dbg('saveFbNote ERR: '+e.message);}}}
+async function setFb(catName,team,di,wo,status){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const data={...prev,status};DB.feedbacks[fk(key)]=data;renderEntContent();await fbSet('/feedbacks/'+fk(key)+'/status',status);toast(savedSyncText('Feedback'));}
+async function saveFbNote(catName,team,di,wo,silent){const key=sk(catName,team,di,wo);const el=document.getElementById('fbn-'+fk(key));const prev=gF(key)||{};if(el){const data={...prev,note:el.value};DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];await fbSet('/feedbacks/'+fk(key)+'/note',el.value);if(!silent)toast(savedSyncText('Nota',true));}}
 
 // ── Mode Presentació ────────────────────────────────────────────────
 let PRES={exs:[],idx:0,session:null,timer:null,timerSec:0,timerTotal:0,timerRunning:false,phase:'work',wakeLock:null,started:false};
@@ -1554,11 +1595,54 @@ function onFbNoteInput(el,c,t,d,w){const id=el.id.slice(4);ST.drafts[id]=el.valu
 function flushRender(){if(ST.pendingRender){ST.pendingRender=false;renderAll();}}
 
 // ══ Cola de escritura (offline) ══
-const _OUT_KEY='cht_outbox';let _outbox={};try{_outbox=JSON.parse(localStorage.getItem(_OUT_KEY)||'{}')||{};}catch(e){_outbox={};}
+const _OUT_KEY='cht_outbox';const _ERR_KEY='cht_sync_errors';
+let _outbox={};try{_outbox=JSON.parse(localStorage.getItem(_OUT_KEY)||'{}')||{};}catch(e){_outbox={};}
+let _syncErrors={};try{_syncErrors=JSON.parse(localStorage.getItem(_ERR_KEY)||'{}')||{};}catch(e){_syncErrors={};}
 let _flushing=false,_again=false;
-function updatePending(){const n=Object.keys(_outbox).length;const b=document.getElementById('pend-badge');if(!b)return;b.textContent='⏳ '+n+' pendent'+(n>1?'s':'');b.classList.toggle('hidden',n===0);}
+function syncPendingCount(){return Object.keys(_outbox).length;}
+function syncErrorCount(){return Object.keys(_syncErrors).length;}
+function savedSyncText(what,fem){const g=fem?'guardada':'guardat';const sy=fem?'sincronitzada':'sincronitzat';return syncPendingCount()>0?`💾 ${what} ${g} en aquest dispositiu (pendent de sincronitzar)`:`✅ ${what} ${sy}`;}
+function updatePending(){
+  const n=syncPendingCount(),errs=syncErrorCount();const b=document.getElementById('pend-badge');if(!b)return;
+  if(errs>0){b.textContent='⚠️ '+errs+' error'+(errs>1?'s':'')+' de sincronització';b.style.background='#fecaca';b.style.color='#7f1d1d';}
+  else{b.textContent='⏳ '+n+' pendent'+(n>1?'s':'');b.style.background='#fbbf24';b.style.color='#422006';}
+  b.classList.toggle('hidden',n===0&&errs===0);
+  const ov=document.getElementById('sync-overlay');if(ov&&!ov.classList.contains('hidden'))renderSyncPanel();
+}
 function _outSave(){try{localStorage.setItem(_OUT_KEY,JSON.stringify(_outbox));}catch(e){}updatePending();}
-function _write(path,m,data){_outbox[path]={m,d:data===undefined?null:data,t:Date.now()+Math.random()};_outSave();flushOutbox();return Promise.resolve(true);}
+function _errSave(){try{localStorage.setItem(_ERR_KEY,JSON.stringify(_syncErrors));}catch(e){}updatePending();}
+function renderSyncPanel(){
+  const n=syncPendingCount(),errs=syncErrorCount();
+  const sum=document.getElementById('sync-summary');const det=document.getElementById('sync-detail');const dis=document.getElementById('sync-discard-btn');
+  if(sum)sum.textContent=errs>0?'Hi ha canvis que el servidor ha rebutjat':(n>0?'Hi ha canvis pendents de pujar':'Tot sincronitzat ✅');
+  if(det){
+    let html=`<div>⏳ Pendents de sincronitzar: <strong>${n}</strong></div><div>⚠️ Errors permanents: <strong>${errs}</strong></div>`;
+    if(n>0)html+='<div style="margin-top:8px">Els canvis pendents estan guardats en aquest dispositiu i es pujaran quan hi hagi connexió.</div>';
+    if(errs>0){html+='<div style="margin-top:8px">Aquests canvis no s\'han acceptat i no es reintentaran sols. Pots reintentar-los o descartar-los; en descartar, es recarreguen les dades del servidor.</div>';
+      html+=Object.entries(_syncErrors).slice(0,10).map(([p,it])=>`<div style="margin-top:4px">· ${h(p)} — ${h(it.error||'Error')}</div>`).join('');}
+    det.innerHTML=html;
+  }
+  if(dis)dis.disabled=errs===0;
+}
+function openSyncPanel(){renderSyncPanel();document.getElementById('sync-overlay').classList.remove('hidden');}
+function closeSyncPanel(){document.getElementById('sync-overlay').classList.add('hidden');}
+async function retrySync(){
+  Object.entries(_syncErrors).forEach(([p,it])=>{_outbox[p]={m:it.m,d:it.d===undefined?null:it.d,t:Date.now()+Math.random()};});
+  _syncErrors={};_errSave();_outSave();await flushOutbox();renderSyncPanel();
+  toast(syncErrorCount()>0?'⚠️ Encara hi ha errors de sincronització':(syncPendingCount()>0?'⏳ Encara pendent de sincronitzar':'✅ Tot sincronitzat'));
+}
+async function discardSyncErrors(){
+  const errs=syncErrorCount();if(!errs)return;
+  if(!confirm(`Descartar ${errs} canvi${errs>1?'s':' rebutjat'}? Es recarregaran les dades del servidor i aquests canvis es perdran.`))return;
+  _syncErrors={};_errSave();closeSyncPanel();await manualRefresh();
+}
+function _write(path,m,data){
+  _outbox[path]={m,d:data===undefined?null:data,t:Date.now()+Math.random()};
+  if(_syncErrors[path]){delete _syncErrors[path];_errSave();}
+  _outSave();
+  const flushed=flushOutbox();
+  return Promise.race([flushed,new Promise(r=>setTimeout(r,2500))]).then(()=>true);
+}
 async function fbSet(path,data){return _write(path,'PUT',data);}
 async function fbDel(path){return _write(path,'DELETE');}
 async function flushOutbox(){
@@ -1567,8 +1651,12 @@ async function flushOutbox(){
     for(const [p,it] of items){
       try{await fbFetch(FB+p+'.json',it.m==='DELETE'?{method:'DELETE'}:{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(it.d)});
         if(_outbox[p]&&_outbox[p].t===it.t){delete _outbox[p];_outSave();}}
-      catch(e){if(/HTTP 4\d\d/.test(e.message)&&!/HTTP (408|429)/.test(e.message)){delete _outbox[p];_outSave();dbg('Escriptura rebutjada '+p+': '+e.message);}else return;}
-    }}while(_again);}finally{_flushing=false;}
+      catch(e){
+        if(/HTTP 4\d\d/.test(e.message)&&!/HTTP (408|429)/.test(e.message)){
+          if(_outbox[p]&&_outbox[p].t===it.t){_syncErrors[p]={m:it.m,d:it.d===undefined?null:it.d,t:it.t,error:e.message,at:Date.now()};delete _outbox[p];_errSave();_outSave();toast('⚠️ Un canvi no s\'ha pogut sincronitzar. Toca l\'avís per revisar-lo.');}
+        }else return;
+      }
+    }}while(_again);}finally{_flushing=false;updatePending();}
 }
 function applyOutbox(){
   for(const [p,it] of Object.entries(_outbox)){const parts=p.replace(/^\//,'').split('/');const node=parts[0];if(!(node in DB))continue;
