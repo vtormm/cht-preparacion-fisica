@@ -177,6 +177,16 @@ textarea{min-height:70px;resize:vertical;font-size:14px}
 .fbbtn.ok{background:var(--green-l);color:var(--green);border-color:var(--green-b)}
 .fbbtn.parcial{background:var(--amber-l);color:var(--amber);border-color:var(--amber-b)}
 .fbbtn.no{background:var(--red-l);color:var(--red);border-color:var(--red-b)}
+.fb-status-row{display:flex;gap:8px;margin-bottom:12px}
+.fb-status-row .fbbtn{flex:1;min-height:52px;font-size:14px}
+.today-card{border-radius:18px;padding:16px;margin-bottom:12px;color:#fff;cursor:pointer}
+.today-card .tc-lbl{font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.85}
+.today-card .tc-tit{font-size:22px;font-weight:900;margin:2px 0 4px}
+.today-card .tc-sub{font-size:13px;opacity:.9}
+.today-card .tc-btns{display:flex;gap:8px;margin-top:12px}
+.today-card .tc-btns button{flex:1;min-height:48px;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;background:#fff;color:#111}
+.today-card .tc-btns button.alt{background:rgba(255,255,255,.22);color:#fff}
+.pres-next-ex{font-size:15px;font-weight:700;opacity:.85;margin-top:6px;text-align:center}
 .wday-row{padding:10px 0;border-bottom:1px solid var(--border)}
 .wday-row:last-child{border-bottom:none}
 .wday-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -631,6 +641,15 @@ button:focus-visible,[onclick]:focus-visible,input:focus-visible,select:focus-vi
     <label class="mlbl">Enllaç PDF (opcional)</label>
     <input type="url" id="bm-pdf" placeholder="https://drive.google.com/..." style="margin-bottom:10px">
     <textarea id="bm-desc" placeholder="Explica la sessió..." style="min-height:80px"></textarea>
+    <div id="bm-hiit-box" style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;margin-bottom:10px">
+      <label class="mlbl" style="margin-top:0">⏱ Temporitzador HIIT (només si el tipus és HIIT)</label>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        <div><label class="mlbl">Treball (s)</label><input type="number" id="bm-hiit-work" min="5" max="600" step="5" value="40"></div>
+        <div><label class="mlbl">Descans (s)</label><input type="number" id="bm-hiit-rest" min="0" max="600" step="5" value="20"></div>
+        <div><label class="mlbl">Sèries</label><input type="number" id="bm-hiit-series" min="1" max="20" step="1" value="3"></div>
+        <div><label class="mlbl">Descans sèries (s)</label><input type="number" id="bm-hiit-srest" min="0" max="600" step="5" value="60"></div>
+      </div>
+    </div>
     <label class="mlbl">Material</label>
     <div id="bm-mat-list"></div>
     <button class="add-row-btn" onclick="addMatRow()">+ Afegir material</button>
@@ -1157,8 +1176,8 @@ async function doDelSession(){const key=ST.modal.key;if(!confirm(gF(key)?'Aquest
 
 // ── Biblioteca ─────────────────────────────────────────────────────
 let BIBLIOTECA=[
-  {id:'hiit1',name:'HIIT 1',tipo:'HIIT',sub:'Individual',carga:'Alta-Màxima',mat:[],desc:'3 sèries de 40" treball / 20" descans.',ex:[{n:'Sentadella amb salt',d:''},{n:'Escalador',d:''},{n:'Soldadets',d:''},{n:'Planxa lateral',d:'40"'},{n:'Zancada amb salt',d:''},{n:'Flexions diamant',d:''},{n:'Elevació isquios',d:''}]},
-  {id:'hiit2',name:'HIIT 2',tipo:'HIIT',sub:'Parelles',carga:'Alta-Màxima',mat:['Pilota medicinal','Cons'],desc:"Treball per parelles. 3 sèries de 40\"/20\".",ex:[{n:'Planxa picar mà',d:''},{n:'Flexions tocar mà',d:''},{n:'Passada medicinal',d:''},{n:'Squat agafats',d:''},{n:'Caigudes nòrdiques',d:''},{n:'Mirall COD',d:''}]},
+  {id:'hiit1',name:'HIIT 1',tipo:'HIIT',sub:'Individual',carga:'Alta-Màxima',mat:[],desc:'3 sèries de 40" treball / 20" descans.',hiit:{work:40,rest:20,series:3,sRest:60},ex:[{n:'Sentadella amb salt',d:''},{n:'Escalador',d:''},{n:'Soldadets',d:''},{n:'Planxa lateral',d:'40"'},{n:'Zancada amb salt',d:''},{n:'Flexions diamant',d:''},{n:'Elevació isquios',d:''}]},
+  {id:'hiit2',name:'HIIT 2',tipo:'HIIT',sub:'Parelles',carga:'Alta-Màxima',mat:['Pilota medicinal','Cons'],desc:"Treball per parelles. 3 sèries de 40\"/20\".",hiit:{work:40,rest:20,series:3,sRest:60},ex:[{n:'Planxa picar mà',d:''},{n:'Flexions tocar mà',d:''},{n:'Passada medicinal',d:''},{n:'Squat agafats',d:''},{n:'Caigudes nòrdiques',d:''},{n:'Mirall COD',d:''}]},
   {id:'fp',name:'Força cames',tipo:'Fuerza',sub:'Cames',carga:'Mitjana-Alta',mat:['Gomes llargues','Barra llarga','Discs x8','Fitball'],desc:'Circuit de força del tren inferior. 3x10.',ex:[{n:'Sentadelles',d:'3x10'},{n:'Hip thrust',d:'3x10'},{n:'Salts unilaterals',d:''},{n:'Caigudes nòrdiques',d:''}]},
   {id:'ft',name:'Força tors',tipo:'Fuerza',sub:'Tors',carga:'Mitjana-Alta',mat:['TRX','Gomes llargues','Barra llarga','Discs x5'],desc:'Circuit de força del tren superior i core. 3x10.',ex:[{n:'Landmine rotation',d:'3x10'},{n:'Tríceps TRX',d:'3x10'},{n:'Face pull goma',d:'3x10'},{n:'Flexions obertes',d:'3x10'}]},
   {id:'fn1',name:'Funcional 1',tipo:'Funcional',sub:'Sessió 1',carga:'Mitjana',mat:['TRX','Gomes','Barra','Pilota medicinal'],desc:'Entrenament funcional complet. 3x10.',ex:[{n:'Salts unilaterals',d:'3x10'},{n:'Isquio unilateral',d:'3x10'},{n:'Rem TRX',d:'3x10'},{n:'Abdominals',d:'3x10'}]},
@@ -1194,7 +1213,9 @@ function openBibModal(id){
   document.getElementById('bm-title').textContent=s?'Editar sessió':'Nova sessió';
   document.getElementById('bm-name').value=s?s.name:'';document.getElementById('bm-tipo').value=s?(s.tipo||'Libre'):'HIIT';
   document.getElementById('bm-sub').value=s?s.sub:'';document.getElementById('bm-carga').value=s?s.carga:'';
-  document.getElementById('bm-desc').value=s?s.desc:'';document.getElementById('bm-pdf').value=s?(s.pdf||''):'';document.getElementById('bm-del').style.display=s?'flex':'none';
+  document.getElementById('bm-desc').value=s?s.desc:'';
+  const _hc=(s&&s.hiit)||{work:40,rest:20,series:3,sRest:60};
+  document.getElementById('bm-hiit-work').value=_hc.work;document.getElementById('bm-hiit-rest').value=_hc.rest;document.getElementById('bm-hiit-series').value=_hc.series;document.getElementById('bm-hiit-srest').value=_hc.sRest;document.getElementById('bm-pdf').value=s?(s.pdf||''):'';document.getElementById('bm-del').style.display=s?'flex':'none';
   const matList=document.getElementById('bm-mat-list');matList.innerHTML='';(s?s.mat:[]).forEach(m=>addMatRow(m));
   const exList=document.getElementById('bm-ex-list');exList.innerHTML='';(s?s.ex:[]).forEach(e=>addExRow(e.n,e.d,e.gif||''));
   document.getElementById('bib-modal-overlay').classList.remove('hidden');
@@ -1213,6 +1234,7 @@ async function doSaveBib(){
   const existing=BIBLIOTECA.find(x=>x.id===id);
   const entry={id,name,tipo:document.getElementById('bm-tipo').value,sub:document.getElementById('bm-sub').value.trim(),carga:document.getElementById('bm-carga').value.trim(),desc:document.getElementById('bm-desc').value.trim(),pdf:document.getElementById('bm-pdf').value.trim(),
     hidden:existing?.hidden||false,
+    hiit:{work:Math.max(5,parseInt(document.getElementById('bm-hiit-work').value)||40),rest:Math.max(0,parseInt(document.getElementById('bm-hiit-rest').value)||0),series:Math.max(1,parseInt(document.getElementById('bm-hiit-series').value)||3),sRest:Math.max(0,parseInt(document.getElementById('bm-hiit-srest').value)||0)},
     mat:[...document.getElementById('bm-mat-list').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean),
     ex:[...document.getElementById('bm-ex-list').querySelectorAll('.ex-edit-row')].map(row=>{const ins=[...row.querySelectorAll('input[type=text]')];return{n:ins[0]?.value.trim()||'',d:ins[1]?.value.trim()||'',gif:ins[2]?.value.trim()||''};}).filter(e=>e.n)
   };
@@ -1399,21 +1421,26 @@ function renderEntContent(){
     html+=`<div class="wday-row" style="${rowStyle}"><div class="wday-top"><span class="wday-name${isWE?' we':''}">${dia}${isTrainDay&&!isWE?` <span style="font-size:11px;background:${h(eqColor)};color:#fff;padding:1px 5px;border-radius:8px;margin-left:3px">Entren</span>`:''}</span>`;
     if(isP){html+=`<span class="spill p-partido" style="flex:none;padding:4px 10px;font-size:11px">🤾 Partit</span><button class="partido-btn active" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">✅ Treure</button>`;}
     else if(isWE){html+=`<span style="font-size:11px;color:var(--text3);font-style:italic">Cap activitat</span><button class="partido-btn" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">🤾 Marcar partit</button>`;}
-    else if(s){const cls=sesCls(s);html+=`<span class="spill ${cls}" style="flex:none;padding:4px 10px;font-size:11px">${h(s.tipo)}</span><button class="expand-btn" onclick="toggleDayDetail('${keyId}')" style="margin-left:6px">${expanded?'▲ Tancar':'▼ Detalls'}</button><div style="margin-left:auto;display:flex;gap:4px"><button class="fbbtn${fb&&fb.status==='ok'?' ok':''}" onclick="setFb('${esc(catName)}','${esc(team)}',${di},${wo},'ok')">✅</button><button class="fbbtn${fb&&fb.status==='parcial'?' parcial':''}" onclick="setFb('${esc(catName)}','${esc(team)}',${di},${wo},'parcial')">⚠️</button><button class="fbbtn${fb&&fb.status==='no'?' no':''}" onclick="setFb('${esc(catName)}','${esc(team)}',${di},${wo},'no')">❌</button></div>`;}
+    else if(s){const cls=sesCls(s);html+=`<span class="spill ${cls}" style="flex:none;padding:4px 10px;font-size:11px">${h(s.tipo)}</span><button class="expand-btn" onclick="toggleDayDetail('${keyId}')" style="margin-left:6px">${expanded?'▲ Tancar':'▼ Detalls'}</button>${fb&&fb.status?`<span class="spill" style="margin-left:auto;flex:none;padding:4px 10px;font-size:11px;background:${fb.status==='ok'?'#15803d':fb.status==='parcial'?'#b45309':'#b91c1c'};color:#fff">${fb.status==='ok'?'✓ Feta':fb.status==='parcial'?'⚠ Parcial':'✕ No feta'}</span>`:''}`;}
     else{html+=`<span style="font-size:11px;color:var(--text3)">Sense sessió</span>`;}
     html+='</div>';
     if(s&&expanded){html+=`<div class="session-detail">`;if(s.nota)html+=`<div class="session-detail-title">📌 Nota</div><div style="font-size:12px;margin-bottom:10px;font-style:italic">${h(s.nota)}</div>`;if(s.esLliure&&s.desc)html+=`<div class="session-detail-title">📝 Prescripció</div><div style="font-size:12px;margin-bottom:10px;white-space:pre-wrap">${h(s.desc)}</div>`;if(!s.esLliure){const lib=BIBLIOTECA.find(l=>l.name===s.tipo);if(lib){if(lib.pdf||lib.ex?.length){html+=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">`;if(lib.pdf)html+=`<a href="${safeUrl(lib.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`;if(lib.ex?.length)html+=`<button onclick="openPres('${esc(catName)}','${esc(team)}',${di},${wo})" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#DC2626;border:1.5px solid #B91C1C;border-radius:8px;padding:10px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;border:none">▶ Presentació</button>`;html+=`</div>`;}if(lib.desc)html+=`<div class="session-detail-title">ℹ️ Descripció</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px">${h(lib.desc)}</div>`;if((lib.mat||[]).length)html+=`<div class="session-detail-title">🎒 Material</div><div style="margin-bottom:10px">${lib.mat.map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join('')}</div>`;if((lib.ex||[]).length)html+=`<div class="session-detail-title">💪 Exercicis</div><div class="ex-grid">${lib.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${e.gif?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`;}}html+=`</div>`;}
 
-    // Feedback: només RPE amb gradient de color
-    if(s&&!isWE&&fb&&fb.status){
-      const k2=fk(key);const rpeVal=fb.rpe||null;
-      html+=`<div style="margin-top:8px;padding:12px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border)">
+    // Feedback en un sol flux: estat + RPE + nota junts
+    if(s&&!isWE){
+      const k2=fk(key);const rpeVal=(fb&&fb.rpe)||null;
+      html+=`<div id="fb-card-${k2}" style="margin-top:8px;padding:12px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border)">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
           <div class="session-detail-title" style="margin:0">📊 Valoració de la sessió</div>
-          <button class="clear-fb-btn" onclick="clearFeedback('${esc(catName)}','${esc(team)}',${di},${wo})">🗑️ Treure feedback</button>
+          ${fb&&fb.status?`<button class="clear-fb-btn" onclick="clearFeedback('${esc(catName)}','${esc(team)}',${di},${wo})">🗑️ Treure feedback</button>`:''}
+        </div>
+        <div class="fb-status-row" id="fb-status-${k2}">
+          <button class="fbbtn${fb&&fb.status==='ok'?' ok':''}" onclick="setFb('${esc(catName)}','${esc(team)}',${di},${wo},'ok')">✅ Feta</button>
+          <button class="fbbtn${fb&&fb.status==='parcial'?' parcial':''}" onclick="setFb('${esc(catName)}','${esc(team)}',${di},${wo},'parcial')">⚠️ Parcial</button>
+          <button class="fbbtn${fb&&fb.status==='no'?' no':''}" onclick="setFb('${esc(catName)}','${esc(team)}',${di},${wo},'no')">❌ No feta</button>
         </div>
         ${rpeSliderHTML(k2,rpeVal,catName,team,di,wo)}
-        <textarea class="fb-note" id="fbn-${k2}" placeholder="Com ha anat la sessió?" oninput="onFbNoteInput(this,'${esc(catName)}','${esc(team)}',${di},${wo})" onblur="setTimeout(flushRender,0)">${h(ST.drafts[k2]!==undefined?ST.drafts[k2]:(fb.note||''))}</textarea>
+        <textarea class="fb-note" id="fbn-${k2}" placeholder="Com ha anat la sessió?" oninput="onFbNoteInput(this,'${esc(catName)}','${esc(team)}',${di},${wo})" onblur="setTimeout(flushRender,0)">${h(ST.drafts[k2]!==undefined?ST.drafts[k2]:((fb&&fb.note)||''))}</textarea>
         <button class="save-note-btn" onclick="saveFbNote('${esc(catName)}','${esc(team)}',${di},${wo})">Guardar feedback</button>
       </div>`;
     }
@@ -1435,18 +1462,18 @@ function openPres(catName,team,di,wo){
   const lib=BIBLIOTECA.find(l=>l.name===s.tipo);
   const exs=lib?(lib.ex||[]):[];
   if(!exs.length){toast('Sense exercicis per presentar');return;}
-  _startPres({tipo:s.tipo,nota:s.nota||'',carga:s.carga},exs);
+  _startPres({tipo:s.tipo,nota:s.nota||'',carga:s.carga,libTipo:lib?lib.tipo:'',hiit:lib?lib.hiit:null,ctx:{catName,team,di,wo}},exs);
 }
 
 function openPresFromLib(libId){
   const lib=BIBLIOTECA.find(l=>l.id===libId);if(!lib)return;
   const exs=lib.ex||[];
   if(!exs.length){toast('Sense exercicis per presentar');return;}
-  _startPres({tipo:lib.name,nota:'',carga:lib.carga},exs);
+  _startPres({tipo:lib.name,nota:'',carga:lib.carga,libTipo:lib.tipo,hiit:lib.hiit||null,ctx:null},exs);
 }
 
 function _startPres(session,exs){
-  PRES.exs=exs;PRES.session=session;PRES.idx=-1;PRES.started=false;PRES.h=null;
+  PRES.exs=exs;PRES.session=session;PRES.idx=-1;PRES.started=false;PRES.h=null;PRES.gen=null;PRES.genDone=false;
   PRES.timerRunning=false;clearInterval(PRES.timer);
   if('wakeLock' in navigator)navigator.wakeLock.request('screen').then(wl=>{PRES.wakeLock=wl;}).catch(()=>{});
   document.getElementById('pres-topbar-title').textContent=session.tipo;
@@ -1466,14 +1493,16 @@ function closePres(){
 function presNav(dir){
   clearInterval(PRES.timer);PRES.timerRunning=false;
   PRES.idx=Math.max(0,Math.min(PRES.exs.length-1,PRES.idx+dir));
-  if(PRES.h){PRES.h.run=false;PRES.h.ph='work';PRES.h.tot=PRES.h.rem=HIIT.work;}
+  if(PRES.h){PRES.h.run=false;PRES.h.ph='work';PRES.h.tot=PRES.h.rem=hiitCfg().work;}PRES.gen=null;
   renderPresBody();updatePresNav();
 }
 
 function presAction(){
-  const isHiit=PRES.session.tipo&&PRES.session.tipo.toLowerCase().includes('hiit');
+  const isHiit=isPresHiit();
   if(PRES.idx>=PRES.exs.length){closePres();return;}
   if(isHiit){hiitToggle();}
+  else if(genSeconds(PRES.exs[PRES.idx])&&!PRES.genDone){genToggle();}
+  else if(PRES.genDone){PRES.genDone=false;PRES.gen=null;presNav(1);}
   else{presNav(1);}
 }
 
@@ -1506,23 +1535,25 @@ function renderPresBody(){
     body.innerHTML=`<div class="pres-end-screen">
       <div style="font-size:80px">✅</div>
       <div style="font-size:28px;font-weight:900">Sessió completada!</div>
-      <div style="font-size:15px;opacity:.65">Molt bé! No oblideu el feedback.</div>
+      <div style="font-size:15px;opacity:.65">Molt bé! Valora-la ara en 10 segons.</div>
+      ${PRES.session.ctx?`<button style="margin-top:10px;padding:16px 32px;font-size:17px;font-weight:900;border:none;border-radius:12px;background:#DC2626;color:#fff;cursor:pointer;width:100%;max-width:300px" onclick="presValorar()">⭐ Valorar ara</button>`:''}
     </div>`;
     return;
   }
 
   footer.style.display='flex';
   const ex=PRES.exs[PRES.idx];
-  const isHiit=PRES.session.tipo&&PRES.session.tipo.toLowerCase().includes('hiit');
-  const timerHTML=isHiit?`<div class="pres-timer-block" id="pres-timer-block">
+  const isHiit=isPresHiit();
+  const timerHTML=(isHiit||genSeconds(ex))?`<div class="pres-timer-block" id="pres-timer-block">
     <div class="pres-timer-phase" id="pres-timer-phase">⏱ TREBALL</div>
     <div class="pres-timer-bar-bg"><div class="pres-timer-bar" id="pres-timer-bar" style="width:100%;background:#DC2626"></div></div>
-    <div class="pres-timer-num" id="pres-timer-num">40</div>
+    <div class="pres-timer-num" id="pres-timer-num">${isHiit?hiitCfg().work:genSeconds(ex)}</div>
+    <div class="pres-next-ex" id="pres-next-ex"></div>
   </div>`:'';
 
   const hasGif=!!ex.gif;
   body.innerHTML=`
-    <div class="pres-counter">${isHiit?`Sèrie ${(PRES.h||{s:1}).s}/${HIIT.series} · `:''}${PRES.idx+1} / ${total}</div>
+    <div class="pres-counter">${isHiit?`Sèrie ${(PRES.h||{s:1}).s}/${hiitCfg().series} · `:''}${PRES.idx+1} / ${total}</div>
     <div class="pres-ex-name" style="${hasGif?'font-size:clamp(16px,4vw,22px);margin-bottom:4px':''}">${h(ex.n)}</div>
     ${ex.d?`<div class="pres-ex-detail" style="${hasGif?'font-size:clamp(11px,3vw,14px);margin-bottom:6px;opacity:.6':''}">${h(ex.d)}</div>`:''}
     ${hasGif?`<img class="pres-gif" src="${safeUrl(ex.gif)}" alt="${h(ex.n)}" onerror="this.style.display='none'">`:''}
@@ -1531,6 +1562,8 @@ function renderPresBody(){
 
   if(isHiit){
     hiitPaint();
+  } else if(genSeconds(ex)){
+    genPaint();
   } else {
     actionBtn.textContent=PRES.idx<total-1?'Següent ▶':'✅ Finalitzar';
   }
@@ -1676,8 +1709,51 @@ window.addEventListener('pagehide',saveSnap);document.addEventListener('visibili
 
 // ══ Timer HIIT automàtic ══
 const HIIT={work:40,rest:20,series:3,sRest:60};
-function hiitReset(){PRES.h={s:1,ph:'work',rem:HIIT.work,tot:HIIT.work,end:0,run:false,last:null};}
-function hiitDur(ph){return ph==='work'?HIIT.work:ph==='rest'?HIIT.rest:HIIT.sRest;}
+function hiitCfg(){const c=(PRES.session&&PRES.session.hiit)||{};return{work:c.work||HIIT.work,rest:c.rest==null?HIIT.rest:c.rest,series:c.series||HIIT.series,sRest:c.sRest==null?HIIT.sRest:c.sRest};}
+function isPresHiit(){return !!(PRES.session&&PRES.session.libTipo==='HIIT');}
+function hiitReset(){const c=hiitCfg();PRES.h={s:1,ph:'work',rem:c.work,tot:c.work,end:0,run:false,last:null};}
+function hiitDur(ph){const c=hiitCfg();return ph==='work'?c.work:ph==='rest'?c.rest:c.sRest;}
+// Temporitzador genèric: segons escrits al detall de l'exercici (ex: 40", 30 seg, 1 min)
+function genSeconds(ex){
+  if(!ex||!ex.d)return 0;const d=String(ex.d);
+  let m=d.match(/(\d+)(?:\s*-\s*\d+)?\s*(?:"|″|seg|secons?|s\b)/i);if(m)return Math.min(3600,parseInt(m[1]));
+  m=d.match(/(\d+)(?:\s*-\s*\d+)?\s*min/i);if(m)return Math.min(3600,parseInt(m[1])*60);
+  return 0;
+}
+function genPaint(){
+  const ex=PRES.exs[PRES.idx];const tot=genSeconds(ex);if(!PRES.gen)PRES.gen={rem:tot,tot,run:false,end:0,last:null};
+  const g=PRES.gen;const rem=g.run?Math.max(0,(g.end-Date.now())/1000):g.rem;
+  const set=(id,fn)=>{const e=document.getElementById(id);if(e)fn(e);};
+  set('pres-timer-phase',e=>e.textContent='⏱ TEMPS');
+  set('pres-timer-num',e=>e.textContent=Math.ceil(rem));
+  set('pres-timer-bar',e=>{e.style.width=(g.tot?rem/g.tot*100:0)+'%';e.style.background='#DC2626';});
+  const nxt=PRES.exs[PRES.idx+1];
+  set('pres-next-ex',e=>e.textContent=nxt?('Següent: '+nxt.n):'Últim exercici');
+  set('pres-action',e=>e.textContent=g.run?'⏸ Pausa':(rem<g.tot?'▶ Continuar':'▶ Iniciar temps'));
+}
+function genToggle(){
+  const ex=PRES.exs[PRES.idx];const tot=genSeconds(ex);if(!PRES.gen)PRES.gen={rem:tot,tot,run:false,end:0,last:null};
+  const g=PRES.gen;
+  if(g.run){g.rem=Math.max(0,(g.end-Date.now())/1000);g.run=false;clearInterval(PRES.timer);}
+  else{g.run=true;g.end=Date.now()+g.rem*1000;clearInterval(PRES.timer);PRES.timer=setInterval(genTick,200);beep(660,.15);}
+  genPaint();
+}
+function genTick(){
+  const g=PRES.gen;if(!g||!g.run)return;const rem=Math.max(0,(g.end-Date.now())/1000);const sec=Math.ceil(rem);
+  if(sec!==g.last){g.last=sec;if(sec>0&&sec<=3)beep(880,.12);}
+  if(rem<=0){clearInterval(PRES.timer);g.run=false;g.rem=0;beep(1000,.6);genPaint();
+    const a=document.getElementById('pres-action');if(a)a.textContent=PRES.idx<PRES.exs.length-1?'Següent ▶':'✅ Finalitzar';
+    PRES.genDone=true;}
+  else genPaint();
+}
+function presValorar(){
+  const ctx=PRES.session&&PRES.session.ctx;closePres();if(!ctx)return;
+  ST.entWeekOff=ctx.wo;ST.entDay=ctx.di;
+  if(ST.entEquipo!==ctx.catName+'|'+ctx.team)selEntEquipo(ctx.catName,ctx.team);
+  setMode('entrenador');setEntTab('setmana');renderEntContent();
+  setTimeout(()=>{const el=document.getElementById('fb-card-'+fk(sk(ctx.catName,ctx.team,ctx.di,ctx.wo)));
+    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='3px solid #DC2626';setTimeout(()=>el.style.outline='',2500);}},150);
+}
 function beep(f,d){try{const a=PRES.ac||(PRES.ac=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.25;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d);}catch(e){}try{if(navigator.vibrate)navigator.vibrate(d>.3?300:80);}catch(e){}}
 function hiitPaint(){
   if(!PRES.h)hiitReset();const hh=PRES.h;const rem=hh.run?Math.max(0,(hh.end-Date.now())/1000):hh.rem;
@@ -1685,6 +1761,8 @@ function hiitPaint(){
   const set=(id,fn)=>{const e=document.getElementById(id);if(e)fn(e);};
   set('pres-timer-phase',e=>e.textContent=ph[0]);set('pres-timer-num',e=>e.textContent=Math.ceil(rem));
   set('pres-timer-bar',e=>{e.style.width=(rem/hh.tot*100)+'%';e.style.background=ph[1];});
+  const _nxt=(hh.ph==='rest'||hh.ph==='sRest')?PRES.exs[PRES.idx]:null;
+  set('pres-next-ex',e=>e.textContent=_nxt?('Següent: '+_nxt.n):'');
   set('pres-action',e=>e.textContent=hh.run?'⏸ Pausa':(rem<hh.tot?'▶ Continuar':'▶ Iniciar'));
 }
 function hiitToggle(){
@@ -1702,7 +1780,7 @@ function hiitNext(){
   const hh=PRES.h,n=PRES.exs.length;
   if(hh.ph==='work'){
     if(PRES.idx<n-1){PRES.idx++;hh.ph='rest';}
-    else if(hh.s<HIIT.series){hh.s++;PRES.idx=0;hh.ph='sRest';}
+    else if(hh.s<hiitCfg().series){hh.s++;PRES.idx=0;hh.ph='sRest';}
     else{clearInterval(PRES.timer);hh.run=false;PRES.idx=n;beep(1000,.8);renderPresBody();return;}
   }else hh.ph='work';
   hh.tot=hiitDur(hh.ph);hh.rem=hh.tot;hh.end=Date.now()+hh.tot*1000;hh.last=null;beep(hh.ph==='work'?1000:500,.4);renderPresBody();
@@ -1774,7 +1852,21 @@ function renderEntHome(){
   }
   const pct=plan?Math.round(done/plan*100):0;
   el.style.setProperty('--tc',col);
-  el.innerHTML=`<div class="eh"><div class="eh-top"><button class="eh-ico" onclick="changeEntWeek(-1)" aria-label="Setmana anterior">‹</button><button class="eh-lbl" onclick="toggleCal('ent-cal')">${wLabel(wo)}${wo===0?' · actual':''} ▾</button><button class="eh-ico" onclick="changeEntWeek(1)" aria-label="Setmana següent">›</button><button class="eh-ico" onclick="toggleEntCfg()" title="Ajustos" aria-label="Ajustos">⚙️</button></div><h2>${h(team)}</h2><small>${h(catName)}</small><div class="hstrip">${strip}</div></div>
+  let todayCard='';
+  if(wo===0&&today>=0){
+    const tk=sk(catName,team,today,0);const ts=gS(tk),tfb=gF(tk),tp=gP(tk);
+    const lib=ts?BIBLIOTECA.find(l=>l.name===ts.tipo):null;
+    const hasEx=!!(lib&&(lib.ex||[]).length);
+    const kc2=tp?'#B45309':ts?(TIPO_COL[sesCls(ts)]||'#F59E0B'):'#64748B';
+    const tit=tp?'🤾 Partit':ts?(sesIco(ts)+' '+ts.tipo):'😴 Descans';
+    const sub=tp?'Avui toca partit. Molta sort!':ts?(tfb&&tfb.status?('Feedback: '+(tfb.status==='ok'?'✓ Feta':tfb.status==='parcial'?'⚠ Parcial':'✕ No feta')+(tfb.rpe?' · RPE '+tfb.rpe:'')):'Sessió d\'avui pendent de valorar'):'Avui no hi ha sessió programada';
+    todayCard=`<div class="today-card" style="background:linear-gradient(150deg,${kc2},color-mix(in srgb,${kc2} 55%,#000))" onclick="selEntDay(${today})">
+      <div class="tc-lbl">AVUI · ${DIAS_FULL[today].toUpperCase()}</div>
+      <div class="tc-tit">${h(tit)}</div><div class="tc-sub">${h(sub)}</div>
+      ${ts?`<div class="tc-btns">${hasEx?`<button onclick="event.stopPropagation();openPres('${esc(catName)}','${esc(team)}',${today},0)">▶ Presentació</button>`:''}<button class="${hasEx?'alt':''}" onclick="event.stopPropagation();selEntDay(${today});setTimeout(()=>{const e=document.getElementById('fb-card-${fk(tk)}');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});},150)">⭐ Valorar</button></div>`:''}
+    </div>`;
+  }
+  el.innerHTML=todayCard+`<div class="eh"><div class="eh-top"><button class="eh-ico" onclick="changeEntWeek(-1)" aria-label="Setmana anterior">‹</button><button class="eh-lbl" onclick="toggleCal('ent-cal')">${wLabel(wo)}${wo===0?' · actual':''} ▾</button><button class="eh-ico" onclick="changeEntWeek(1)" aria-label="Setmana següent">›</button><button class="eh-ico" onclick="toggleEntCfg()" title="Ajustos" aria-label="Ajustos">⚙️</button></div><h2>${h(team)}</h2><small>${h(catName)}</small><div class="hstrip">${strip}</div></div>
   <div class="card eprog"><div class="ering" style="--p:${pct}"><b>${pct}%</b></div><div><div style="font-weight:800">${done} de ${plan} sessions amb feedback</div><div style="font-size:12px;color:${plan&&done===plan?'#16a34a':'var(--text2)'}">${plan&&done===plan?'Setmana completada! 🔥':plan?'Falten '+(plan-done):'Sense sessions aquesta setmana'}</div></div></div>
   <div class="ecar">${cards}</div>`;
   const sel=el.querySelector('.ecard.sel');if(sel)sel.scrollIntoView({inline:'center',block:'nearest'});
