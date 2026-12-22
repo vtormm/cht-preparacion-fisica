@@ -407,6 +407,112 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
 .user-actions{display:flex;gap:6px;flex-wrap:wrap}.user-actions .auth-btn{flex:1;padding:10px 8px}
 .lock-box{border:1.5px solid var(--amber-b);background:var(--amber-l);border-radius:var(--radius-sm);padding:12px;margin-bottom:12px;font-size:13px;line-height:1.5;color:var(--text)}
 .lock-box.on{border-color:var(--green-b);background:var(--green-l)}
+
+/* Tanda pulido 2026-12-22: mismo diseño, arreglar pisados/cortes/contraste */
+:root{--text3:#4B5563}
+@media(prefers-color-scheme:dark){:root{--text3:#C9C9C9}}
+/* 1 Toast humano, sobre navegación, nunca bloquea (solo la × recibe toques) */
+.toast{bottom:calc(var(--bot-h) + env(safe-area-inset-bottom) + 14px);left:12px;right:12px;transform:none;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 12px 11px 18px;border-radius:16px;line-height:1.35;pointer-events:none;visibility:hidden}
+.toast.show{visibility:visible}
+.toast-msg{flex:1;min-width:0}
+.toast-close{pointer-events:auto;flex:0 0 36px;width:36px;height:36px;border:none;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#dbg-panel{display:none!important}
+/* 2 Cabecera encuadrada a 390px */
+.topbar{padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;min-height:calc(60px + env(safe-area-inset-top));gap:6px}
+.topbar-left{display:flex;align-items:center;min-width:0;flex:1;gap:8px}
+.club-badge{width:34px;height:34px}
+.topbar-info{margin-left:0;min-width:0;flex:1}
+.topbar-title{font-size:13.5px;line-height:1.2}
+.topbar-sub{font-size:11.5px;color:rgba(255,255,255,.94);line-height:1.25;min-width:0}
+.topbar-sub #db-status{overflow:hidden;text-overflow:ellipsis}
+.refresh-btn{width:38px;height:38px;flex:0 0 38px;background:rgba(255,255,255,.24);font-size:17px}
+.mode-toggle{gap:4px;flex:0 0 auto}
+.mode-btn{padding:8px 9px;min-height:40px;font-size:11.5px}
+.mode-btn.active::after{content:' ✓';font-weight:900}
+/* 3 FAB: margen seguro, no tapa al hacer scroll (se oculta en scroll vía JS) */
+.wa-fab{width:50px;height:50px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));transition:transform .18s,opacity .18s}
+.wa-fab.fab-hide{opacity:0;transform:translateY(12px);pointer-events:none}
+.main-ent{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.main{padding-bottom:calc(var(--bot-h) + 28px + env(safe-area-inset-bottom))}
+/* 5 Planificador / scroll horizontal con pista */
+.scroll-hint-wrap{position:relative}
+.scroll-hint-wrap::after{content:'';position:absolute;top:0;right:0;bottom:10px;width:34px;pointer-events:none;background:linear-gradient(to right,transparent,var(--bg));border-radius:0 var(--radius) var(--radius) 0}
+.scroll-hint{font-size:11.5px;font-weight:700;color:var(--text2);text-align:right;margin:-4px 2px 8px}
+.pgrid{scrollbar-width:thin;padding-bottom:2px}
+.pgrid-inner{min-width:552px}
+.trow{min-height:54px}
+.tname{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;line-height:1.18;overflow-wrap:anywhere;padding:7px 6px 7px 9px}
+.stats-row{gap:8px}
+.stat{padding:11px 4px}
+.stat-l{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+.auth-banner{align-items:stretch}
+.auth-banner-txt{flex:1 1 100%}
+.auth-banner .auth-btn{flex:1 1 130px}
+.auth-banner.ok{border-color:var(--border);border-left:5px solid var(--green-b)}
+.horaris-row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:8px;margin-bottom:8px}
+.horaris-name{font-size:11.5px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.horaris-pills{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.horaris-pill{font-size:11.5px;padding:5px 0;border-radius:10px;font-weight:700;text-align:center;min-width:0}
+/* 6 Config / Comptes */
+.emoji-grid{grid-template-columns:repeat(7,1fr);gap:6px}
+.emoji-opt{position:relative;border-color:var(--border);color:var(--text)}
+.emoji-opt.sel{border-color:var(--brand);background:var(--blue-l);box-shadow:inset 0 0 0 1px var(--brand)}
+.emoji-opt.sel::after{content:'✓';position:absolute;top:2px;right:5px;font-size:12px;font-weight:900;color:var(--brand)}
+.style-opt.sel,.font-opt.sel{border-color:var(--brand)!important;background:var(--blue-l)!important;color:var(--text);box-shadow:inset 0 0 0 1px var(--brand)}
+.style-opt.sel::after,.font-opt.sel::after{content:' ✓';font-weight:900;color:var(--brand)}
+input[type=color]{width:46px!important;height:46px!important;flex:0 0 46px;padding:4px;border-radius:10px}
+.cat-cfg-block{padding:14px}
+.cat-cfg-header{display:grid;grid-template-columns:28px 46px minmax(0,1fr) 44px;gap:7px}
+.cat-cfg-header .cat-name-input{min-width:0}
+.eq-cfg-row{display:grid;grid-template-columns:minmax(0,1fr) 46px 46px 44px;gap:7px;margin-bottom:8px}
+.eq-cfg-row input[type=text]{min-width:0}
+.eq-cfg-row .g-toggle{min-height:46px}
+.admin-filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.admin-filter{flex:1 1 auto;padding:10px 8px;min-height:44px;border:2px solid var(--border);border-radius:999px;background:var(--bg);color:var(--text2);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.admin-filter.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.loading-row{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text2);padding:14px 2px}
+.spinner{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--brand);animation:spin .7s linear infinite}
+.user-actions{display:grid;grid-template-columns:1fr 1fr}
+.user-actions .auth-btn{min-width:0}
+/* 7 Biblioteca */
+.lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.lib-card{display:flex;flex-direction:column;height:100%}
+.lib-meta{flex:1;color:inherit;font-weight:600;line-height:1.35}
+.lib-card .vis-btn{margin-top:10px}
+.lib-card .lib-edit-btn{margin-top:7px;width:100%;min-height:40px;padding:7px;font-size:12.5px;font-weight:800;border:1.5px solid currentColor;border-radius:6px;background:var(--surface);color:inherit;cursor:pointer}
+.lib-card.sel{box-shadow:0 0 0 2px currentColor}
+.lib-card.hidden-card{opacity:.82}
+.vis-btn.visible{background:#DCFCE7;color:#166534;border-color:#15803D}
+.vis-btn.hidden-s{background:#FEE2E2;color:#991B1B;border-color:#B91C1C}
+.lib-detail{scroll-margin-top:calc(84px + env(safe-area-inset-top))}
+.lib-detail.flash{outline:3px solid var(--brand);outline-offset:2px}
+input[type=search]{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text)}
+/* 8 Càrregues */
+#tab-cargas .cat-pill{font-size:12.5px;padding:9px 13px;border:2px solid var(--border)}
+.legend-row{gap:8px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 11px;margin-bottom:12px}
+.legend-item{font-size:12.5px;color:var(--text);gap:6px}
+.legend-sq{width:15px;height:15px;border-radius:4px}
+.chart-empty{height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:var(--bg);border:1.5px dashed var(--border);border-radius:var(--radius-sm);color:var(--text2);font-size:13px;font-weight:700;padding:14px}
+.chart-empty small{font-weight:600;color:var(--text3)}
+/* 9 Exportar */
+.eq-btn{min-height:48px;border-radius:999px;border-width:2px}
+.eq-btn:not(.active){border-style:dashed;opacity:.82}
+.export-box{scrollbar-width:thin;box-shadow:inset 0 -18px 18px -18px rgba(0,0,0,.45)}
+.export-hint{font-size:11.5px;font-weight:700;color:var(--text2);text-align:right;margin-top:5px}
+/* 10 Entrenador */
+#ent-selector .eq-btn{background:var(--bg)}
+.hd small{font-weight:700}
+.hc{width:42px;height:42px}
+.ecar{padding-right:30px;mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent);-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 30px),transparent)}
+.ecard.off{opacity:1}
+.ecard.off .etit{color:var(--text2)}
+.ecard.off .eday{color:var(--text2)}
+.ering{background:conic-gradient(#22C55E calc(var(--p)*1%),#C3CAD4 0);border:1px solid #9AA5B3}
+@media(prefers-color-scheme:dark){.ering{background:conic-gradient(#22C55E calc(var(--p)*1%),#4B5563 0)}}
+.train-day-btn.active{box-shadow:0 0 0 3px var(--blue-l)}
+.bnav-item.active{box-shadow:inset 0 3px 0 var(--brand)}
+.sec-label{color:var(--text2)}
+@media(max-width:420px){.mode-btn{padding:8px 7px}.club-badge{width:32px;height:32px}.topbar-title{font-size:13px}}
 </style>
 </head>
 <body>
@@ -415,7 +521,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
 <div id="pin-modal" class="pin-overlay hidden">
   <div class="pin-box">
     <div style="display:flex;justify-content:flex-end;margin-bottom:4px">
-      <button onclick="document.getElementById('pin-modal').classList.add('hidden')" style="background:none;border:none;font-size:22px;color:var(--text3);cursor:pointer">×</button>
+      <button onclick="closePinModal()" style="background:none;border:none;font-size:22px;color:var(--text3);cursor:pointer">×</button>
     </div>
     <div class="pin-icon">🔐</div>
     <div class="pin-title">Mode Víctor</div>
@@ -426,7 +532,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-msg" id="toast-msg"></span><button class="toast-close" onclick="hideToast()" aria-label="Tancar avís">×</button></div>
 
 <div id="sync-overlay" class="modal-overlay hidden" onclick="if(event.target===this)closeSyncPanel()">
   <div class="copy-week-modal">
@@ -443,16 +549,15 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
 </div>
 
 <div class="topbar" id="topbar">
-  <div style="display:flex;align-items:center">
+  <div class="topbar-left">
     <div class="club-badge" id="club-badge">CHT</div>
     <div class="topbar-info">
       <div class="topbar-title" id="club-name-lbl">Handbol Terrassa</div>
       <div class="topbar-sub">
         <span id="db-dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#aaa;flex-shrink:0"></span>
         <span id="db-status">Connectant...</span><button id="pend-badge" class="hidden" onclick="openSyncPanel()" title="Estat de sincronització" style="margin-left:6px;background:#fbbf24;color:#422006;border:none;cursor:pointer;border-radius:10px;padding:6px 10px;min-height:32px;font-size:12px;font-weight:700"></button>
-        <button class="refresh-btn" id="refresh-btn" onclick="manualRefresh()" aria-label="Actualitzar">↻</button>
-      </div>
-    </div>
+        </div>
+    </div><button class="refresh-btn" id="refresh-btn" onclick="manualRefresh()" aria-label="Actualitzar dades">↻</button>
   </div>
   <div class="mode-toggle" id="mode-toggle">
     <button class="mode-btn" id="mbtn-victor" onclick="setMode('victor')">🔐 Víctor</button>
@@ -481,7 +586,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
           <button class="wbtn" onclick="changeWeek(1)" aria-label="Setmana següent"><i class="ti ti-chevron-right"></i></button>
           <div id="victor-cal" class="cal-dropdown hidden"></div>
         </div>
-        <button id="sel-mode-btn" class="sel-mode-btn" onclick="toggleSelMode()" aria-label="Seleccionar sessions">☑️ Seleccionar</button>
+        <button id="sel-mode-btn" class="sel-mode-btn" onclick="toggleSelMode()" aria-label="Selecciona sessions">☑️ Selecciona</button>
         <button onclick="openCopyWeekModal()" aria-label="Copiar setmana" style="min-width:44px;height:44px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0">📋 Copiar</button>
       </div>
     </div>
@@ -493,7 +598,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
       <div class="stat"><div class="stat-v" id="sv3">—</div><div class="stat-l">Càrrega</div></div>
       <div class="stat"><div class="stat-v" id="sv4">0</div><div class="stat-l">Feedback</div></div>
     </div>
-    <div class="pgrid"><div class="pgrid-inner" id="pgrid"></div></div>
+    <div class="scroll-hint-wrap"><div class="pgrid" id="pgrid-wrap"><div class="pgrid-inner" id="pgrid"></div></div></div><div class="scroll-hint" aria-hidden="true">Desplaça la graella →</div>
     <div class="card"><div class="sec-label">Feedback rebut</div><div id="fb-list"><span style="font-size:12px;color:var(--text3)">Sense feedback.</span></div></div>
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
@@ -515,15 +620,15 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
       </div>
       <!-- Vista selector: Global / per categoria -->
       <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
-        <button class="cat-pill active" id="carga-view-global" onclick="setCargaView('global')" style="font-size:11px;padding:5px 12px">🌐 Global</button>
-        <button class="cat-pill" id="carga-view-Infantil" onclick="setCargaView('Infantil')" style="font-size:11px;padding:5px 12px">Infantil</button>
-        <button class="cat-pill" id="carga-view-Cadete" onclick="setCargaView('Cadete')" style="font-size:11px;padding:5px 12px">Cadete</button>
-        <button class="cat-pill" id="carga-view-Juvenil" onclick="setCargaView('Juvenil')" style="font-size:11px;padding:5px 12px">Juvenil</button>
-        <button class="cat-pill" id="carga-view-Senior" onclick="setCargaView('Senior')" style="font-size:11px;padding:5px 12px">Senior</button>
+        <button class="cat-pill active" id="carga-view-global" onclick="setCargaView('global')">🌐 Global</button>
+        <button class="cat-pill" id="carga-view-Infantil" onclick="setCargaView('Infantil')">Infantil</button>
+        <button class="cat-pill" id="carga-view-Cadete" onclick="setCargaView('Cadete')">Cadete</button>
+        <button class="cat-pill" id="carga-view-Juvenil" onclick="setCargaView('Juvenil')">Juvenil</button>
+        <button class="cat-pill" id="carga-view-Senior" onclick="setCargaView('Senior')">Senior</button>
       </div>
       <div class="legend-row">
         <div class="legend-item"><div class="legend-sq" style="background:#EAF3DE;border:1px solid #639922"></div>Baixa</div>
-        <div class="legend-item"><div class="legend-sq" style="background:#FAEEDA;border:1px solid #BA7517"></div>Mitjana</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#FAEEDA;border:1px solid #BA7517"></div>Mitja</div>
         <div class="legend-item"><div class="legend-sq" style="background:#FAECE7;border:1px solid #D85A30"></div>Alta</div>
         <div class="legend-item"><div class="legend-sq" style="background:#FCEBEB;border:1px solid #E24B4A"></div>Màxima</div>
         <div class="legend-item"><div class="legend-sq" style="background:rgba(59,109,17,.5);border:1px solid #3B6D11"></div>RPE</div>
@@ -539,7 +644,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
         <button onclick="openBibModal(null)" style="padding:6px 14px;font-size:12px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">+ Nova sessió</button>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-        <input type="search" id="lib-q-v" placeholder="🔎 Cerca sessió..." style="flex:1;min-width:160px;margin-bottom:0" oninput="setLibFilter('v','q',this.value)">
+        <input type="search" id="lib-q-v" placeholder="Cerca sessió…" style="flex:1;min-width:160px;margin-bottom:0" oninput="setLibFilter('v','q',this.value)">
         <select id="lib-tipo-v" style="width:auto;margin-bottom:0" onchange="setLibFilter('v','tipo',this.value)"><option value="">Tots els tipus</option></select>
       </div>
       <div class="lib-grid" id="lib-grid-v"></div>
@@ -563,21 +668,21 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
         <label class="mlbl">Categoria</label><select id="exp-cat" onchange="renderExpEquipos()"></select>
         <label class="mlbl">Equips</label><div class="eq-selector" id="exp-equipos" style="margin-bottom:14px"></div>
         <button onclick="renderExport()" style="width:100%;padding:13px;font-size:14px;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer;font-weight:700;margin-bottom:12px">Generar resum</button>
-        <div class="export-box" id="export-box">El resum apareixerà aquí...</div>
+        <div class="export-box" id="export-box">El resum apareixerà aquí…</div><div class="export-hint hidden" id="hint-export-box">Desplaça dins del quadre per veure-ho tot ↓</div>
         <button class="copy-btn" style="background:#25D366;border-color:#1DA851;color:#fff" onclick="shareBoxWhatsApp('export-box')">💬 Enviar per WhatsApp</button>
         <button class="copy-btn" id="copy-btn-resum" onclick="copyBox('export-box','copy-btn-resum')"><i class="ti ti-copy"></i> Copiar text</button>
       </div>
       <div id="epanel-partits" class="hidden">
         <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Equips que han marcat o no el partit del cap de setmana.</p>
         <button onclick="renderPartitsExport()" style="width:100%;padding:13px;font-size:14px;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer;font-weight:700;margin-bottom:12px">Generar resum</button>
-        <div class="export-box" id="partits-box">El resum apareixerà aquí...</div>
+        <div class="export-box" id="partits-box">El resum apareixerà aquí…</div><div class="export-hint hidden" id="hint-partits-box">Desplaça dins del quadre per veure-ho tot ↓</div>
         <button class="copy-btn" style="background:#25D366;border-color:#1DA851;color:#fff" onclick="shareBoxWhatsApp('partits-box')">💬 Enviar per WhatsApp</button>
         <button class="copy-btn" id="copy-btn-partits" onclick="copyBox('partits-box','copy-btn-partits')"><i class="ti ti-copy"></i> Copiar text</button>
       </div>
       <div id="epanel-feedback" class="hidden">
-        <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Compliment de feedback per equip amb RPE.</p>
+        <p style="font-size:12px;color:var(--text2);margin-bottom:12px">Seguiment del feedback per equip, amb RPE.</p>
         <button onclick="renderFeedbackExport()" style="width:100%;padding:13px;font-size:14px;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer;font-weight:700;margin-bottom:12px">Generar resum</button>
-        <div class="export-box" id="feedback-box">El resum apareixerà aquí...</div>
+        <div class="export-box" id="feedback-box">El resum apareixerà aquí…</div><div class="export-hint hidden" id="hint-feedback-box">Desplaça dins del quadre per veure-ho tot ↓</div>
         <button class="copy-btn" style="background:#25D366;border-color:#1DA851;color:#fff" onclick="shareBoxWhatsApp('feedback-box')">💬 Enviar per WhatsApp</button>
         <button class="copy-btn" id="copy-btn-feedback" onclick="copyBox('feedback-box','copy-btn-feedback')"><i class="ti ti-copy"></i> Copiar text</button>
       </div>
@@ -600,12 +705,12 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
       <label class="mlbl">URL imatge badge (opcional)</label><input type="text" id="cfg-club-img" placeholder="https://...">
       <label class="mlbl">Color principal</label>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-        <input type="color" id="cfg-club-color" style="width:60px;margin-bottom:0">
+        <input type="color" id="cfg-club-color" style="margin-bottom:0">
         <span style="font-size:12px;color:var(--text2)">Color de la capçalera i accents</span>
       </div>
       <label class="mlbl">Emoticona del club</label>
       <div class="emoji-grid" id="cfg-emoji-grid"></div>
-      <button onclick="saveClubConfig()" style="width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">Guardar canvis del club</button>
+      <button onclick="saveClubConfig()" style="width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">Desa els canvis del club</button>
     </div>
     <div class="card">
       <div class="cfg-section-title">🎨 Aspecte visual</div>
@@ -623,7 +728,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
       </div>
       <label class="mlbl">Text informatiu a la topbar</label>
       <input type="text" id="cfg-topbar-sub" placeholder="Ex: Temporada 2024-25">
-      <button onclick="saveVisualConfig()" style="width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">Guardar aspecte</button>
+      <button onclick="saveVisualConfig()" style="width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">Desa l’aspecte</button>
     </div>
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
@@ -631,7 +736,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
         <button onclick="addCategoria()" style="padding:6px 14px;font-size:12px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">+ Categoria</button>
       </div>
       <div id="cfg-cats"></div>
-      <button onclick="saveCatsConfig()" style="width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer;margin-top:8px">Guardar categories i equips</button>
+      <button onclick="saveCatsConfig()" style="width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer;margin-top:8px">Desa categories i equips</button>
     </div>
   </div>
 </div>
@@ -641,8 +746,8 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
     <div class="card" id="ent-sel-card"><div class="sec-label">Selecciona el teu equip</div><div class="eq-selector" id="ent-selector"></div></div>
     <div id="ent-placeholder" style="text-align:center;padding:40px 20px;color:var(--text3)">
       <i class="ti ti-users" style="font-size:48px;display:block;margin-bottom:12px"></i>
-      <div style="font-size:14px;font-weight:600;margin-bottom:6px">Selecciona el teu equip</div>
-      <div style="font-size:12px">Veuràs la planificació i podràs deixar feedback i marcar partits</div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:6px">Encara no has triat equip</div>
+      <div style="font-size:12px">Tria’l a dalt i veuràs la planificació, podràs deixar feedback i marcar partits</div>
     </div>
     <div id="ent-main" class="hidden">
       <div id="notif-banner" class="notif-banner hidden">
@@ -677,7 +782,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
       <div id="etab-biblioteca-content" class="hidden">
         <div class="card"><div class="sec-label">Consulta de sessions</div>
         <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-          <input type="search" id="lib-q-e" placeholder="🔎 Cerca sessió..." style="flex:1;min-width:160px;margin-bottom:0" oninput="setLibFilter('e','q',this.value)">
+          <input type="search" id="lib-q-e" placeholder="Cerca sessió…" style="flex:1;min-width:160px;margin-bottom:0" oninput="setLibFilter('e','q',this.value)">
           <select id="lib-tipo-e" style="width:auto;margin-bottom:0" onchange="setLibFilter('e','tipo',this.value)"><option value="">Tots els tipus</option></select>
         </div>
         <div class="lib-grid" id="lib-grid-e"></div></div>
@@ -743,7 +848,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
     <div class="modal-title" id="bm-title">Nova sessió</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div><label class="mlbl">Nom</label><input type="text" id="bm-name" placeholder="Ex: HIIT 3"></div>
-      <div><label class="mlbl">Tipus</label><select id="bm-tipo"><option value="HIIT">HIIT</option><option value="Fuerza">Fuerza</option><option value="Funcional">Funcional</option><option value="Carrera">Carrera</option><option value="Gym">Gym</option><option value="Libre">Libre</option></select></div>
+      <div><label class="mlbl">Tipus</label><select id="bm-tipo"><option value="HIIT">HIIT</option><option value="Fuerza">Força</option><option value="Funcional">Funcional</option><option value="Carrera">Cursa</option><option value="Gym">Gimnàs</option><option value="Libre">Lliure</option></select></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div><label class="mlbl">Subtítol</label><input type="text" id="bm-sub" placeholder="Ex: Parelles"></div>
@@ -771,7 +876,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
     <div class="modal-actions">
       <button class="btn btn-del" id="bm-del" onclick="doDelBib()"><i class="ti ti-trash"></i></button>
       <button class="btn btn-cancel" onclick="closeBibModal()">Cancel·lar</button>
-      <button class="btn btn-save" onclick="doSaveBib()">Guardar</button>
+      <button class="btn btn-save" onclick="doSaveBib()">Desa</button>
     </div>
   </div>
 </div>
@@ -785,13 +890,13 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
       <button class="modal-tab active" id="mtab-bib" onclick="setModalTab('biblioteca')">📚 Biblioteca</button>
       <button class="modal-tab" id="mtab-libre" onclick="setModalTab('libre')">✏️ Sessió lliure</button>
     </div>
-    <div id="mpanel-biblioteca"><label class="mlbl">Tipus de sessió</label><select id="m-tipo"><option value="">— Seleccionar —</option></select></div>
+    <div id="mpanel-biblioteca"><label class="mlbl">Tipus de sessió</label><select id="m-tipo"><option value="">— Tria una sessió —</option></select></div>
     <div id="mpanel-libre" class="hidden">
       <label class="mlbl">Títol de la sessió</label><input type="text" id="m-libre-titol" placeholder="Ex: Activació precompetitiva...">
       <label class="mlbl">Descripció / prescripció</label><textarea id="m-libre-desc" placeholder="Exercicis, sèries, temps..." style="min-height:100px"></textarea>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;background:var(--bg);border-radius:var(--radius-sm);border:1.5px solid var(--border)">
         <input type="checkbox" id="m-libre-save-bib" style="width:18px;height:18px;margin:0;accent-color:var(--brand);cursor:pointer">
-        <label for="m-libre-save-bib" style="font-size:12px;font-weight:700;color:var(--text2);cursor:pointer">Guardar també a la Biblioteca</label>
+        <label for="m-libre-save-bib" style="font-size:12px;font-weight:700;color:var(--text2);cursor:pointer">Desa també a la Biblioteca</label>
       </div>
     </div>
     <label class="mlbl">Càrrega</label>
@@ -806,7 +911,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
     <div class="modal-actions">
       <button class="btn btn-del" id="m-del" onclick="doDelSession()"><i class="ti ti-trash"></i></button>
       <button class="btn btn-cancel" onclick="closeModal()">Cancel·lar</button>
-      <button class="btn btn-save" onclick="doSaveSession()">Guardar</button>
+      <button class="btn btn-save" onclick="doSaveSession()">Desa</button>
     </div>
   </div>
 </div>
@@ -857,11 +962,13 @@ async function fbGet(path){return fbFetch(FB+path+'.json');}
 // es demana node a node. fbGetAll queda com a àlies per compatibilitat interna.
 async function fbGetAll(){return loadDataNodes();}
 
-function dbg(msg){try{const p=document.getElementById('dbg-panel');if(p&&typeof ST!=='undefined'&&ST.mode==='victor'){p.style.display='block';p.textContent=String(msg).slice(0,1200);}console.log(msg);}catch(e){}}
-window.addEventListener('error',e=>dbg('ERROR: '+e.message));
-window.addEventListener('unhandledrejection',e=>dbg('PROMISE: '+(e.reason?.message||String(e.reason))));
+let _dbgToastAt=0;
+function dbg(msg){try{console.log(msg);const s=String(msg);if(/SSE|Timeout|Network|refetch/i.test(s)&&Date.now()-_dbgToastAt>60000){_dbgToastAt=Date.now();toast('Connexió lenta: ho estem tornant a provar. Les dades es mantenen.',5000);}}catch(e){}}
+window.addEventListener('error',e=>{try{console.error(e.message);}catch(_){}});
+window.addEventListener('unhandledrejection',e=>{try{console.error(e.reason);}catch(_){}});
 
 const PIN='7159';
+function closePinModal(){document.getElementById('pin-modal').classList.add('hidden');if(ST.mode!=='victor')prefSet('cht_mode','entrenador');}
 function tryPin(){
   // El PIN només viu durant la convivència. Amb el tancament activat,
   // el Mode Víctor és el compte amb rol admin i el PIN ja no obre res.
@@ -971,7 +1078,13 @@ function sk(catName,team,di,wo){return catName+'|'+team+'|'+di+'|'+weekKey(wo);}
 function gS(k){return DB.sessions[fk(k)];}
 function gF(k){return DB.feedbacks[fk(k)];}
 function gP(k){return DB.partits[fk(k)];}
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
+function hideToast(){const el=document.getElementById('toast');if(el)el.classList.remove('show');}
+function toast(msg,ms){const el=document.getElementById('toast');const m=document.getElementById('toast-msg');if(!el)return;if(m)m.textContent=msg;else el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(hideToast,ms||3400);}
+const TIPO_LBL={Fuerza:'Força',Carrera:'Cursa',Gym:'Gimnàs',Libre:'Lliure',Funcional:'Funcional',HIIT:'HIIT'};
+function tipoLabel(x){return TIPO_LBL[x]||x||'';}
+function prefGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function prefSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+function scrollTopNow(){try{window.scrollTo({top:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}}
 
 // ══ Comptes d'entrenador (registre, espera, aprovació) ═════════════════════
 // Fitxa a /users/<uid>: {nombre, correo, equipoSolicitado, estado, equipoAsignado, rol, createdAt, updatedAt}
@@ -1258,7 +1371,8 @@ async function submitRecover(){
   catch(e){authFormError(e);}
 }
 // ── Administració de comptes (només rol admin) ──────────────────────────────
-let _adminUsers=null;
+let _adminUsers=null;let _adminFilter='pendiente';
+function setAdminFilter(f){_adminFilter=f;renderAdminUsers();}
 function renderAdminSecurity(){
   const lock=document.getElementById('admin-lock');const users=document.getElementById('admin-users');if(!lock||!users)return;
   if(!isAdmin()){
@@ -1275,7 +1389,7 @@ function renderAdminSecurity(){
 async function loadAdminUsers(){
   const users=document.getElementById('admin-users');
   if(!isAdmin()){renderAdminSecurity();return;}
-  if(users)users.innerHTML=`<p style="font-size:13px;color:var(--text2)">Carregant registres…</p>`;
+  if(users)users.innerHTML=`<div class="loading-row" role="status"><span class="spinner"></span>Carregant registres…</div>`;
   try{_adminUsers=(await fbGet('/users'))||{};renderAdminSecurity();}
   catch(e){if(users)users.innerHTML=`<p style="font-size:13px;color:var(--red);font-weight:700">No s'han pogut carregar els registres. Revisa la connexió.</p>`;}
 }
@@ -1285,14 +1399,18 @@ function renderAdminUsers(){
   const entries=Object.entries(_adminUsers).sort((a,b)=>(order[a[1].estado]??3)-(order[b[1].estado]??3)||String(a[1].nombre||'').localeCompare(String(b[1].nombre||'')));
   if(!entries.length){users.innerHTML=`<p style="font-size:13px;color:var(--text2);line-height:1.5">Encara no s'ha registrat ningú.</p>`;return;}
   const pend=entries.filter(([,u])=>u.estado==='pendiente').length;
-  users.innerHTML=(pend?`<p style="font-size:13px;font-weight:700;margin-bottom:10px">⏳ ${pend} en espera d'aprovació</p>`:'')+entries.map(([uid,u])=>{
+  const counts={tots:entries.length,pendiente:pend,aprobado:entries.filter(([,u])=>u.estado==='aprobado').length,rechazado:entries.filter(([,u])=>u.estado==='rechazado').length};
+  if(_adminFilter==='pendiente'&&!pend)_adminFilter='tots';
+  const shown=_adminFilter==='tots'?entries:entries.filter(([,u])=>u.estado===_adminFilter);
+  const filterRow=`<div class="admin-filter-row">${[['pendiente','⏳ Pendents'],['aprobado','✓ Aprovats'],['rechazado','Rebutjats'],['tots','Tots']].map(([f,l])=>`<button class="admin-filter${_adminFilter===f?' active':''}" aria-pressed="${_adminFilter===f}" onclick="setAdminFilter('${f}')">${_adminFilter===f?'✓ ':''}${l} (${counts[f]})</button>`).join('')}</div>`;
+  users.innerHTML=filterRow+(shown.length?'':`<p style="font-size:13px;color:var(--text2);padding:8px 2px">Cap compte en aquest estat.</p>`)+shown.map(([uid,u])=>{
     const sel=u.equipoAsignado||u.equipoSolicitado||'';
     const isSelf=uid===AUTH.uid;
     return `<div class="user-row"><div class="user-row-head"><b>${h(u.nombre||'(sense nom)')}${u.rol==='admin'?' 👑':''}${isSelf?' (tu)':''}</b><span class="estado-pill ${h(u.estado||'')}">${h({pendiente:'En espera',aprobado:'Aprovat',rechazado:'Rebutjat'}[u.estado]||u.estado||'')}</span></div>
     <div class="user-meta">${h(u.correo||'')}<br>Demana: ${h(teamLabel(u.equipoSolicitado))}${u.equipoAsignado?`<br>Assignat: <b>${h(teamLabel(u.equipoAsignado))}</b>`:''}</div>
     <label class="mlbl">Equip assignat</label>${teamSelectHTML('admin-team-'+uid,sel)}
     <div class="user-actions">
-      <button class="auth-btn" onclick="adminApprove('${esc(uid)}')">${u.estado==='aprobado'?'Guardar equip':'Aprovar amb aquest equip'}</button>
+      <button class="auth-btn" onclick="adminApprove('${esc(uid)}')">${u.estado==='aprobado'?'Desa l’equip':'Aprova amb aquest equip'}</button>
       ${isSelf?'':`<button class="auth-btn alt" onclick="adminReject('${esc(uid)}')">Rebutjar</button>`}
     </div></div>`;
   }).join('');
@@ -1380,12 +1498,12 @@ async function setTrainDays(equipId,days){
 }
 function renderTrainDaysSelector(){
   if(!ST.entEquipo)return;const days=getTrainDays(ST.entEquipo);
-  document.getElementById('train-days-selector').innerHTML=DIAS.map((d,i)=>`<button class="train-day-btn${days.includes(i)?' active':''}" onclick="toggleTrainDay(${i},this)">${d}</button>`).join('');
+  document.getElementById('train-days-selector').innerHTML=DIAS.map((d,i)=>`<button class="train-day-btn${days.includes(i)?' active':''}" aria-pressed="${days.includes(i)}" aria-label="${DIAS_FULL[i]}" onclick="toggleTrainDay(${i},this)">${d}</button>`).join('');
 }
 async function toggleTrainDay(di,btn){
   if(!ST.entEquipo)return;const days=[...getTrainDays(ST.entEquipo)];
   const idx=days.indexOf(di);if(idx>=0)days.splice(idx,1);else days.push(di);
-  btn.className='train-day-btn'+(days.includes(di)?' active':'');await setTrainDays(ST.entEquipo,days);renderEntContent();
+  btn.className='train-day-btn'+(days.includes(di)?' active':'');btn.setAttribute('aria-pressed',days.includes(di));await setTrainDays(ST.entEquipo,days);renderEntContent();
 }
 
 function wLabel(o){
@@ -1408,7 +1526,7 @@ function renderAll(){
 
 const _sse={sessions:null,feedbacks:null,partits:null,traindays:null,biblioteca:null,config:null};
 const _sseRefetch={};
-const _sseTimer={};const SSE_TIMEOUT=45000;
+const _sseTimer={};const SSE_TIMEOUT=120000;const _sseFail={};const _sseBusy={};function sseBackoff(node){const n=(_sseFail[node]=(_sseFail[node]||0)+1);return Math.min(60000,5000*Math.pow(2,Math.min(n-1,4)))+Math.floor(Math.random()*1500);}
 let _profileSSE=null,_profileRefetch=null;
 function sseUrl(path){return FB+path+'.json'+(AUTH.idToken?'?auth='+encodeURIComponent(AUTH.idToken):'');}
 function closeDataSSE(){Object.keys(_sse).forEach(node=>{if(_sse[node]){try{_sse[node].close();}catch(e){}_sse[node]=null;}clearTimeout(_sseTimer[node]);});}
@@ -1428,7 +1546,7 @@ function openProfileSSE(){
     if(JSON.stringify(AUTH.profile||null)!==before)await afterAuthChange(true);
   },400);};
   es.addEventListener('put',refetch);es.addEventListener('patch',refetch);
-  es.onerror=()=>{try{es.close();}catch(e){}if(_profileSSE===es)_profileSSE=null;setTimeout(()=>{if(AUTH.uid)ensureFreshToken().then(openProfileSSE);},10000);};
+  es.onerror=()=>{try{es.close();}catch(e){}if(_profileSSE===es)_profileSSE=null;setTimeout(()=>{if(AUTH.uid)ensureFreshToken().then(openProfileSSE);},30000);};
 }
 async function openSSE(node){
   if(!canAccessData())return;
@@ -1437,15 +1555,15 @@ async function openSSE(node){
   if(_sse[node]){try{_sse[node].close();}catch(e){}_sse[node]=null;}clearTimeout(_sseTimer[node]);
   const es=new EventSource(sseUrl('/'+node));
   function resetTimer(){clearTimeout(_sseTimer[node]);_sseTimer[node]=setTimeout(()=>openSSE(node),SSE_TIMEOUT);}
-  const refetch=()=>{clearTimeout(_sseRefetch[node]);_sseRefetch[node]=setTimeout(async()=>{try{
+  const refetch=()=>{clearTimeout(_sseRefetch[node]);_sseRefetch[node]=setTimeout(async()=>{if(_sseBusy[node]){refetch();return;}_sseBusy[node]=true;try{
       if(node==='biblioteca'){loadLibreFromDB(await fbGet('/biblioteca'));if(ST.tab==='biblioteca')renderBiblioteca('v');if(ST.entTab==='biblioteca')renderBiblioteca('e');}
       else if(node==='config'){loadConfig(await fbGet('/config'));initCatRow();renderEntSelector();renderAuthZone();applyAccessGate();renderAll();}
-      setConnected();}catch(err){dbg('SSE refetch err: '+err);}},400);};
-  es.addEventListener('put',e=>{resetTimer();if(node==='biblioteca'||node==='config'){refetch();return;}try{const {path,data}=JSON.parse(e.data);if(path==='/'||path===''||path==null){DB[node]=data??{};}else{const parts=path.replace(/^\//,'').split('/');let obj=DB[node];for(let i=0;i<parts.length-1;i++){if(obj[parts[i]]==null||typeof obj[parts[i]]!=='object')obj[parts[i]]={};obj=obj[parts[i]];}const lastKey=parts[parts.length-1];if(data==null){delete obj[lastKey];}else{obj[lastKey]=data;}}setConnected();renderAll();}catch(err){dbg('SSE put err: '+err);}});
-  es.addEventListener('patch',e=>{resetTimer();if(node==='biblioteca'||node==='config'){refetch();return;}try{const {path,data}=JSON.parse(e.data);let tgt;if(path==='/'||path===''||path==null){tgt=DB[node];}else{const parts=path.replace(/^\//,'').split('/');let obj=DB[node];for(let i=0;i<parts.length-1;i++){if(obj[parts[i]]==null||typeof obj[parts[i]]!=='object')obj[parts[i]]={};obj=obj[parts[i]];}const lastKey=parts[parts.length-1];obj[lastKey]=obj[lastKey]||{};tgt=obj[lastKey];}Object.assign(tgt,data??{});setConnected();renderAll();}catch(err){dbg('SSE patch err: '+err);}});
+      _sseFail[node]=0;setConnected();}catch(err){dbg('SSE refetch err: '+err);clearTimeout(_sseRefetch[node]);_sseRefetch[node]=setTimeout(refetch,sseBackoff(node));}finally{_sseBusy[node]=false;}},1200);};
+  es.addEventListener('put',e=>{resetTimer();_sseFail[node]=0;if(node==='biblioteca'||node==='config'){try{const _d=JSON.parse(e.data);if(_d.path==='/'||_d.path===''||_d.path==null){if(node==='biblioteca'){loadLibreFromDB(_d.data);if(ST.tab==='biblioteca')renderBiblioteca('v');if(ST.entTab==='biblioteca')renderBiblioteca('e');}else{loadConfig(_d.data);initCatRow();renderEntSelector();renderAuthZone();applyAccessGate();renderAll();}setConnected();return;}}catch(_){}refetch();return;}try{const {path,data}=JSON.parse(e.data);if(path==='/'||path===''||path==null){DB[node]=data??{};}else{const parts=path.replace(/^\//,'').split('/');let obj=DB[node];for(let i=0;i<parts.length-1;i++){if(obj[parts[i]]==null||typeof obj[parts[i]]!=='object')obj[parts[i]]={};obj=obj[parts[i]];}const lastKey=parts[parts.length-1];if(data==null){delete obj[lastKey];}else{obj[lastKey]=data;}}setConnected();renderAll();}catch(err){dbg('SSE put err: '+err);}});
+  es.addEventListener('patch',e=>{resetTimer();_sseFail[node]=0;if(node==='biblioteca'||node==='config'){refetch();return;}try{const {path,data}=JSON.parse(e.data);let tgt;if(path==='/'||path===''||path==null){tgt=DB[node];}else{const parts=path.replace(/^\//,'').split('/');let obj=DB[node];for(let i=0;i<parts.length-1;i++){if(obj[parts[i]]==null||typeof obj[parts[i]]!=='object')obj[parts[i]]={};obj=obj[parts[i]];}const lastKey=parts[parts.length-1];obj[lastKey]=obj[lastKey]||{};tgt=obj[lastKey];}Object.assign(tgt,data??{});setConnected();renderAll();}catch(err){dbg('SSE patch err: '+err);}});
   es.addEventListener('keep-alive',resetTimer);
-  es.addEventListener('cancel',()=>{try{es.close();}catch(e){}_sse[node]=null;setTimeout(()=>{if(canAccessData())ensureFreshToken().then(()=>openSSE(node));},3000);});
-  es.onerror=()=>{setDisconnected();clearTimeout(_sseTimer[node]);_sseTimer[node]=setTimeout(()=>{if(canAccessData())ensureFreshToken().then(()=>openSSE(node));},10000);};
+  es.addEventListener('cancel',()=>{try{es.close();}catch(e){}_sse[node]=null;setTimeout(()=>{if(canAccessData())ensureFreshToken().then(()=>openSSE(node));},sseBackoff(node));});
+  es.onerror=()=>{setDisconnected();try{es.close();}catch(e){}if(_sse[node]===es)_sse[node]=null;clearTimeout(_sseTimer[node]);_sseTimer[node]=setTimeout(()=>{if(canAccessData())ensureFreshToken().then(()=>openSSE(node));},sseBackoff(node));};
   _sse[node]=es;resetTimer();
 }
 function setConnected(){document.getElementById('db-dot').style.background='#4ade80';document.getElementById('db-status').textContent='En directe';document.getElementById('refresh-btn').classList.remove('spinning');}
@@ -1491,8 +1609,8 @@ function applyVisualConfig(cfg){
   if(!cfg)return;const style=VISUAL_STYLES[cfg.style||'default'];
   document.documentElement.style.setProperty('--radius',style.radius);document.documentElement.style.setProperty('--radius-sm',style.radiusSm);
   document.body.style.fontSize=FONT_SIZES[cfg.fontSize||'medium'];
-  document.querySelectorAll('.style-opt').forEach(b=>b.style.borderColor=b.dataset.style===(cfg.style||'default')?'var(--brand)':'var(--border)');
-  document.querySelectorAll('.font-opt').forEach(b=>b.style.borderColor=b.dataset.size===(cfg.fontSize||'medium')?'var(--brand)':'var(--border)');
+  document.querySelectorAll('.style-opt').forEach(b=>{const on=b.dataset.style===(cfg.style||'default');b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);});
+  document.querySelectorAll('.font-opt').forEach(b=>{const on=b.dataset.size===(cfg.fontSize||'medium');b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);});
 }
 function setVisualStyle(s){_visualCfg.style=s;applyVisualConfig(_visualCfg);}
 function setFontSize(s){_visualCfg.fontSize=s;applyVisualConfig(_visualCfg);}
@@ -1546,7 +1664,7 @@ async function migrateWeekKeys(){
   try{await loadAllData();}catch(e){}
   dbg('Migració setmanes: '+moved+' migrades, '+conflicts+' conflictes, '+errors+' errors\n'+log.join('\n'));
   renderAll();
-  toast('✅ '+moved+' migrades'+(conflicts+errors>0?' · ⚠️ '+(conflicts+errors)+' sense migrar (mira depuració)':''));
+  toast('✅ '+moved+' migrades'+(conflicts+errors>0?' · ⚠️ '+(conflicts+errors)+' sense migrar':''));
 }
 let _cfgKnown={c:new Set(),e:new Set()};
 async function saveCatsConfig(){
@@ -1577,31 +1695,34 @@ async function saveCatsConfig(){
 function renderConfigTab(){renderAdminSecurity();if(isAdmin()&&_adminUsers===null)loadAdminUsers();
   const {name,badge,color,emoji,img}=CFG.club;
   document.getElementById('cfg-club-name').value=name;document.getElementById('cfg-club-badge').value=badge;document.getElementById('cfg-club-color').value=color;document.getElementById('cfg-club-img').value=img||'';document.getElementById('cfg-topbar-sub').value=_visualCfg.topbarSub||'';
-  document.getElementById('cfg-emoji-grid').innerHTML=['—',...CLUB_EMOJIS].map(e=>`<div class="emoji-opt${(emoji||'')===e&&e!=='—'?' sel':''}" data-emoji="${e==='—'?'':e}" onclick="selClubEmoji(this)">${e}</div>`).join('');
+  document.getElementById('cfg-emoji-grid').innerHTML=['—',...CLUB_EMOJIS].map(e=>{const on=((emoji||'')===e&&e!=='—')||(e==='—'&&!emoji);return `<button type="button" class="emoji-opt${on?' sel':''}" aria-pressed="${on}" aria-label="${e==='—'?'Sense emoticona':'Emoticona '+e}" data-emoji="${e==='—'?'':e}" onclick="selClubEmoji(this)">${e}</button>`;}).join('');
   applyVisualConfig(_visualCfg);renderCfgCats();
 }
-function selClubEmoji(el){document.querySelectorAll('.emoji-opt').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');}
+function selClubEmoji(el){document.querySelectorAll('.emoji-opt').forEach(e=>{e.classList.remove('sel');e.setAttribute('aria-pressed','false');});el.classList.add('sel');el.setAttribute('aria-pressed','true');}
 function renderCfgCats(){
   _cfgKnown={c:new Set((CFG.categories||[]).map(c=>c.id)),e:new Set((CFG.categories||[]).flatMap(c=>(c.equips||[]).map(e=>e.id)))};
   document.getElementById('cfg-cats').innerHTML=(CFG.categories||[]).map(cat=>`
     <div class="cat-cfg-block" data-cat-id="${h(cat.id)}">
-      <div class="cat-cfg-header"><div class="color-preview" style="background:${h(cat.color)}"></div><input type="color" class="cat-color-input" value="${h(cat.color)}" style="width:40px;height:34px;padding:2px 4px;margin-bottom:0;flex-shrink:0" onchange="this.previousElementSibling.style.background=this.value"><input type="text" class="cat-name-input" value="${h(cat.name)}" placeholder="Nom categoria" style="flex:1;margin-bottom:0;font-weight:700"><button onclick="removeCategoria(this)" style="width:34px;height:34px;flex-shrink:0;border:1.5px solid var(--red-b);border-radius:var(--radius-sm);background:var(--red-l);color:var(--red);cursor:pointer;font-size:16px">×</button></div>
+      <div class="cat-cfg-header"><div class="color-preview" style="background:${h(cat.color)}"></div><input type="color" class="cat-color-input" value="${h(cat.color)}" style="margin-bottom:0" onchange="this.previousElementSibling.style.background=this.value"><input type="text" class="cat-name-input" value="${h(cat.name)}" placeholder="Nom categoria" style="flex:1;margin-bottom:0;font-weight:700"><button onclick="removeCategoria(this)" style="width:34px;height:34px;flex-shrink:0;border:1.5px solid var(--red-b);border-radius:var(--radius-sm);background:var(--red-l);color:var(--red);cursor:pointer;font-size:16px">×</button></div>
       <div class="eq-list">${(cat.equips||[]).map(eq=>renderEqCfgRow(eq,cat.color)).join('')}</div>
       <button class="add-eq-btn" onclick="addEquip(this)">+ Afegir equip</button>
     </div>`).join('');
 }
-function renderEqCfgRow(eq,catColor){const c=eq.color||catColor||'#888888';return `<div class="eq-cfg-row" data-eq-id="${h(eq.id)}"><input type="text" value="${h(eq.n)}" placeholder="Nom equip" style="flex:1;min-width:80px"><button class="g-toggle ${h(eq.g)}" data-g="${h(eq.g)}" onclick="toggleGender(this)">${eq.g==='m'?'M':'F'}</button><input type="color" class="eq-color-input" value="${c}" title="Color equip" style="width:34px;height:34px;padding:2px 4px;margin-bottom:0;flex-shrink:0;border-radius:var(--radius-sm)"><button class="del-btn" onclick="this.closest('.eq-cfg-row').remove()">×</button></div>`;}
-function addCategoria(){const div=document.createElement('div');div.className='cat-cfg-block';div.dataset.catId='cat_'+Date.now();div.innerHTML=`<div class="cat-cfg-header"><div class="color-preview" style="background:#888"></div><input type="color" class="cat-color-input" value="#888888" style="width:40px;height:34px;padding:2px 4px;margin-bottom:0;flex-shrink:0" onchange="this.previousElementSibling.style.background=this.value"><input type="text" class="cat-name-input" value="" placeholder="Nom categoria" style="flex:1;margin-bottom:0;font-weight:700"><button onclick="removeCategoria(this)" style="width:34px;height:34px;flex-shrink:0;border:1.5px solid var(--red-b);border-radius:var(--radius-sm);background:var(--red-l);color:var(--red);cursor:pointer;font-size:16px">×</button></div><div class="eq-list"></div><button class="add-eq-btn" onclick="addEquip(this)">+ Afegir equip</button>`;document.getElementById('cfg-cats').appendChild(div);}
+function renderEqCfgRow(eq,catColor){const c=eq.color||catColor||'#888888';return `<div class="eq-cfg-row" data-eq-id="${h(eq.id)}"><input type="text" value="${h(eq.n)}" placeholder="Nom equip" style="flex:1;min-width:80px"><button class="g-toggle ${h(eq.g)}" data-g="${h(eq.g)}" onclick="toggleGender(this)">${eq.g==='m'?'M':'F'}</button><input type="color" class="eq-color-input" value="${c}" title="Color equip" style="margin-bottom:0"><button class="del-btn" onclick="this.closest('.eq-cfg-row').remove()">×</button></div>`;}
+function addCategoria(){const div=document.createElement('div');div.className='cat-cfg-block';div.dataset.catId='cat_'+Date.now();div.innerHTML=`<div class="cat-cfg-header"><div class="color-preview" style="background:#888"></div><input type="color" class="cat-color-input" value="#888888" style="margin-bottom:0" onchange="this.previousElementSibling.style.background=this.value"><input type="text" class="cat-name-input" value="" placeholder="Nom categoria" style="flex:1;margin-bottom:0;font-weight:700"><button onclick="removeCategoria(this)" style="width:34px;height:34px;flex-shrink:0;border:1.5px solid var(--red-b);border-radius:var(--radius-sm);background:var(--red-l);color:var(--red);cursor:pointer;font-size:16px">×</button></div><div class="eq-list"></div><button class="add-eq-btn" onclick="addEquip(this)">+ Afegir equip</button>`;document.getElementById('cfg-cats').appendChild(div);}
 function removeCategoria(btn){if(!confirm('Eliminar categoria?'))return;btn.closest('.cat-cfg-block').remove();}
-function addEquip(btn){const row=document.createElement('div');row.className='eq-cfg-row';row.dataset.eqId='eq_'+Date.now();const catColor=btn.closest('.cat-cfg-block').querySelector('.cat-color-input').value||'#888888';row.innerHTML=`<input type="text" value="" placeholder="Nom equip" style="flex:1;min-width:80px"><button class="g-toggle m" data-g="m" onclick="toggleGender(this)">M</button><input type="color" class="eq-color-input" value="${catColor}" title="Color equip" style="width:34px;height:34px;padding:2px 4px;margin-bottom:0;flex-shrink:0;border-radius:var(--radius-sm)"><button class="del-btn" onclick="this.closest('.eq-cfg-row').remove()">×</button>`;btn.closest('.cat-cfg-block').querySelector('.eq-list').appendChild(row);}
+function addEquip(btn){const row=document.createElement('div');row.className='eq-cfg-row';row.dataset.eqId='eq_'+Date.now();const catColor=btn.closest('.cat-cfg-block').querySelector('.cat-color-input').value||'#888888';row.innerHTML=`<input type="text" value="" placeholder="Nom equip" style="flex:1;min-width:80px"><button class="g-toggle m" data-g="m" onclick="toggleGender(this)">M</button><input type="color" class="eq-color-input" value="${catColor}" title="Color equip" style="margin-bottom:0"><button class="del-btn" onclick="this.closest('.eq-cfg-row').remove()">×</button>`;btn.closest('.cat-cfg-block').querySelector('.eq-list').appendChild(row);}
 function toggleGender(btn){const g=btn.dataset.g==='m'?'f':'m';btn.dataset.g=g;btn.className='g-toggle '+g;btn.textContent=g==='m'?'M':'F';}
 
 function activateVictor(){
   if(AUTH.locked&&!isAdmin()){applyAccessGate();return;}
   if(!AUTH.locked&&!isAdmin()&&!ST.pinVerified&&sessionStorage.getItem('cht_pin')!=='1')return;
-  ST.mode='victor';document.getElementById('view-victor').classList.remove('hidden');document.getElementById('view-entrenador').classList.add('hidden');
+  ST.mode='victor';prefSet('cht_mode','victor');document.getElementById('view-victor').classList.remove('hidden');document.getElementById('view-entrenador').classList.add('hidden');
   document.getElementById('mbtn-victor').classList.add('active');document.getElementById('mbtn-ent').classList.remove('active');
+  const _fab=document.getElementById('wa-fab');if(_fab)_fab.classList.add('hidden');
+  const _sc=prefGet('cht_cat');const _ci=getCats().findIndex(c=>c.name===_sc);if(_ci>=0)ST.catIdx=_ci;
   initCatRow();updateLabels();renderPlanner();
+  const _st=prefGet('cht_tab');if(_st&&_st!==ST.tab&&['planificador','cargas','biblioteca','exportar','configuracio'].includes(_st))setTab(_st);
 }
 function setMode(m){
   if(m==='victor'){
@@ -1610,22 +1731,22 @@ function setMode(m){
     if(ST.pinVerified||sessionStorage.getItem('cht_pin')==='1'){ST.pinVerified=true;activateVictor();return;}
     document.getElementById('pin-modal').classList.remove('hidden');setTimeout(()=>document.getElementById('pin-input').focus(),80);return;
   }
-  ST.mode='entrenador';if(!isAdmin()){ST.pinVerified=false;sessionStorage.removeItem('cht_pin');}
-  document.getElementById('view-victor').classList.add('hidden');document.getElementById('view-entrenador').classList.remove('hidden');document.getElementById('mbtn-victor').classList.remove('active');document.getElementById('mbtn-ent').classList.add('active');renderEntSelector();
+  ST.mode='entrenador';prefSet('cht_mode','entrenador');scrollTopNow();if(!isAdmin()){ST.pinVerified=false;sessionStorage.removeItem('cht_pin');}
+  document.getElementById('view-victor').classList.add('hidden');document.getElementById('view-entrenador').classList.remove('hidden');document.getElementById('mbtn-victor').classList.remove('active');document.getElementById('mbtn-ent').classList.add('active');const _f=document.getElementById('wa-fab');if(_f)_f.classList.toggle('hidden',!ST.entEquipo);renderEntSelector();
 }
 function setTab(t){
-  ST.tab=t;['planificador','cargas','biblioteca','exportar','configuracio'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));
+  ST.tab=t;prefSet('cht_tab',t);scrollTopNow();['planificador','cargas','biblioteca','exportar','configuracio'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));
   document.querySelectorAll('.bnav-item').forEach(b=>b.className='bnav-item'+(b.dataset.tab===t?' active':''));
-  if(t==='cargas')renderCargas();if(t==='biblioteca')renderBiblioteca('v');if(t==='exportar'){renderExpCatSelect();renderExpEquipos();renderActiveExport();}if(t==='configuracio')renderConfigTab();
+  if(t==='cargas')setCargaView(cargaView);if(t==='biblioteca')renderBiblioteca('v');if(t==='exportar'){renderExpCatSelect();renderExpEquipos();renderActiveExport();}if(t==='configuracio')renderConfigTab();
 }
 function setEntTab(t){
-  ST.entTab=t;document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');
+  ST.entTab=t;scrollTopNow();document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');
   const col=ST.entCat?getCatByName(ST.entCat)||{color:'#C0152A',light:'#FDEAEA'}:{color:'#C0152A',light:'#FDEAEA'};
   [['s','setmana'],['b','biblioteca']].forEach(([x,v])=>{const el=document.getElementById('etab-'+x);const active=t===v;el.className='ent-tab'+(active?' active':'');el.style.background=active?col.color:col.light;el.style.color=active?'#fff':col.color;el.style.borderColor=active?col.color:'transparent';});
   if(t==='biblioteca')renderBiblioteca('e');
 }
-function setCatIdx(i){ST.catIdx=i;initCatRow();renderPlanner();}
-function initCatRow(){document.getElementById('cat-row').innerHTML=getCats().map((c,i)=>{const active=i===ST.catIdx;return `<button class="cat-pill" onclick="setCatIdx(${i})" style="background:${active?c.color:c.light};color:${active?'#fff':c.color};border-color:${active?c.color:'transparent'}">${h(c.name)}</button>`;}).join('');}
+function setCatIdx(i){ST.catIdx=i;const c=getCats()[i];if(c)prefSet('cht_cat',c.name);initCatRow();renderPlanner();}
+function initCatRow(){document.getElementById('cat-row').innerHTML=getCats().map((c,i)=>{const active=i===ST.catIdx;return `<button class="cat-pill" aria-pressed="${active}" onclick="setCatIdx(${i})" style="background:${active?c.color:c.light};color:${active?'#fff':c.color};border-color:${active?c.color:c.color}">${active?'✓ ':''}${h(c.name)}</button>`;}).join('');}
 function currentCat(){return getCats()[ST.catIdx]||getCats()[0];}
 function changeWeek(d){ST.weekOff+=d;updateLabels();renderPlanner();}
 function changeEntWeek(d){ST.entWeekOff+=d;ST.entDay=null;updateEntLabel();ST.expandedDays={};renderEntContent();}
@@ -1691,8 +1812,8 @@ async function onDrop(e,catName,team,di,wo){
 function setExpTab(t){ST.expTab=t;['resum','partits','feedback'].forEach(x=>{document.getElementById('etab-'+x).className='exp-tab'+(x===t?' active':'');document.getElementById('epanel-'+x).classList.toggle('hidden',x!==t);});renderActiveExport();}
 function renderActiveExport(){updateLabels();if(ST.expTab==='resum'){renderExpCatSelect();renderExpEquipos();renderExport();}else if(ST.expTab==='partits')renderPartitsExport();else if(ST.expTab==='feedback')renderFeedbackExport();}
 function renderExpCatSelect(){const sel=document.getElementById('exp-cat');const cur=sel.value;sel.innerHTML=getCats().map(c=>`<option value="${h(c.name)}">${h(c.name)}</option>`).join('');if(cur&&getCats().find(c=>c.name===cur))sel.value=cur;}
-function renderExpEquipos(){const catName=document.getElementById('exp-cat').value;const cat=getCatByName(catName);if(!cat)return;if(!ST.expEquipos[catName])ST.expEquipos[catName]={};document.getElementById('exp-equipos').innerHTML=(cat.equips||[]).map(eq=>{const sel=ST.expEquipos[catName][eq.n]!==false;return `<button class="eq-btn${sel?' active':''}" onclick="toggleExpEq('${esc(catName)}','${esc(eq.n)}',this)">${h(eq.n)}</button>`;}).join('');}
-function toggleExpEq(cat,name,btn){if(!ST.expEquipos[cat])ST.expEquipos[cat]={};ST.expEquipos[cat][name]=ST.expEquipos[cat][name]===false?true:false;btn.className='eq-btn'+(ST.expEquipos[cat][name]!==false?' active':'');}
+function renderExpEquipos(){const catName=document.getElementById('exp-cat').value;const cat=getCatByName(catName);if(!cat)return;if(!ST.expEquipos[catName])ST.expEquipos[catName]={};document.getElementById('exp-equipos').innerHTML=(cat.equips||[]).map(eq=>{const sel=ST.expEquipos[catName][eq.n]!==false;return `<button class="eq-btn${sel?' active':''}" aria-pressed="${sel}" data-name="${h(eq.n)}" onclick="toggleExpEq('${esc(catName)}','${esc(eq.n)}',this)">${sel?'✓ ':''}${h(eq.n)}</button>`;}).join('');}
+function toggleExpEq(cat,name,btn){if(!ST.expEquipos[cat])ST.expEquipos[cat]={};ST.expEquipos[cat][name]=ST.expEquipos[cat][name]===false?true:false;const sel=ST.expEquipos[cat][name]!==false;btn.className='eq-btn'+(sel?' active':'');btn.setAttribute('aria-pressed',sel);btn.textContent=(sel?'✓ ':'')+name;renderExport();}
 function renderExport(){
   const catName=document.getElementById('exp-cat')?.value;const wo=ST.weekOff;const cat=getCatByName(catName);if(!cat)return;
   let txt=`🏐 *${CFG.club.name.toUpperCase()} — PREPARACIÓ FÍSICA*\n📋 Categoria: *${catName}*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n`;
@@ -1701,19 +1822,20 @@ function renderExport(){
     DIAS_FULL.forEach((dia,di)=>{const key=sk(catName,eq.n,di,wo);const s=gS(key);const isP=gP(key);const fb=gF(key);if(isP){hasSes=true;txt+=`  ${dia}: 🤾 PARTIT\n`;}else if(s){hasSes=true;txt+=`  ${dia}: ${{baja:'🟢',media:'🟡',alta:'🟠',max:'🔴'}[s.carga]} ${s.tipo}\n`;if(s.nota)txt+=`    📌 ${s.nota}\n`;if(fb&&fb.status){const st={ok:'✅',parcial:'⚠️',no:'❌'}[fb.status];txt+=`    ${st} Feedback`;if(fb.rpe)txt+=` · RPE: ${fb.rpe}/10`;txt+='\n';if(fb.note)txt+=`    💬 "${fb.note}"\n`;}}});
     if(!hasSes)txt+=`  Sense sessions programades\n`;txt+='\n';
   });
-  txt+=`━━━━━━━━━━━━━━━━━━\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('export-box').textContent=txt;
+  txt+=`━━━━━━━━━━━━━━━━━━\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('export-box').textContent=txt;requestAnimationFrame(()=>updateExportHint('export-box'));
 }
 function renderPartitsExport(){
   const wo=ST.weekOff;const amb=[];const sense=[];getCats().forEach(cat=>{(cat.equips||[]).forEach(eq=>{let ok=false;WE.forEach(di=>{if(gP(sk(cat.name,eq.n,di,wo)))ok=true;});(ok?amb:sense).push({cat:cat.name,name:eq.n});});});
-  let txt=`🤾 *PARTITS CAP DE SETMANA*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n✅ *HAN MARCAT PARTIT (${amb.length})*\n`;if(amb.length)amb.forEach(e=>txt+=`  · ${e.cat} — ${e.name}\n`);else txt+=`  Cap equip\n`;txt+=`\n❌ *SENSE PARTIT MARCAT (${sense.length})*\n`;if(sense.length)sense.forEach(e=>txt+=`  · ${e.cat} — ${e.name}\n`);else txt+=`  Tots han marcat ✅\n`;txt+=`\n━━━━━━━━━━━━━━━━━━\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('partits-box').textContent=txt;
+  let txt=`🤾 *PARTITS CAP DE SETMANA*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n✅ *HAN MARCAT PARTIT (${amb.length})*\n`;if(amb.length)amb.forEach(e=>txt+=`  · ${e.cat} — ${e.name}\n`);else txt+=`  Cap equip\n`;txt+=`\n❌ *SENSE PARTIT MARCAT (${sense.length})*\n`;if(sense.length)sense.forEach(e=>txt+=`  · ${e.cat} — ${e.name}\n`);else txt+=`  Tots han marcat ✅\n`;txt+=`\n━━━━━━━━━━━━━━━━━━\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('partits-box').textContent=txt;requestAnimationFrame(()=>updateExportHint('partits-box'));
 }
 function renderFeedbackExport(){
   const wo=ST.weekOff;let txt=`✅ *COMPLIMENT DE FEEDBACK*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n`;
   let totalSes=0,totalFb=0,rpeSum=0,rpeCnt=0;
   getCats().forEach(cat=>{txt+=`*${cat.name}*\n`;(cat.equips||[]).forEach(eq=>{let sessions=0,feedback=0,eqRpeSum=0,eqRpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,wo);const s=gS(key);const fb=gF(key);if(gP(key))continue;if(s){sessions++;if(fb&&fb.status){feedback++;if(fb.rpe){eqRpeSum+=fb.rpe;eqRpeCnt++;rpeSum+=fb.rpe;rpeCnt++;}}}}totalSes+=sessions;totalFb+=feedback;const pct=sessions>0?Math.round(feedback/sessions*100):null;const icon=pct===null?'⚪':pct===100?'✅':pct>=50?'⚠️':'❌';txt+=`  ${icon} ${eq.n}: ${pct===null?'Sense sessions':`${feedback}/${sessions} (${pct}%)`}`;if(eqRpeCnt>0)txt+=` · RPE ${(eqRpeSum/eqRpeCnt).toFixed(1)}`;txt+='\n';});txt+='\n';});
-  const pctG=totalSes>0?Math.round(totalFb/totalSes*100):0;txt+=`━━━━━━━━━━━━━━━━━━\n📊 *Global: ${totalFb}/${totalSes} (${pctG}%)*`;if(rpeCnt>0)txt+=` · RPE mitjà ${(rpeSum/rpeCnt).toFixed(1)}`;txt+=`\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('feedback-box').textContent=txt;
+  const pctG=totalSes>0?Math.round(totalFb/totalSes*100):0;txt+=`━━━━━━━━━━━━━━━━━━\n📊 *Global: ${totalFb}/${totalSes} (${pctG}%)*`;if(rpeCnt>0)txt+=` · RPE mitjà ${(rpeSum/rpeCnt).toFixed(1)}`;txt+=`\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('feedback-box').textContent=txt;requestAnimationFrame(()=>updateExportHint('feedback-box'));
 }
-function _boxText(boxId){const t=(document.getElementById(boxId)?.textContent||'').trim();return (!t||t==='El resum apareixerà aquí...')?'':t;}
+function updateExportHint(boxId){const b=document.getElementById(boxId);const hint=document.getElementById('hint-'+boxId);if(b&&hint)hint.classList.toggle('hidden',b.scrollHeight<=b.clientHeight+4);}
+function _boxText(boxId){const t=(document.getElementById(boxId)?.textContent||'').trim();return (!t||t==='El resum apareixerà aquí…')?'':t;}
 async function copyBox(boxId,btnId){
   const txt=_boxText(boxId);if(!txt){toast('⚠️ Genera primer el resum');return;}
   const btn=document.getElementById(btnId);
@@ -1734,7 +1856,7 @@ async function shareBoxWhatsApp(boxId){
 }
 
 function setModalTab(t){ST.modalTab=t;document.getElementById('mtab-bib').className='modal-tab'+(t==='biblioteca'?' active':'');document.getElementById('mtab-libre').className='modal-tab'+(t==='libre'?' active':'');document.getElementById('mpanel-biblioteca').classList.toggle('hidden',t!=='biblioteca');document.getElementById('mpanel-libre').classList.toggle('hidden',t!=='libre');}
-function populateTipoSelect(){const sel=document.getElementById('m-tipo');const cur=sel.value;sel.innerHTML='<option value="">— Seleccionar —</option>'+BIBLIOTECA.filter(b=>!b.deleted).map(b=>`<option value="${h(b.name)}">${h(b.name)}</option>`).join('');if(cur)sel.value=cur;}
+function populateTipoSelect(){const sel=document.getElementById('m-tipo');const cur=sel.value;sel.innerHTML='<option value="">— Tria una sessió —</option>'+BIBLIOTECA.filter(b=>!b.deleted).map(b=>`<option value="${h(b.name)}">${h(b.name)}</option>`).join('');if(cur)sel.value=cur;}
 function openModal(catName,team,di,wo){
   if(ST.selMode){toggleCellSel(catName,team,di,wo);return;}if(ST.pasteMode){pasteFromClipboard(catName,team,di,wo);return;}
   const key=sk(catName,team,di,wo);const ex=gS(key);ST.modal={catName,team,di,wo,key};
@@ -1827,7 +1949,7 @@ async function doSaveBib(){
   };
   const idx=BIBLIOTECA.findIndex(x=>x.id===id);if(idx>=0)BIBLIOTECA[idx]=entry;else BIBLIOTECA.push(entry);
   closeBibModal();renderBiblioteca('v');
-  try{await fbSet('/biblioteca/'+id,entry);toast('✅ Sessió guardada');}catch(e){dbg('BIB ERR: '+e.message);toast('❌ Error guardant.');}
+  try{await fbSet('/biblioteca/'+id,entry);toast('✅ Sessió desada');}catch(e){dbg('BIB ERR: '+e.message);toast('❌ No s’ha pogut desar.');}
 }
 async function doDelBib(){
   if(!_bibEditId)return;const id=_bibEditId;const s=BIBLIOTECA.find(x=>x.id===id);
@@ -1855,19 +1977,20 @@ function renderBiblioteca(t){
   el.innerHTML=list.map(s=>{
     const tc=T_COL[s.tipo]||'#888';const tb=T_BG[s.tipo]||'#eee';
     const visBtn=t==='v'?`<button class="vis-btn ${s.hidden?'hidden-s':'visible'}" onclick="event.stopPropagation();toggleBibVisibility('${esc(s.id)}')">${s.hidden?'🙈 Oculta':'👁️ Visible'}</button>`:'';
-    const editBtn=t==='v'?`<button onclick="event.stopPropagation();openBibModal('${esc(s.id)}')" style="margin-top:4px;width:100%;padding:4px;font-size:12px;font-weight:700;border:1.5px solid ${h(tc)};border-radius:4px;background:transparent;color:${h(tc)};cursor:pointer">✏️ Editar</button>`:'';
-    return `<div class="lib-card${sel===s.id?' sel':''}${s.hidden?' hidden-card':''}" style="background:${h(tb)};color:${h(tc)}" onclick="selLib('${esc(s.id)}','${t}')"><div class="lib-type" style="background:rgba(0,0,0,.1);color:${h(tc)}">${h(s.tipo)}</div><div class="lib-name">${h(s.name)}</div><div class="lib-meta">${h(s.sub)} · ${h(s.carga)}</div>${visBtn}${editBtn}</div>`;
+    const editBtn=t==='v'?`<button class="lib-edit-btn" onclick="event.stopPropagation();openBibModal('${esc(s.id)}')">✏️ Edita</button>`:'';
+    return `<div class="lib-card${sel===s.id?' sel':''}${s.hidden?' hidden-card':''}" style="background:${h(tb)};color:${h(tc)}" onclick="selLib('${esc(s.id)}','${t}')"><div class="lib-type" style="background:rgba(0,0,0,.1);color:${h(tc)}">${sel===s.id?'✓ ':''}${h(tipoLabel(s.tipo))}</div><div class="lib-name">${h(s.name)}</div><div class="lib-meta">${h(s.sub)} · ${h(s.carga)}</div>${visBtn}${editBtn}</div>`;
   }).join('');
   if(sel)renderLibDetail(sel,t);
 }
-function selLib(id,t){if(t==='v')ST.libSelV=id;else ST.libSelE=id;renderBiblioteca(t);}
+function selLib(id,t){if(t==='v')ST.libSelV=id;else ST.libSelE=id;renderBiblioteca(t);setTimeout(()=>{const d=document.querySelector('#lib-detail-'+t+' .lib-detail');if(d){d.classList.add('flash');d.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>d.classList.remove('flash'),2200);}},60);}
+function closeLibDetail(t){if(t==='v')ST.libSelV=null;else ST.libSelE=null;const el=document.getElementById('lib-detail-'+t);if(el)el.innerHTML='';renderBiblioteca(t);}
 function renderLibDetail(id,t){
   const s=BIBLIOTECA.find(x=>x.id===id);if(!s)return;const tc=T_COL[s.tipo]||'#888';const tb=T_BG[s.tipo]||'#eee';
   const el=document.getElementById(t==='v'?'lib-detail-v':'lib-detail-e');if(!el)return;
   const pdfBtn=s.pdf?`<a href="${safeUrl(s.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`:'';
   const presBtn=(s.ex||[]).length?`<button onclick="openPresFromLib('${esc(s.id)}')" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#DC2626;border:none;border-radius:8px;padding:10px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">▶ Presentació</button>`:'';
   const actionBtns=(pdfBtn||presBtn)?`<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">${pdfBtn}${presBtn}</div>`:'';
-  el.innerHTML=`<div class="lib-detail"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="lib-type" style="background:${h(tb)};color:${h(tc)}">${h(s.tipo)}</span><h3>${h(s.name)}</h3><span style="margin-left:auto;font-size:11px;color:var(--text2);font-weight:700">${h(s.carga)}</span></div>${actionBtns}<p>${h(s.desc||'')}</p><div class="sec-label">Material</div><div style="margin-bottom:12px">${(s.mat||[]).length?(s.mat||[]).map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join(''):'<span class="mat-tag">Sense material</span>'}</div>${(s.ex||[]).length?`<div class="sec-label">Exercicis (${s.ex.length})</div><div class="ex-grid">${s.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${e.gif?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`:''}</div>`;
+  el.innerHTML=`<div class="lib-detail"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="lib-type" style="background:${h(tb)};color:${h(tc)}">${h(tipoLabel(s.tipo))}</span><h3 style="flex:1;min-width:120px">${h(s.name)}</h3><span style="font-size:11px;color:var(--text2);font-weight:700">${h(s.carga)}</span><button class="expand-btn" onclick="closeLibDetail('${t}')">× Tanca</button></div>${actionBtns}<p>${h(s.desc||'')}</p><div class="sec-label">Material</div><div style="margin-bottom:12px">${(s.mat||[]).length?(s.mat||[]).map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join(''):'<span class="mat-tag">Sense material</span>'}</div>${(s.ex||[]).length?`<div class="sec-label">Exercicis (${s.ex.length})</div><div class="ex-grid">${s.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${e.gif?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`:''}</div>`;
 }
 
 function renderPlanner(){
@@ -1915,7 +2038,7 @@ function renderFbList(){
 }
 function renderHorarisResum(){
   const el=document.getElementById('horaris-resum');if(!el)return;const cat=currentCat();if(!cat)return;let html='';
-  (cat.equips||[]).forEach(eq=>{const days=getTrainDays(cat.name+'|'+eq.n);if(!days.length)return;const eqColor=getEqColor(cat,eq);html+=`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap"><span style="font-size:11px;font-weight:700;min-width:90px">${h(eq.n)}</span>${DIAS.map((d,i)=>`<span style="font-size:12px;padding:2px 7px;border-radius:10px;font-weight:700;background:${days.includes(i)?eqColor:'var(--bg)'};color:${days.includes(i)?'#fff':'var(--text3)'};border:1px solid ${days.includes(i)?eqColor:'var(--border)'}">${d}</span>`).join('')}</div>`;});
+  (cat.equips||[]).forEach(eq=>{const days=getTrainDays(cat.name+'|'+eq.n);if(!days.length)return;const eqColor=getEqColor(cat,eq);html+=`<div class="horaris-row"><span class="horaris-name">${h(eq.n)}</span><span class="horaris-pills">${DIAS.map((d,i)=>`<span class="horaris-pill" style="background:${days.includes(i)?eqColor:'var(--bg)'};color:${days.includes(i)?'#fff':'var(--text2)'};border:1px solid ${days.includes(i)?eqColor:'var(--border)'}">${d}</span>`).join('')}</span></div>`;});
   el.innerHTML=html||'<span style="font-size:12px;color:var(--text3)">Cap entrenador ha marcat els seus dies encara.</span>';
 }
 
@@ -1933,8 +2056,11 @@ function setCargaView(view){
     const light = cat ? cat.light : 'var(--blue-l)';
     const active = v === view;
     btn.style.background = active ? col : light;
-    btn.style.color = active ? '#fff' : col;
-    btn.style.borderColor = active ? col : 'transparent';
+    btn.style.color = active ? '#fff' : 'var(--text)';
+    btn.style.borderColor = col;
+    btn.setAttribute('aria-pressed',active);
+    const base={global:'🌐 Global',Infantil:'Infantil',Cadete:'Cadete',Juvenil:'Juvenil',Senior:'Senior'}[v];
+    btn.textContent=(active?'✓ ':'')+base;
   });
   renderCargas();
 }
@@ -1980,15 +2106,15 @@ function renderCargas(){
         tableHTML+=`<tr><td style="padding:5px 8px;font-weight:600;border-bottom:1px solid var(--border)">${h(eq.n)}</td>${cells.join('')}<td style="padding:5px 6px;text-align:center;font-weight:900;border-bottom:1px solid var(--border);color:${h(cat.color)}">${rowTotal}</td></tr>`;
       });
       tableHTML+='</table></div>';
-      block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:${h(cat.color)}">${h(cat.name)} — Detall per equip <span style="font-weight:400;font-size:11px;margin-left:6px">Mitja: ${lblCat}</span></div><div class="chart-wrap-sm"><canvas id="chart-${h(cat.id)}"></canvas></div>${tableHTML}`;
+      block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:${h(cat.color)}">${h(cat.name)} — Detall per equip <span style="font-weight:400;font-size:11px;margin-left:6px">Mitja: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${h(cat.id)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}${tableHTML}`;
       container.appendChild(block);
-      ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:11},autoSkip:false},grid:{display:false}},y:{min:0,max:20,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
+      if(catCnt)ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:38,minRotation:0,callback:function(v){const s=this.getLabelForValue(v);return s.length>13?s.slice(0,12)+'…':s;}},grid:{display:false}},y:{min:0,max:20,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
     } else {
       // Vista global: gràfic per categoria (comportament original)
       (cat.equips||[]).forEach(eq=>{let sum=0,cnt=0,rpeSum=0,rpeCnt=0;for(let di=0;di<5;di++){const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);const fb=gF(key);if(s){sum+=CV[s.carga];cnt++;}if(fb?.rpe){rpeSum+=fb.rpe;rpeCnt++;}}const avg=cnt>0?sum/cnt:0;labels.push(eq.n);dataCarga.push(sum);bgColors.push(avg===0?'#e5e7eb':avg<=1.5?'#EAF3DE':avg<=2.5?'#FAEEDA':avg<=3.5?'#FAECE7':'#FCEBEB');dataRpe.push(rpeCnt>0?parseFloat((rpeSum/rpeCnt*4/10).toFixed(2)):null);catSum+=sum;catCnt+=cnt;});
       const avgCat=catCnt>0?Math.round(catSum/catCnt*10)/10:0;const lblCat=avgCat===0?'Sense dades':avgCat<=1.5?'Baixa':avgCat<=2.5?'Mitjana':avgCat<=3.5?'Alta':'Màxima';
-      const block=document.createElement('div');block.className='cat-chart-block';block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:${h(cat.color)}">${h(cat.name)} <span style="font-weight:400;font-size:11px;margin-left:6px">Mitja: ${lblCat}</span></div><div class="chart-wrap-sm"><canvas id="chart-${h(cat.id)}"></canvas></div>`;container.appendChild(block);
-      ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:9},autoSkip:false},grid:{display:false}},y:{min:0,max:20,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
+      const block=document.createElement('div');block.className='cat-chart-block';block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:${h(cat.color)}">${h(cat.name)} <span style="font-weight:400;font-size:11px;margin-left:6px">Mitja: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${h(cat.id)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}`;container.appendChild(block);
+      if(catCnt)ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:38,minRotation:0,callback:function(v){const s=this.getLabelForValue(v);return s.length>13?s.slice(0,12)+'…':s;}},grid:{display:false}},y:{min:0,max:20,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
     }
     resumen[cat.id]={cat,sum:catSum,cnt:catCnt};
   });
@@ -1997,15 +2123,15 @@ function renderCargas(){
 
 function renderEntSelector(){
   const allowed=allowedTeamOptions().map(o=>o.value);
-  document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).filter(eq=>allowed.includes(cat.name+'|'+eq.n)).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" style="${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:#fff`:`color:${h(eqColor)};border-color:${h(eqLight)}`}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${h(eq.n)}</button>`;})).join('');
+  document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).filter(eq=>allowed.includes(cat.name+'|'+eq.n)).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" aria-pressed="${active}" style="${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:#fff`:`background:${h(eqLight)};color:var(--text);border-color:${h(eqColor)}`}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${active?'✓ ':''}${h(eq.n)}</button>`;})).join('');
 }
 function selEntEquipo(catName,name){
   const a=assignedTeam();
   if(isApprovedCoach()&&a!==catName+'|'+name){toast(a?'🔐 El teu compte només té accés a '+teamLabel(a):'🔐 Encara no tens equip assignat. Parla amb en Víctor.');return;}
-  ST.entEquipo=catName+'|'+name;ST.entCat=catName;ST.expandedDays={};ST.entDay=null;if(!getFav())setFav(ST.entEquipo);
+  ST.entEquipo=catName+'|'+name;ST.entCat=catName;prefSet('cht_ent_equip',ST.entEquipo);ST.expandedDays={};ST.entDay=null;if(!getFav())setFav(ST.entEquipo);
   document.getElementById('ent-placeholder').classList.add('hidden');
   document.getElementById('ent-main').classList.remove('hidden');
-  document.getElementById('wa-fab').classList.remove('hidden');
+  document.getElementById('wa-fab').classList.toggle('hidden',ST.mode==='victor');
   updateEntLabel();setEntTab(ST.entTab);renderEntSelector();renderTrainDaysSelector();renderEntContent();
   renderFavBtn();hideEntCfg();
   setTimeout(checkNewSessions, 600);
@@ -2052,7 +2178,7 @@ function renderEntContent(){
     if(di!==ST.entDay)continue;
     const dia=DIAS_FULL[di];const isWE=WE.includes(di);const isTrainDay=trainDays.includes(di);const key=sk(catName,team,di,wo);const s=gS(key);const fb=gF(key);const isP=gP(key);const keyId=fk(key);const expanded=ST.expandedDays[keyId]!==false;
     const rowStyle=isTrainDay&&!isWE?`border-left:3px solid ${h(eqColor)};padding-left:8px;background:${h(eqLight)}`:'';
-    html+=`<div class="wday-row" style="${rowStyle}"><div class="wday-top"><span class="wday-name${isWE?' we':''}">${dia}${isTrainDay&&!isWE?` <span style="font-size:11px;background:${h(eqColor)};color:#fff;padding:1px 5px;border-radius:8px;margin-left:3px">Entren</span>`:''}</span>`;
+    html+=`<div class="wday-row" style="${rowStyle}"><div class="wday-top"><span class="wday-name${isWE?' we':''}">${dia}${isTrainDay&&!isWE?` <span style="font-size:11px;background:${h(eqColor)};color:#fff;padding:1px 5px;border-radius:8px;margin-left:3px">Entrena</span>`:''}</span>`;
     if(isP){html+=`<span class="spill p-partido" style="flex:none;padding:4px 10px;font-size:11px">🤾 Partit</span><button class="partido-btn active" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">✅ Treure</button>`;}
     else if(isWE){html+=`<span style="font-size:11px;color:var(--text3);font-style:italic">Cap activitat</span><button class="partido-btn" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">🤾 Marcar partit</button>`;}
     else if(s){const cls=sesCls(s);html+=`<span class="spill ${cls}" style="flex:none;padding:4px 10px;font-size:11px">${h(s.tipo)}</span><button class="expand-btn" onclick="toggleDayDetail('${keyId}')" style="margin-left:6px">${expanded?'▲ Tancar':'▼ Detalls'}</button>${fb&&fb.status?`<span class="spill" style="margin-left:auto;flex:none;padding:4px 10px;font-size:11px;background:${fb.status==='ok'?'#15803d':fb.status==='parcial'?'#b45309':'#b91c1c'};color:#fff">${fb.status==='ok'?'✓ Feta':fb.status==='parcial'?'⚠ Parcial':'✕ No feta'}</span>`:''}`;}
@@ -2075,7 +2201,7 @@ function renderEntContent(){
         </div>
         ${rpeSliderHTML(k2,rpeVal,catName,team,di,wo)}
         <textarea class="fb-note" id="fbn-${k2}" placeholder="Com ha anat la sessió?" oninput="onFbNoteInput(this,'${esc(catName)}','${esc(team)}',${di},${wo})" onblur="setTimeout(flushRender,0)">${h(ST.drafts[k2]!==undefined?ST.drafts[k2]:((fb&&fb.note)||''))}</textarea>
-        <button class="save-note-btn" onclick="saveFbNote('${esc(catName)}','${esc(team)}',${di},${wo})">Guardar feedback</button>
+        <button class="save-note-btn" onclick="saveFbNote('${esc(catName)}','${esc(team)}',${di},${wo})">Desa el feedback</button>
       </div>`;
     }
     html+='</div>';
@@ -2481,9 +2607,9 @@ function renderEntHome(){
     const k=sk(catName,team,di,wo);const s=gS(k),fb=gF(k),p=gP(k);const ans=!!(fb&&fb.status);
     if(s&&!p){plan++;if(ans)done++;}
     const cls=p?'match':s?(ans?'done':'pend'):'';
-    strip+=`<button class="hd ${cls}${di===today?' today':''}${di===ST.entDay?' sel':''}" onclick="selEntDay(${di})"><span class="hc">${['L','M','X','J','V','S','D'][di]}</span><small>${DIAS[di]}</small></button>`;
+    const _dd=new Date();_dd.setDate(_dd.getDate()-(_dd.getDay()||7)+1+wo*7+di);strip+=`<button class="hd ${cls}${di===today?' today':''}${di===ST.entDay?' sel':''}" aria-label="${DIAS_FULL[di]} ${_dd.getDate()}" aria-pressed="${di===ST.entDay}" onclick="selEntDay(${di})"><span class="hc">${_dd.getDate()}</span><small>${DIAS[di]}</small></button>`;
     const isTrain=getTrainDays(ST.entEquipo).includes(di);
-    let kc='#64748B',ico='😴',title='Descans',extra='',stat='',cl=' off';
+    let kc='#475569',ico='😴',title='Descans',extra='',stat='<span class="est" style="background:#E2E8F0;color:#334155">Sense sessió</span>',cl=' off';
     if(p){kc='#EAB308';ico='🤾';title='Partit';cl='';stat='<span class="est" style="background:#EAB308;color:#422006">Dia de partit</span>';}
     else if(s){const tc=sesCls(s);kc=TIPO_COL[tc]||'#F59E0B';ico=sesIco(s);title=s.tipo;cl='';
       const lv=['baja','media','alta','max'].indexOf(s.carga);
@@ -2511,9 +2637,11 @@ function renderEntHome(){
   el.innerHTML=todayCard+`<div class="eh"><div class="eh-top"><button class="eh-ico" onclick="changeEntWeek(-1)" aria-label="Setmana anterior">‹</button><button class="eh-lbl" onclick="toggleCal('ent-cal')">${wLabel(wo)}${wo===0?' · actual':''} ▾</button><button class="eh-ico" onclick="changeEntWeek(1)" aria-label="Setmana següent">›</button><button class="eh-ico" onclick="toggleEntCfg()" title="Ajustos" aria-label="Ajustos">⚙️</button></div><h2>${h(team)}</h2><small>${h(catName)}</small><div class="hstrip">${strip}</div></div>
   <div class="card eprog"><div class="ering" style="--p:${pct}"><b>${pct}%</b></div><div><div style="font-weight:800">${done} de ${plan} sessions amb feedback</div><div style="font-size:12px;color:${plan&&done===plan?'#16a34a':'var(--text2)'}">${plan&&done===plan?'Setmana completada! 🔥':plan?'Falten '+(plan-done):'Sense sessions aquesta setmana'}</div></div></div>
   <div class="ecar">${cards}</div>`;
-  const sel=el.querySelector('.ecard.sel');if(sel)sel.scrollIntoView({inline:'center',block:'nearest'});
+  const sel=el.querySelector('.ecard.sel');const car=el.querySelector('.ecar');if(sel&&car)car.scrollLeft=Math.max(0,sel.offsetLeft-12);
 }
 
+let _fabScrollT=null;
+window.addEventListener('scroll',()=>{const f=document.getElementById('wa-fab');if(!f||f.classList.contains('hidden'))return;f.classList.add('fab-hide');clearTimeout(_fabScrollT);_fabScrollT=setTimeout(()=>f.classList.remove('fab-hide'),750);},{passive:true});
 // ── WhatsApp ──────────────────────────────────────────────────────
 const WA_NUMBER='34645181229';
 function openWhatsApp(){
@@ -2588,14 +2716,15 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   updatePending();flushOutbox();
   updateLabels();updateEntLabel();
-  if(isAdmin()){activateVictor();}
-  else if(!AUTH.locked&&sessionStorage.getItem('cht_pin')==='1'){ST.pinVerified=true;activateVictor();}
+  const _savedMode=prefGet('cht_mode');
+  if(isAdmin()&&_savedMode!=='entrenador'){activateVictor();}
+  else if(!AUTH.locked&&_savedMode==='victor'&&sessionStorage.getItem('cht_pin')==='1'){ST.pinVerified=true;activateVictor();}
   else{
     initCatRow();renderEntSelector();if(canAccessData())renderPlanner();
     const a=assignedTeam();
     if(a&&canAccessData()){const[cat,team]=a.split('|');selEntEquipo(cat,team);}
     else if(canAccessData()){
-      const fav=getFav();
+      const fav=prefGet('cht_ent_equip')||getFav();
       if(fav){
         const parts=fav.split('|');
         if(parts.length===2){
@@ -2607,6 +2736,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     }
   }
   renderAuthZone();applyAccessGate();
+  if(_savedMode==='victor'&&ST.mode!=='victor'&&!AUTH.locked&&!isAdmin())setMode('victor');
   startSSEForAccess();
 });
 </script>
