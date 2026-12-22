@@ -377,6 +377,36 @@ input,select,textarea{font-size:16px!important}
 .lib-card,.ex-item{min-width:0;overflow-wrap:anywhere}
 .modal,.bib-modal,.copy-week-modal{max-width:640px;margin:0 auto}
 img{max-width:100%}
+/* Comptes i seguretat (tanda 2026-12-22): mateix estil visual existent */
+input[type=email],input[type=password]{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);margin-bottom:14px;-webkit-appearance:none;appearance:none}
+input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);outline:none}
+.auth-zone{padding:10px 12px 0}
+.auth-banner{background:var(--surface);border:1.5px solid var(--brand);border-radius:var(--radius);padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.auth-banner.ok{border-color:var(--green-b)}
+.auth-banner.wait{border-color:var(--amber-b);background:var(--amber-l)}
+.auth-banner-txt{flex:1;min-width:180px;font-size:13px;line-height:1.45;color:var(--text)}
+.auth-banner-txt small{display:block;color:var(--text2);font-size:12px;margin-top:2px}
+.auth-btn{padding:11px 16px;min-height:44px;font-size:13px;font-weight:700;border-radius:var(--radius-sm);cursor:pointer;border:1.5px solid var(--brand);background:var(--brand);color:#fff}
+.auth-btn.alt{background:var(--surface);color:var(--brand)}
+.auth-btn:disabled{opacity:.55;cursor:default}
+.auth-gate{padding:18px 12px calc(24px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
+.auth-gate .card{padding:20px 16px}
+.auth-gate h2{font-size:20px;margin-bottom:6px}
+.auth-gate p{font-size:13px;color:var(--text2);line-height:1.55;margin-bottom:12px}
+.auth-err{font-size:13px;color:var(--red);font-weight:700;min-height:20px;margin-bottom:10px;line-height:1.4}
+.auth-link{background:none;border:none;color:var(--brand);font-weight:700;font-size:13px;cursor:pointer;padding:10px 4px;min-height:44px;text-decoration:underline}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap}.auth-actions .auth-btn{flex:1}
+.user-row{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;background:var(--bg)}
+.user-row-head{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.user-row-head b{flex:1;min-width:140px;font-size:14px}
+.user-meta{font-size:12px;color:var(--text2);line-height:1.5;margin:4px 0 10px;overflow-wrap:anywhere}
+.estado-pill{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:var(--amber-l);color:var(--amber);border:1px solid var(--amber-b)}
+.estado-pill.aprobado{background:var(--green-l);color:var(--green);border-color:var(--green-b)}
+.estado-pill.rechazado{background:var(--red-l);color:var(--red);border-color:var(--red-b)}
+.user-row select{margin-bottom:8px}
+.user-actions{display:flex;gap:6px;flex-wrap:wrap}.user-actions .auth-btn{flex:1;padding:10px 8px}
+.lock-box{border:1.5px solid var(--amber-b);background:var(--amber-l);border-radius:var(--radius-sm);padding:12px;margin-bottom:12px;font-size:13px;line-height:1.5;color:var(--text)}
+.lock-box.on{border-color:var(--green-b);background:var(--green-l)}
 </style>
 </head>
 <body>
@@ -424,11 +454,14 @@ img{max-width:100%}
       </div>
     </div>
   </div>
-  <div class="mode-toggle">
+  <div class="mode-toggle" id="mode-toggle">
     <button class="mode-btn" id="mbtn-victor" onclick="setMode('victor')">🔐 Víctor</button>
     <button class="mode-btn active" id="mbtn-ent" onclick="setMode('entrenador')">👥 Entrenador</button>
   </div>
 </div>
+
+<div id="auth-zone" class="auth-zone"></div>
+<div id="auth-gate" class="auth-gate hidden"></div>
 
 <div id="view-victor" class="hidden">
   <nav class="bottom-nav">
@@ -552,6 +585,15 @@ img{max-width:100%}
   </div>
   <div id="tab-configuracio" class="main hidden">
     <div class="card">
+      <div class="cfg-section-title">🔐 Comptes i seguretat</div>
+      <div id="admin-lock"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px">
+        <div class="sec-label" style="margin:0">Entrenadors registrats</div>
+        <button class="auth-btn alt" onclick="loadAdminUsers()">↻ Actualitzar</button>
+      </div>
+      <div id="admin-users"><p style="font-size:13px;color:var(--text2);line-height:1.5">Carregant…</p></div>
+    </div>
+    <div class="card">
       <div class="cfg-section-title">🏟️ Club</div>
       <label class="mlbl">Nom del club</label><input type="text" id="cfg-club-name" placeholder="Ex: Handbol Terrassa">
       <label class="mlbl">Sigles (badge)</label><input type="text" id="cfg-club-badge" placeholder="Ex: CHT" maxlength="4" style="text-transform:uppercase">
@@ -642,6 +684,14 @@ img{max-width:100%}
         <div id="lib-detail-e"></div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- Compte: registre / entrada / recuperació -->
+<div id="auth-overlay" class="modal-overlay hidden" onclick="if(event.target===this)closeAuth()">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal-handle"></div>
+    <div id="auth-box"></div>
   </div>
 </div>
 
@@ -763,19 +813,49 @@ img{max-width:100%}
 
 <script>
 const FB='https://cht-preparacionfisica-default-rtdb.europe-west1.firebasedatabase.app';
+// TODO_API_KEY: enganxa aquí la clau web del projecte Firebase
+// (Consola Firebase > Configuración del proyecto > Tus apps > Web > apiKey).
+// Sense aquesta clau l'app segueix en mode convivència, però ningú es pot registrar.
+const FIREBASE_API_KEY='AIzaSyDNbhRJ5aqKfFzAZ-dlN12sqGWwMbEcl-0';
 
-async function fbFetch(url,opts={}){
+// ── Sessió (Firebase Auth per REST, sense SDK) ──────────────────────────────
+// AUTH.locked és l'interruptor de tancament (/config/authLock):
+//  · false (convivència): sense sessió l'app funciona com fins ara i convida a registrar-se.
+//  · true (tancament): sense compte aprovat no es carreguen ni es mostren dades.
+const AUTH_KEY='cht_auth';const LOCK_KEY='cht_auth_lock';
+let AUTH={uid:null,email:null,idToken:null,refreshToken:null,expiresAt:0,profile:null,needsProfile:false,locked:false,lockKnown:false};
+try{AUTH.locked=localStorage.getItem(LOCK_KEY)==='1';AUTH.lockKnown=localStorage.getItem(LOCK_KEY)!==null;}catch(e){}
+try{const _savedAuth=JSON.parse(localStorage.getItem(AUTH_KEY)||'null');if(_savedAuth&&_savedAuth.refreshToken){AUTH={...AUTH,..._savedAuth};}}catch(e){}
+let _booted=false;
+
+function fbFetchRaw(url,opts={}){
   return new Promise((resolve,reject)=>{
     const xhr=new XMLHttpRequest();xhr.open(opts.method||'GET',url);xhr.timeout=30000;xhr.ontimeout=()=>reject(new Error('Timeout'));
     if(opts.headers)Object.entries(opts.headers).forEach(([k,v])=>xhr.setRequestHeader(k,v));
-    xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300){try{resolve(JSON.parse(xhr.responseText));}catch(e){resolve(xhr.responseText);}}else{reject(new Error('HTTP '+xhr.status));}};
+    xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300){try{resolve(JSON.parse(xhr.responseText));}catch(e){resolve(xhr.responseText);}}else{const err=new Error('HTTP '+xhr.status);err.status=xhr.status;reject(err);}};
     xhr.onerror=()=>reject(new Error('Network error'));xhr.send(opts.body||null);
   });
 }
-async function fbSet(path,data){return fbFetch(FB+path+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}
-async function fbDel(path){return fbFetch(FB+path+'.json',{method:'DELETE'});}
-async function fbGetAll(){return fbFetch(FB+'/.json?shallow=false');}
+async function fbFetch(url,opts={}){
+  // Refresca abans de caducar; si no hi ha xarxa, la petició ho intentarà igualment
+  // i la cua offline conservarà l'escriptura (vegeu flushOutbox).
+  if(AUTH.refreshToken&&(!AUTH.idToken||AUTH.expiresAt-Date.now()<5*60*1000)){try{await refreshAuthToken();}catch(e){}}
+  const withAuth=u=>AUTH.idToken?(u+(u.includes('?')?'&':'?')+'auth='+encodeURIComponent(AUTH.idToken)):u;
+  try{return await fbFetchRaw(withAuth(url),opts);}
+  catch(e){
+    if(e.status===401&&AUTH.refreshToken&&!opts._retried){
+      try{await refreshAuthToken(true);}catch(_){throw e;}
+      return fbFetch(url,{...opts,_retried:true});
+    }
+    throw e;
+  }
+}
+async function fbDirectSet(path,data){return fbFetch(FB+path+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});}
+async function fbDirectDel(path){return fbFetch(FB+path+'.json',{method:'DELETE'});}
 async function fbGet(path){return fbFetch(FB+path+'.json');}
+// Ja no es descarrega l'arrel sencera (les regles de tancament la deneguen):
+// es demana node a node. fbGetAll queda com a àlies per compatibilitat interna.
+async function fbGetAll(){return loadDataNodes();}
 
 function dbg(msg){try{const p=document.getElementById('dbg-panel');if(p&&typeof ST!=='undefined'&&ST.mode==='victor'){p.style.display='block';p.textContent=String(msg).slice(0,1200);}console.log(msg);}catch(e){}}
 window.addEventListener('error',e=>dbg('ERROR: '+e.message));
@@ -783,6 +863,9 @@ window.addEventListener('unhandledrejection',e=>dbg('PROMISE: '+(e.reason?.messa
 
 const PIN='7159';
 function tryPin(){
+  // El PIN només viu durant la convivència. Amb el tancament activat,
+  // el Mode Víctor és el compte amb rol admin i el PIN ja no obre res.
+  if(AUTH.locked){document.getElementById('pin-error').textContent="Amb el tancament activat cal entrar amb el compte d'administrador.";return;}
   if(document.getElementById('pin-input').value===PIN){
     ST.pinVerified=true;sessionStorage.setItem('cht_pin','1');
     document.getElementById('pin-modal').classList.add('hidden');activateVictor();
@@ -890,6 +973,361 @@ function gF(k){return DB.feedbacks[fk(k)];}
 function gP(k){return DB.partits[fk(k)];}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
 
+// ══ Comptes d'entrenador (registre, espera, aprovació) ═════════════════════
+// Fitxa a /users/<uid>: {nombre, correo, equipoSolicitado, estado, equipoAsignado, rol, createdAt, updatedAt}
+// estado: pendiente | aprobado | rechazado. Ningú es pot autoaprovar ni autoassignar
+// l'equip: això ho fa només el compte admin (i les regles RTDB ho imposen).
+// El primer admin el marca Víctor a la consola de Firebase (vegeu la guia);
+// al client no hi ha cap camí per esdevenir admin.
+function authConfigured(){return !!FIREBASE_API_KEY&&FIREBASE_API_KEY!=='TODO_API_KEY'&&FIREBASE_API_KEY.length>10;}
+function isAdmin(){return !!(AUTH.uid&&AUTH.profile&&AUTH.profile.estado==='aprobado'&&AUTH.profile.rol==='admin');}
+function isApproved(){return !!(AUTH.uid&&AUTH.profile&&AUTH.profile.estado==='aprobado'&&(AUTH.profile.rol==='entrenador'||AUTH.profile.rol==='admin'));}
+function isApprovedCoach(){return isApproved()&&!isAdmin();}
+function canAccessData(){return !AUTH.locked||isApproved();}
+function assignedTeam(){return isApprovedCoach()?(AUTH.profile.equipoAsignado||''):'';}
+function allTeamOptions(){return getCats().flatMap(cat=>(cat.equips||[]).map(eq=>({value:cat.name+'|'+eq.n,label:cat.name+' — '+eq.n})));}
+function allowedTeamOptions(){if(isApprovedCoach()){const a=assignedTeam();return allTeamOptions().filter(o=>o.value===a);}return allTeamOptions();}
+function teamLabel(v){const o=allTeamOptions().find(x=>x.value===v);return o?o.label:(v||'—');}
+function persistAuth(){try{if(AUTH.refreshToken)localStorage.setItem(AUTH_KEY,JSON.stringify({uid:AUTH.uid,email:AUTH.email,idToken:AUTH.idToken,refreshToken:AUTH.refreshToken,expiresAt:AUTH.expiresAt,profile:AUTH.profile,needsProfile:AUTH.needsProfile}));else localStorage.removeItem(AUTH_KEY);}catch(e){}}
+function setLocked(v,known=true){const changed=AUTH.locked!==!!v;AUTH.locked=!!v;if(known)AUTH.lockKnown=true;try{localStorage.setItem(LOCK_KEY,AUTH.locked?'1':'0');}catch(e){}if(changed&&_booted)handleLockChange();return changed;}
+function clearAuthSession(){AUTH.uid=null;AUTH.email=null;AUTH.idToken=null;AUTH.refreshToken=null;AUTH.expiresAt=0;AUTH.profile=null;AUTH.needsProfile=false;persistAuth();}
+function authErrorMessage(code){
+  const map={
+    AUTH_NOT_CONFIGURED:"Encara falta configurar l'accés a l'app. Avisa en Víctor.",
+    EMAIL_EXISTS:"Aquest correu ja té compte. Entra amb la teva contrasenya o recupera-la.",
+    INVALID_LOGIN_CREDENTIALS:"Correu o contrasenya incorrectes.",
+    INVALID_PASSWORD:"Correu o contrasenya incorrectes.",
+    EMAIL_NOT_FOUND:"Correu o contrasenya incorrectes.",
+    WEAK_PASSWORD:"La contrasenya ha de tenir com a mínim 6 caràcters.",
+    INVALID_EMAIL:"Revisa el correu: no sembla vàlid.",
+    TOO_MANY_ATTEMPTS_TRY_LATER:"Massa intents seguits. Espera una mica i torna-ho a provar.",
+    OPERATION_NOT_ALLOWED:"L'entrada amb correu encara no està activada. Avisa en Víctor.",
+    USER_DISABLED:"Aquest compte està desactivat. Parla amb en Víctor."
+  };
+  return map[code]||"No s'ha pogut completar. Revisa la connexió i torna-ho a provar.";
+}
+async function authApi(action,body){
+  if(!authConfigured()){const e=new Error('AUTH_NOT_CONFIGURED');e.code='AUTH_NOT_CONFIGURED';throw e;}
+  let res;try{res=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
+  catch(e){const err=new Error('Network error');err.code='NETWORK';throw err;}
+  let data=null;try{data=await res.json();}catch(e){}
+  if(!res.ok){const code=(data&&data.error&&data.error.message)||('HTTP '+res.status);const err=new Error(code);err.code=String(code).split(' ')[0];err.status=res.status;throw err;}
+  return data;
+}
+let _refreshPromise=null,_refreshTimer=null;
+function scheduleAuthRefresh(){
+  clearTimeout(_refreshTimer);if(!AUTH.refreshToken||!AUTH.expiresAt)return;
+  const wait=Math.max(5000,Math.min(AUTH.expiresAt-Date.now()-5*60*1000,50*60*1000));
+  _refreshTimer=setTimeout(async()=>{try{await refreshAuthToken(true);startSSEForAccess();flushOutbox();}catch(e){}},wait);
+}
+async function refreshAuthToken(force=false){
+  if(!AUTH.refreshToken)return false;
+  if(!force&&AUTH.idToken&&AUTH.expiresAt-Date.now()>5*60*1000)return true;
+  if(_refreshPromise)return _refreshPromise;
+  _refreshPromise=(async()=>{
+    if(!authConfigured()){const e=new Error('AUTH_NOT_CONFIGURED');e.code='AUTH_NOT_CONFIGURED';throw e;}
+    let res;try{res=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AUTH.refreshToken)});}
+    catch(e){const err=new Error('Network error');err.code='NETWORK';throw err;}
+    let data=null;try{data=await res.json();}catch(e){}
+    if(!res.ok){
+      const code=(data&&data.error&&data.error.message)||'';
+      // Sessió revocada o caducada de debò: netegem. Sense xarxa no arribem aquí.
+      if(/INVALID_REFRESH_TOKEN|TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND/.test(code)){clearAuthSession();if(_booted){renderAuthZone();applyAccessGate();}}
+      const err=new Error(code||('HTTP '+res.status));err.code=String(code).split(' ')[0];err.status=res.status;throw err;
+    }
+    AUTH.idToken=data.id_token;AUTH.refreshToken=data.refresh_token||AUTH.refreshToken;AUTH.uid=data.user_id||AUTH.uid;
+    AUTH.expiresAt=Date.now()+(parseInt(data.expires_in,10)||3600)*1000;persistAuth();scheduleAuthRefresh();return true;
+  })();
+  try{return await _refreshPromise;}finally{_refreshPromise=null;}
+}
+async function ensureFreshToken(){
+  if(!AUTH.refreshToken)return false;
+  if(AUTH.idToken&&AUTH.expiresAt-Date.now()>60*1000)return true;
+  try{await refreshAuthToken(true);}catch(e){return !!(AUTH.idToken&&AUTH.expiresAt>Date.now());}
+  return !!(AUTH.idToken&&AUTH.expiresAt>Date.now());
+}
+function applyAuthResponse(data,email){
+  AUTH.uid=data.localId;AUTH.email=data.email||email;AUTH.idToken=data.idToken;AUTH.refreshToken=data.refreshToken;
+  AUTH.expiresAt=Date.now()+(parseInt(data.expiresIn,10)||3600)*1000;persistAuth();scheduleAuthRefresh();
+}
+async function fetchOwnProfile(){
+  if(!AUTH.uid)return null;
+  const prof=await fbGet('/users/'+AUTH.uid);
+  AUTH.profile=prof||null;AUTH.needsProfile=!prof;persistAuth();return AUTH.profile;
+}
+function validateRegister(nombre,correo,password,equipo){
+  if(!nombre||nombre.trim().length<2)return "Escriu el teu nom.";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo||''))return "Revisa el correu: no sembla vàlid.";
+  if(!password||password.length<6)return "La contrasenya ha de tenir com a mínim 6 caràcters.";
+  if(!equipo||!allTeamOptions().some(o=>o.value===equipo))return "Tria l'equip que portes.";
+  return '';
+}
+async function createOwnProfile(nombre,equipoSolicitado){
+  const profile={nombre:nombre.trim(),correo:AUTH.email,equipoSolicitado,estado:'pendiente',equipoAsignado:'',rol:'entrenador',createdAt:Date.now(),updatedAt:Date.now()};
+  await fbDirectSet('/users/'+AUTH.uid,profile);
+  AUTH.profile=profile;AUTH.needsProfile=false;persistAuth();return profile;
+}
+async function authRegister(nombre,correo,password,equipoSolicitado){
+  const bad=validateRegister(nombre,correo,password,equipoSolicitado);if(bad){const e=new Error(bad);e.code='VALIDATION';e.userMessage=bad;throw e;}
+  const data=await authApi('signUp',{email:correo.trim(),password,returnSecureToken:true});
+  applyAuthResponse(data,correo.trim());
+  try{await createOwnProfile(nombre,equipoSolicitado);}
+  catch(e){AUTH.needsProfile=true;persistAuth();throw e;}
+  return AUTH.profile;
+}
+async function authLogin(correo,password){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo||'')||!password){const e=new Error('VALIDATION');e.code='VALIDATION';e.userMessage='Escriu el correu i la contrasenya.';throw e;}
+  const data=await authApi('signInWithPassword',{email:correo.trim(),password,returnSecureToken:true});
+  applyAuthResponse(data,correo.trim());
+  await fetchOwnProfile();
+  return AUTH.profile;
+}
+async function authRecover(correo){
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo||'')){const e=new Error('VALIDATION');e.code='VALIDATION';e.userMessage="Escriu el correu del teu compte.";throw e;}
+  try{await authApi('sendOobCode',{requestType:'PASSWORD_RESET',email:correo.trim()});}
+  catch(e){if(e.code==='EMAIL_NOT_FOUND')return true;throw e;}
+  return true;
+}
+async function restoreAuthSession(){
+  if(!AUTH.refreshToken)return false;
+  try{await ensureFreshToken();}catch(e){}
+  if(AUTH.uid&&AUTH.idToken&&AUTH.expiresAt>Date.now()){
+    try{await fetchOwnProfile();}catch(e){/* sense xarxa: queda la fitxa guardada */}
+  }
+  scheduleAuthRefresh();return !!AUTH.uid;
+}
+function clearDataInMemory(){
+  DB={sessions:{},feedbacks:{},partits:{},traindays:{}};ST.entEquipo=null;ST.entCat=null;
+  try{localStorage.removeItem('cht_snap');}catch(e){}
+  const fab=document.getElementById('wa-fab');if(fab)fab.classList.add('hidden');
+}
+async function afterAuthChange(reload=true){
+  renderAuthZone();applyAccessGate();
+  if(canAccessData()){
+    if(reload){try{await loadAllData();setConnected();}catch(e){setDisconnected();}}
+    initCatRow();renderEntSelector();
+    const a=assignedTeam();
+    if(a){const[cat,team]=a.split('|');selEntEquipo(cat,team);}
+    else if(ST.mode==='victor'&&(isAdmin()||!AUTH.locked)){renderPlanner();}
+    flushOutbox();
+  }else{
+    closeDataSSE();clearDataInMemory();renderAuthZone();applyAccessGate();
+  }
+  startSSEForAccess();
+}
+async function checkOwnStatus(){
+  try{await loadPublicConfig();await ensureFreshToken();await fetchOwnProfile();await afterAuthChange(true);
+    toast(isApproved()?'✅ Compte aprovat. Benvingut/da!':(AUTH.profile&&AUTH.profile.estado==='rechazado'?'El compte no ha estat aprovat. Parla amb en Víctor.':'⏳ Encara estàs en espera.'));}
+  catch(e){toast('❌ Sense connexió. Torna-ho a provar.');}
+}
+function authLogout(){
+  closeAllSSE();clearTimeout(_refreshTimer);clearAuthSession();
+  ST.pinVerified=false;try{sessionStorage.removeItem('cht_pin');}catch(e){}
+  if(AUTH.locked){clearDataInMemory();ST.mode='entrenador';}
+  renderAuthZone();applyAccessGate();renderEntSelector();
+  if(canAccessData())startSSEForAccess();
+  toast('👋 Sessió tancada');
+}
+function handleLockChange(){
+  renderAuthZone();applyAccessGate();
+  if(!canAccessData()){closeDataSSE();clearDataInMemory();renderAuthZone();applyAccessGate();startSSEForAccess();}
+  else{loadAllData().then(()=>{setConnected();renderEntSelector();renderAll();}).catch(()=>setDisconnected());startSSEForAccess();flushOutbox();}
+}
+// ── Interfície de compte ────────────────────────────────────────────────────
+function renderAuthZone(){
+  const zone=document.getElementById('auth-zone');if(!zone)return;
+  if(AUTH.locked&&!isApproved()){zone.innerHTML='';return;}
+  if(!AUTH.uid){
+    zone.innerHTML=`<div class="auth-banner"><div class="auth-banner-txt"><b>🔐 Nova entrada amb compte</b><small>Registra't ara amb el teu correu: quan activem el tancament, només hi podrà entrar qui tingui el compte aprovat. Mentrestant, l'app funciona com sempre.</small></div><button class="auth-btn" onclick="openAuth('register')">Registrar-me</button><button class="auth-btn alt" onclick="openAuth('login')">Ja tinc compte</button></div>`;
+    return;
+  }
+  if(AUTH.needsProfile){
+    zone.innerHTML=`<div class="auth-banner wait"><div class="auth-banner-txt"><b>⏳ Et falta completar el registre</b><small>Digues el teu nom i l'equip que portes perquè en Víctor et pugui aprovar.</small></div><button class="auth-btn" onclick="openAuth('complete')">Completar</button><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div>`;
+    return;
+  }
+  const p=AUTH.profile||{};
+  if(p.estado==='pendiente'){
+    zone.innerHTML=`<div class="auth-banner wait"><div class="auth-banner-txt"><b>⏳ Compte en espera, ${h(p.nombre||'')}</b><small>Has demanat ${h(teamLabel(p.equipoSolicitado))}. En Víctor ha d'aprovar-te i assignar-te l'equip.${AUTH.locked?"":" Mentrestant pots seguir fent servir l'app com sempre."}</small></div><button class="auth-btn alt" onclick="checkOwnStatus()">Comprovar</button><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div>`;
+    return;
+  }
+  if(p.estado==='rechazado'){
+    zone.innerHTML=`<div class="auth-banner wait"><div class="auth-banner-txt"><b>El compte no ha estat aprovat</b><small>Parla amb en Víctor si creus que és un error.</small></div><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div>`;
+    return;
+  }
+  const sub=isAdmin()?'Administrador':('Equip: '+teamLabel(p.equipoAsignado));
+  zone.innerHTML=`<div class="auth-banner ok"><div class="auth-banner-txt"><b>👋 ${h(p.nombre||AUTH.email||'')}</b><small>${h(sub)} · Sessió guardada en aquest dispositiu</small></div>${isAdmin()?`<button class="auth-btn alt" onclick="setMode('victor');setTab('configuracio')">Comptes</button>`:''}<button class="auth-btn alt" onclick="authLogout()">Sortir</button></div>`;
+}
+function applyAccessGate(){
+  const gate=document.getElementById('auth-gate');const vv=document.getElementById('view-victor');const ve=document.getElementById('view-entrenador');const mt=document.getElementById('mode-toggle');
+  if(!gate)return;
+  if(AUTH.locked&&!isApproved()){
+    gate.classList.remove('hidden');if(vv)vv.classList.add('hidden');if(ve)ve.classList.add('hidden');if(mt)mt.classList.add('hidden');
+    const fab=document.getElementById('wa-fab');if(fab)fab.classList.add('hidden');
+    renderGate();return;
+  }
+  gate.classList.add('hidden');gate.innerHTML='';if(mt)mt.classList.remove('hidden');
+  if(ST.mode==='victor'&&(isAdmin()||(!AUTH.locked&&ST.pinVerified))){if(vv)vv.classList.remove('hidden');if(ve)ve.classList.add('hidden');}
+  else{ST.mode='entrenador';if(vv)vv.classList.add('hidden');if(ve)ve.classList.remove('hidden');
+    const b1=document.getElementById('mbtn-victor'),b2=document.getElementById('mbtn-ent');if(b1)b1.classList.remove('active');if(b2)b2.classList.add('active');}
+}
+function renderGate(){
+  const gate=document.getElementById('auth-gate');if(!gate)return;
+  if(!AUTH.uid){
+    gate.innerHTML=`<div class="card"><h2>🔐 Entra amb el teu compte</h2><p>L'app ara funciona amb compte d'entrenador. Si encara no en tens, registra't amb el teu correu i l'equip que portes: en Víctor t'aprovarà i et donarà accés al teu equip.</p><div class="auth-actions"><button class="auth-btn" onclick="openAuth('register')">Registrar-me</button><button class="auth-btn alt" onclick="openAuth('login')">Ja tinc compte</button></div></div>`;
+    return;
+  }
+  if(AUTH.needsProfile){
+    gate.innerHTML=`<div class="card"><h2>⏳ Et falta completar el registre</h2><p>Digues el teu nom i l'equip que portes perquè en Víctor et pugui aprovar.</p><div class="auth-actions"><button class="auth-btn" onclick="openAuth('complete')">Completar el registre</button><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div></div>`;
+    return;
+  }
+  const p=AUTH.profile||{};
+  if(p.estado==='rechazado'){
+    gate.innerHTML=`<div class="card"><h2>El compte no ha estat aprovat</h2><p>Parla amb en Víctor si creus que és un error. Si has entrat amb un correu equivocat, tanca la sessió i entra amb el correcte.</p><div class="auth-actions"><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div></div>`;
+    return;
+  }
+  gate.innerHTML=`<div class="card"><h2>⏳ Estàs en espera, ${h(p.nombre||'')}</h2><p>Has demanat <b>${h(teamLabel(p.equipoSolicitado))}</b>. En Víctor ha d'aprovar el teu compte i assignar-te l'equip; fins llavors no pots veure les dades. Quan t'aprovi, aquesta pantalla s'obrirà sola o tocant «Comprovar».</p><div class="auth-actions"><button class="auth-btn" onclick="checkOwnStatus()">Comprovar si ja estic aprovat/da</button><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div></div>`;
+}
+function teamSelectHTML(id,selected){
+  return `<select id="${id}"><option value="">— Tria el teu equip —</option>${allTeamOptions().map(o=>`<option value="${h(o.value)}"${o.value===selected?' selected':''}>${h(o.label)}</option>`).join('')}</select>`;
+}
+function openAuth(view){
+  const box=document.getElementById('auth-box');const ov=document.getElementById('auth-overlay');if(!box||!ov)return;
+  const warn=authConfigured()?'':`<div class="lock-box">⚠️ Encara falta configurar l'accés (clau de Firebase). Avisa en Víctor; mentrestant l'app segueix funcionant com sempre.</div>`;
+  if(view==='register'){
+    box.innerHTML=`<div class="modal-title" id="auth-title">Registrar-me</div><div class="modal-sub">Un cop registrat/da, en Víctor aprovarà el teu compte i t'assignarà l'equip. La sessió queda guardada en aquest dispositiu.</div>${warn}
+    <label class="mlbl">Nom i cognoms</label><input type="text" id="auth-nombre" autocomplete="name" placeholder="Ex: Marta Puig">
+    <label class="mlbl">Correu</label><input type="email" id="auth-correo" autocomplete="email" placeholder="el.teu@correu.cat">
+    <label class="mlbl">Contrasenya (mínim 6 caràcters)</label><input type="password" id="auth-password" autocomplete="new-password" placeholder="Tria'n una que recordis">
+    <label class="mlbl">Equip que portes</label>${teamSelectHTML('auth-equipo','')}
+    <p style="font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:12px">A l'app només es guarda feedback de sessions. No hi escriguis noms ni dades de salut de jugadors/es.</p>
+    <div class="auth-err" id="auth-err"></div>
+    <div class="auth-actions"><button class="auth-btn alt" onclick="closeAuth()">Cancel·lar</button><button class="auth-btn" id="auth-submit" onclick="submitRegister()">Registrar-me</button></div>
+    <button class="auth-link" onclick="openAuth('login')">Ja tinc compte</button>`;
+  }else if(view==='complete'){
+    box.innerHTML=`<div class="modal-title" id="auth-title">Completar el registre</div><div class="modal-sub">El teu compte (${h(AUTH.email||'')}) ja existeix; falta la fitxa perquè en Víctor et pugui aprovar.</div>${warn}
+    <label class="mlbl">Nom i cognoms</label><input type="text" id="auth-nombre" autocomplete="name" placeholder="Ex: Marta Puig">
+    <label class="mlbl">Equip que portes</label>${teamSelectHTML('auth-equipo','')}
+    <div class="auth-err" id="auth-err"></div>
+    <div class="auth-actions"><button class="auth-btn alt" onclick="closeAuth()">Cancel·lar</button><button class="auth-btn" id="auth-submit" onclick="submitComplete()">Enviar</button></div>`;
+  }else if(view==='recover'){
+    box.innerHTML=`<div class="modal-title" id="auth-title">Recuperar la contrasenya</div><div class="modal-sub">T'enviarem un correu amb un enllaç per posar-ne una de nova.</div>${warn}
+    <label class="mlbl">Correu del teu compte</label><input type="email" id="auth-correo" autocomplete="email" placeholder="el.teu@correu.cat">
+    <div class="auth-err" id="auth-err"></div>
+    <div class="auth-actions"><button class="auth-btn alt" onclick="openAuth('login')">Tornar</button><button class="auth-btn" id="auth-submit" onclick="submitRecover()">Enviar-me el correu</button></div>`;
+  }else{
+    box.innerHTML=`<div class="modal-title" id="auth-title">Entrar</div><div class="modal-sub">Amb el correu i la contrasenya del teu compte d'entrenador.</div>${warn}
+    <label class="mlbl">Correu</label><input type="email" id="auth-correo" autocomplete="email" placeholder="el.teu@correu.cat">
+    <label class="mlbl">Contrasenya</label><input type="password" id="auth-password" autocomplete="current-password" placeholder="La teva contrasenya" onkeydown="if(event.key==='Enter')submitLogin()">
+    <div class="auth-err" id="auth-err"></div>
+    <div class="auth-actions"><button class="auth-btn alt" onclick="closeAuth()">Cancel·lar</button><button class="auth-btn" id="auth-submit" onclick="submitLogin()">Entrar</button></div>
+    <button class="auth-link" onclick="openAuth('recover')">He oblidat la contrasenya</button>
+    <button class="auth-link" onclick="openAuth('register')">Encara no tinc compte</button>`;
+  }
+  ov.classList.remove('hidden');
+  const first=box.querySelector('input');if(first)setTimeout(()=>first.focus(),80);
+}
+function closeAuth(){const ov=document.getElementById('auth-overlay');if(ov)ov.classList.add('hidden');}
+function authFormError(e){const el=document.getElementById('auth-err');const msg=e.userMessage||authErrorMessage(e.code);if(el)el.textContent=msg;const b=document.getElementById('auth-submit');if(b)b.disabled=false;}
+function authFormBusy(){const b=document.getElementById('auth-submit');if(b)b.disabled=true;const el=document.getElementById('auth-err');if(el)el.textContent='';}
+async function submitRegister(){
+  authFormBusy();
+  try{
+    await authRegister(document.getElementById('auth-nombre').value,document.getElementById('auth-correo').value,document.getElementById('auth-password').value,document.getElementById('auth-equipo').value);
+    closeAuth();await afterAuthChange(true);toast('✅ Registre enviat. En Víctor t\'ha d\'aprovar.');
+  }catch(e){authFormError(e);renderAuthZone();applyAccessGate();}
+}
+async function submitLogin(){
+  authFormBusy();
+  try{
+    await authLogin(document.getElementById('auth-correo').value,document.getElementById('auth-password').value);
+    closeAuth();await afterAuthChange(true);if(isAdmin())activateVictor();
+    toast(isAdmin()?'👋 Hola, Víctor':isApproved()?'✅ Benvingut/da!':AUTH.needsProfile?'⏳ Et falta completar el registre':'⏳ Compte en espera d\'aprovació');
+  }catch(e){authFormError(e);}
+}
+async function submitComplete(){
+  authFormBusy();
+  const nombre=document.getElementById('auth-nombre').value;const equipo=document.getElementById('auth-equipo').value;
+  const bad=validateRegister(nombre,AUTH.email||'a@b.cat','123456',equipo);
+  if(bad){authFormError({userMessage:bad});return;}
+  try{await createOwnProfile(nombre,equipo);closeAuth();await afterAuthChange(true);toast('✅ Registre enviat. En Víctor t\'ha d\'aprovar.');}
+  catch(e){authFormError(e);}
+}
+async function submitRecover(){
+  authFormBusy();
+  try{await authRecover(document.getElementById('auth-correo').value);closeAuth();toast('📧 Si el correu té compte, rebràs un enllaç per canviar la contrasenya.');}
+  catch(e){authFormError(e);}
+}
+// ── Administració de comptes (només rol admin) ──────────────────────────────
+let _adminUsers=null;
+function renderAdminSecurity(){
+  const lock=document.getElementById('admin-lock');const users=document.getElementById('admin-users');if(!lock||!users)return;
+  if(!isAdmin()){
+    lock.innerHTML=`<div class="lock-box">Per gestionar comptes cal entrar amb el compte d'administrador (correu i contrasenya). El PIN només serveix durant la convivència i no pot aprovar ningú.</div>`;
+    users.innerHTML=`<p style="font-size:13px;color:var(--text2);line-height:1.5">${AUTH.uid?'El teu compte no és administrador.':'Encara no has entrat amb cap compte.'} <button class="auth-link" onclick="openAuth('login')">Entrar</button></p>`;
+    return;
+  }
+  lock.innerHTML=AUTH.locked
+    ?`<div class="lock-box on"><b>🔒 Tancament activat.</b> Sense compte aprovat no es veuen dades i el PIN ja no obre el Mode Víctor. Recorda que el tancament real el fan les regles de Firebase publicades; aquest interruptor només governa l'app.<div style="margin-top:10px"><button class="auth-btn alt" onclick="adminSetLock(false)">Desactivar el tancament (convivència)</button></div></div>`
+    :`<div class="lock-box"><b>🔓 Convivència.</b> Sense sessió l'app funciona com sempre i convida a registrar-se. Activa el tancament només el dia de publicar les regles de tancament a Firebase, quan tots els entrenadors estiguin aprovats.<div style="margin-top:10px"><button class="auth-btn" onclick="adminSetLock(true)">Activar el tancament</button></div></div>`;
+  if(_adminUsers===null){users.innerHTML=`<p style="font-size:13px;color:var(--text2)">Toca «Actualitzar» per veure els registres.</p>`;return;}
+  renderAdminUsers();
+}
+async function loadAdminUsers(){
+  const users=document.getElementById('admin-users');
+  if(!isAdmin()){renderAdminSecurity();return;}
+  if(users)users.innerHTML=`<p style="font-size:13px;color:var(--text2)">Carregant registres…</p>`;
+  try{_adminUsers=(await fbGet('/users'))||{};renderAdminSecurity();}
+  catch(e){if(users)users.innerHTML=`<p style="font-size:13px;color:var(--red);font-weight:700">No s'han pogut carregar els registres. Revisa la connexió.</p>`;}
+}
+function renderAdminUsers(){
+  const users=document.getElementById('admin-users');if(!users||_adminUsers===null)return;
+  const order={pendiente:0,aprobado:1,rechazado:2};
+  const entries=Object.entries(_adminUsers).sort((a,b)=>(order[a[1].estado]??3)-(order[b[1].estado]??3)||String(a[1].nombre||'').localeCompare(String(b[1].nombre||'')));
+  if(!entries.length){users.innerHTML=`<p style="font-size:13px;color:var(--text2);line-height:1.5">Encara no s'ha registrat ningú.</p>`;return;}
+  const pend=entries.filter(([,u])=>u.estado==='pendiente').length;
+  users.innerHTML=(pend?`<p style="font-size:13px;font-weight:700;margin-bottom:10px">⏳ ${pend} en espera d'aprovació</p>`:'')+entries.map(([uid,u])=>{
+    const sel=u.equipoAsignado||u.equipoSolicitado||'';
+    const isSelf=uid===AUTH.uid;
+    return `<div class="user-row"><div class="user-row-head"><b>${h(u.nombre||'(sense nom)')}${u.rol==='admin'?' 👑':''}${isSelf?' (tu)':''}</b><span class="estado-pill ${h(u.estado||'')}">${h({pendiente:'En espera',aprobado:'Aprovat',rechazado:'Rebutjat'}[u.estado]||u.estado||'')}</span></div>
+    <div class="user-meta">${h(u.correo||'')}<br>Demana: ${h(teamLabel(u.equipoSolicitado))}${u.equipoAsignado?`<br>Assignat: <b>${h(teamLabel(u.equipoAsignado))}</b>`:''}</div>
+    <label class="mlbl">Equip assignat</label>${teamSelectHTML('admin-team-'+uid,sel)}
+    <div class="user-actions">
+      <button class="auth-btn" onclick="adminApprove('${esc(uid)}')">${u.estado==='aprobado'?'Guardar equip':'Aprovar amb aquest equip'}</button>
+      ${isSelf?'':`<button class="auth-btn alt" onclick="adminReject('${esc(uid)}')">Rebutjar</button>`}
+    </div></div>`;
+  }).join('');
+}
+async function adminUpdateUser(uid,fields){
+  if(!isAdmin()){toast('⚠️ Només l\'administrador pot fer això');return;}
+  const current=(_adminUsers&&_adminUsers[uid])||{};
+  const merged={...current,...fields,updatedAt:Date.now()};
+  await fbDirectSet('/users/'+uid,merged);
+  if(_adminUsers)_adminUsers[uid]=merged;
+  if(uid===AUTH.uid){AUTH.profile=merged;persistAuth();renderAuthZone();}
+  renderAdminUsers();
+}
+async function adminApprove(uid){
+  const sel=document.getElementById('admin-team-'+uid);const equipo=sel?sel.value:'';
+  if(!equipo){toast('⚠️ Tria l\'equip que li assignes');return;}
+  try{await adminUpdateUser(uid,{estado:'aprobado',equipoAsignado:equipo});toast('✅ Compte aprovat: '+teamLabel(equipo));}
+  catch(e){toast('❌ No s\'ha pogut aprovar. Revisa la connexió.');}
+}
+async function adminReject(uid){
+  if(!confirm('Rebutjar aquest compte? No podrà veure les dades quan activis el tancament.'))return;
+  try{await adminUpdateUser(uid,{estado:'rechazado',equipoAsignado:''});toast('Compte rebutjat');}
+  catch(e){toast('❌ No s\'ha pogut rebutjar. Revisa la connexió.');}
+}
+async function adminSetLock(v){
+  if(!isAdmin()){toast('⚠️ Només l\'administrador pot fer això');return;}
+  const msg=v
+    ?"Activar el tancament?\n\nA partir d'ara, qui no tingui el compte aprovat no veurà dades a l'app i el PIN deixarà d'obrir el Mode Víctor.\n\nFes-ho només el dia que publiquis les regles de tancament a Firebase, amb tots els entrenadors aprovats."
+    :"Tornar a la convivència?\n\nSense sessió, l'app tornarà a funcionar com abans. Si les regles de tancament segueixen publicades a Firebase, les dades continuaran protegides encara que l'app ho intenti.";
+  if(!confirm(msg))return;
+  try{await fbDirectSet('/config/authLock',!!v);setLocked(!!v);renderAdminSecurity();toast(v?'🔒 Tancament activat a l\'app':'🔓 Convivència restaurada a l\'app');}
+  catch(e){toast('❌ No s\'ha pogut canviar l\'interruptor. Revisa la connexió.');}
+}
+
+
 let _calState={};
 function toggleCal(calId){
   const el=document.getElementById(calId);if(!el)return;
@@ -971,26 +1409,77 @@ function renderAll(){
 const _sse={sessions:null,feedbacks:null,partits:null,traindays:null,biblioteca:null,config:null};
 const _sseRefetch={};
 const _sseTimer={};const SSE_TIMEOUT=45000;
-function openSSE(node){
+let _profileSSE=null,_profileRefetch=null;
+function sseUrl(path){return FB+path+'.json'+(AUTH.idToken?'?auth='+encodeURIComponent(AUTH.idToken):'');}
+function closeDataSSE(){Object.keys(_sse).forEach(node=>{if(_sse[node]){try{_sse[node].close();}catch(e){}_sse[node]=null;}clearTimeout(_sseTimer[node]);});}
+function closeAllSSE(){closeDataSSE();if(_profileSSE){try{_profileSSE.close();}catch(e){}_profileSSE=null;}}
+function startSSEForAccess(){
+  if(canAccessData()){['sessions','feedbacks','partits','traindays','biblioteca','config'].forEach(openSSE);}
+  else closeDataSSE();
+  openProfileSSE();
+}
+function openProfileSSE(){
+  if(_profileSSE){try{_profileSSE.close();}catch(e){}_profileSSE=null;}
+  if(!AUTH.uid||!AUTH.idToken)return;
+  const es=new EventSource(sseUrl('/users/'+AUTH.uid));_profileSSE=es;
+  const refetch=()=>{clearTimeout(_profileRefetch);_profileRefetch=setTimeout(async()=>{
+    const before=JSON.stringify(AUTH.profile||null);
+    try{await fetchOwnProfile();}catch(e){return;}
+    if(JSON.stringify(AUTH.profile||null)!==before)await afterAuthChange(true);
+  },400);};
+  es.addEventListener('put',refetch);es.addEventListener('patch',refetch);
+  es.onerror=()=>{try{es.close();}catch(e){}if(_profileSSE===es)_profileSSE=null;setTimeout(()=>{if(AUTH.uid)ensureFreshToken().then(openProfileSSE);},10000);};
+}
+async function openSSE(node){
+  if(!canAccessData())return;
+  if(AUTH.refreshToken)await ensureFreshToken();
+  if(!canAccessData())return;
   if(_sse[node]){try{_sse[node].close();}catch(e){}_sse[node]=null;}clearTimeout(_sseTimer[node]);
-  const es=new EventSource(FB+'/'+node+'.json');
+  const es=new EventSource(sseUrl('/'+node));
   function resetTimer(){clearTimeout(_sseTimer[node]);_sseTimer[node]=setTimeout(()=>openSSE(node),SSE_TIMEOUT);}
   const refetch=()=>{clearTimeout(_sseRefetch[node]);_sseRefetch[node]=setTimeout(async()=>{try{
       if(node==='biblioteca'){loadLibreFromDB(await fbGet('/biblioteca'));if(ST.tab==='biblioteca')renderBiblioteca('v');if(ST.entTab==='biblioteca')renderBiblioteca('e');}
-      else if(node==='config'){loadConfig(await fbGet('/config'));initCatRow();renderEntSelector();renderAll();}
+      else if(node==='config'){loadConfig(await fbGet('/config'));initCatRow();renderEntSelector();renderAuthZone();applyAccessGate();renderAll();}
       setConnected();}catch(err){dbg('SSE refetch err: '+err);}},400);};
   es.addEventListener('put',e=>{resetTimer();if(node==='biblioteca'||node==='config'){refetch();return;}try{const {path,data}=JSON.parse(e.data);if(path==='/'||path===''||path==null){DB[node]=data??{};}else{const parts=path.replace(/^\//,'').split('/');let obj=DB[node];for(let i=0;i<parts.length-1;i++){if(obj[parts[i]]==null||typeof obj[parts[i]]!=='object')obj[parts[i]]={};obj=obj[parts[i]];}const lastKey=parts[parts.length-1];if(data==null){delete obj[lastKey];}else{obj[lastKey]=data;}}setConnected();renderAll();}catch(err){dbg('SSE put err: '+err);}});
   es.addEventListener('patch',e=>{resetTimer();if(node==='biblioteca'||node==='config'){refetch();return;}try{const {path,data}=JSON.parse(e.data);let tgt;if(path==='/'||path===''||path==null){tgt=DB[node];}else{const parts=path.replace(/^\//,'').split('/');let obj=DB[node];for(let i=0;i<parts.length-1;i++){if(obj[parts[i]]==null||typeof obj[parts[i]]!=='object')obj[parts[i]]={};obj=obj[parts[i]];}const lastKey=parts[parts.length-1];obj[lastKey]=obj[lastKey]||{};tgt=obj[lastKey];}Object.assign(tgt,data??{});setConnected();renderAll();}catch(err){dbg('SSE patch err: '+err);}});
   es.addEventListener('keep-alive',resetTimer);
-  es.addEventListener('cancel',()=>{try{es.close();}catch(e){}_sse[node]=null;setTimeout(()=>openSSE(node),3000);});
-  es.onerror=()=>{setDisconnected();clearTimeout(_sseTimer[node]);_sseTimer[node]=setTimeout(()=>openSSE(node),10000);};
+  es.addEventListener('cancel',()=>{try{es.close();}catch(e){}_sse[node]=null;setTimeout(()=>{if(canAccessData())ensureFreshToken().then(()=>openSSE(node));},3000);});
+  es.onerror=()=>{setDisconnected();clearTimeout(_sseTimer[node]);_sseTimer[node]=setTimeout(()=>{if(canAccessData())ensureFreshToken().then(()=>openSSE(node));},10000);};
   _sse[node]=es;resetTimer();
 }
 function setConnected(){document.getElementById('db-dot').style.background='#4ade80';document.getElementById('db-status').textContent='En directe';document.getElementById('refresh-btn').classList.remove('spinning');}
 function setDisconnected(){document.getElementById('db-dot').style.background='#f87171';document.getElementById('db-status').textContent='Reconnectant...';}
+async function loadDataNodes(){
+  const nodes=['sessions','feedbacks','partits','traindays','biblioteca','config'];
+  const results=await Promise.allSettled(nodes.map(n=>fbGet('/'+n)));
+  const data={};let ok=0;
+  results.forEach((r,i)=>{if(r.status==='fulfilled'){data[nodes[i]]=r.value;ok++;}});
+  if(!ok)throw new Error('Network error');
+  return data;
+}
+async function loadAllData(){
+  if(!canAccessData()){clearDataInMemory();return false;}
+  const data=await loadDataNodes();
+  applyAll(data);
+  try{localStorage.setItem('cht_snap',JSON.stringify(data||{}));}catch(e){}
+  return true;
+}
+async function loadPublicConfig(){
+  // Només l'interruptor i els noms d'equip són llegibles sense compte aprovat
+  // (calen per mostrar el registre i saber si hi ha tancament). Res més.
+  try{const lock=await fbGet('/config/authLock');if(lock!==null&&lock!==undefined)setLocked(!!lock);}catch(e){}
+  try{const cats=await fbGet('/config/categories');if(Array.isArray(cats)&&cats.length){CFG.categories=cats.map(c=>({...c,light:c.light||lightColor(c.color||'#888'),equips:Array.isArray(c.equips)?c.equips.map(e=>({...e})):[]}));applyConfig();}}catch(e){}
+}
 async function manualRefresh(){
   const btn=document.getElementById('refresh-btn');btn.classList.add('spinning');
-  try{const data=await fbGetAll();DB.sessions=(data?.sessions)||{};DB.feedbacks=(data?.feedbacks)||{};DB.partits=(data?.partits)||{};DB.traindays=(data?.traindays)||{};if(data?.biblioteca)loadLibreFromDB(data.biblioteca);if(data?.config)loadConfig(data.config);setConnected();toast('✅ Dades actualitzades');renderAll();}
+  try{
+    await loadPublicConfig();
+    if(AUTH.uid){try{await fetchOwnProfile();}catch(e){}}
+    renderAuthZone();applyAccessGate();
+    if(!canAccessData()){clearDataInMemory();startSSEForAccess();toast('🔐 Cal un compte aprovat per veure les dades');return;}
+    await loadAllData();setConnected();toast('✅ Dades actualitzades');renderEntSelector();renderAll();startSSEForAccess();
+  }
   catch(e){setDisconnected();toast('❌ Error de connexió');}
   finally{document.getElementById('refresh-btn').classList.remove('spinning');}
 }
@@ -1014,6 +1503,7 @@ async function saveVisualConfig(){
 
 function loadConfig(cfg){
   if(!cfg)return;
+  if(cfg.authLock!==undefined)setLocked(!!cfg.authLock);
   if(cfg.club)CFG.club={...CFG.club,...cfg.club};
   if(cfg.categories&&Array.isArray(cfg.categories)&&cfg.categories.length){CFG.categories=cfg.categories.map(c=>({...c,light:c.light||lightColor(c.color||'#888'),equips:Array.isArray(c.equips)?c.equips.map(e=>({...e})):[]}));}
   if(cfg.visual){_visualCfg={..._visualCfg,...cfg.visual};applyVisualConfig(_visualCfg);}
@@ -1053,7 +1543,7 @@ async function migrateWeekKeys(){
       catch(e){errors++;log.push(node+': error '+oldKey+' → '+e.message);}
     }
   }
-  try{const all=await fbGetAll();DB.sessions=all?.sessions||{};DB.feedbacks=all?.feedbacks||{};DB.partits=all?.partits||{};}catch(e){}
+  try{await loadAllData();}catch(e){}
   dbg('Migració setmanes: '+moved+' migrades, '+conflicts+' conflictes, '+errors+' errors\n'+log.join('\n'));
   renderAll();
   toast('✅ '+moved+' migrades'+(conflicts+errors>0?' · ⚠️ '+(conflicts+errors)+' sense migrar (mira depuració)':''));
@@ -1084,7 +1574,7 @@ async function saveCatsConfig(){
   CFG.categories=newCats;if(ST.catIdx>=CFG.categories.length)ST.catIdx=0;applyConfig();initCatRow();renderPlanner();toast('✅ Categories i equips guardats');
   try{await fbSet('/config/categories',CFG.categories);}catch(e){dbg('CATS ERR: '+e.message);}
 }
-function renderConfigTab(){
+function renderConfigTab(){renderAdminSecurity();if(isAdmin()&&_adminUsers===null)loadAdminUsers();
   const {name,badge,color,emoji,img}=CFG.club;
   document.getElementById('cfg-club-name').value=name;document.getElementById('cfg-club-badge').value=badge;document.getElementById('cfg-club-color').value=color;document.getElementById('cfg-club-img').value=img||'';document.getElementById('cfg-topbar-sub').value=_visualCfg.topbarSub||'';
   document.getElementById('cfg-emoji-grid').innerHTML=['—',...CLUB_EMOJIS].map(e=>`<div class="emoji-opt${(emoji||'')===e&&e!=='—'?' sel':''}" data-emoji="${e==='—'?'':e}" onclick="selClubEmoji(this)">${e}</div>`).join('');
@@ -1107,13 +1597,21 @@ function addEquip(btn){const row=document.createElement('div');row.className='eq
 function toggleGender(btn){const g=btn.dataset.g==='m'?'f':'m';btn.dataset.g=g;btn.className='g-toggle '+g;btn.textContent=g==='m'?'M':'F';}
 
 function activateVictor(){
+  if(AUTH.locked&&!isAdmin()){applyAccessGate();return;}
+  if(!AUTH.locked&&!isAdmin()&&!ST.pinVerified&&sessionStorage.getItem('cht_pin')!=='1')return;
   ST.mode='victor';document.getElementById('view-victor').classList.remove('hidden');document.getElementById('view-entrenador').classList.add('hidden');
   document.getElementById('mbtn-victor').classList.add('active');document.getElementById('mbtn-ent').classList.remove('active');
   initCatRow();updateLabels();renderPlanner();
 }
 function setMode(m){
-  if(m==='victor'){if(ST.pinVerified||sessionStorage.getItem('cht_pin')==='1'){ST.pinVerified=true;activateVictor();return;}document.getElementById('pin-modal').classList.remove('hidden');setTimeout(()=>document.getElementById('pin-input').focus(),80);return;}
-  ST.mode='entrenador';ST.pinVerified=false;sessionStorage.removeItem('cht_pin');document.getElementById('view-victor').classList.add('hidden');document.getElementById('view-entrenador').classList.remove('hidden');document.getElementById('mbtn-victor').classList.remove('active');document.getElementById('mbtn-ent').classList.add('active');renderEntSelector();
+  if(m==='victor'){
+    if(isAdmin()){activateVictor();return;}
+    if(AUTH.locked){toast('🔐 El Mode Víctor és només per al compte administrador');if(!AUTH.uid)openAuth('login');return;}
+    if(ST.pinVerified||sessionStorage.getItem('cht_pin')==='1'){ST.pinVerified=true;activateVictor();return;}
+    document.getElementById('pin-modal').classList.remove('hidden');setTimeout(()=>document.getElementById('pin-input').focus(),80);return;
+  }
+  ST.mode='entrenador';if(!isAdmin()){ST.pinVerified=false;sessionStorage.removeItem('cht_pin');}
+  document.getElementById('view-victor').classList.add('hidden');document.getElementById('view-entrenador').classList.remove('hidden');document.getElementById('mbtn-victor').classList.remove('active');document.getElementById('mbtn-ent').classList.add('active');renderEntSelector();
 }
 function setTab(t){
   ST.tab=t;['planificador','cargas','biblioteca','exportar','configuracio'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));
@@ -1498,9 +1996,12 @@ function renderCargas(){
 }
 
 function renderEntSelector(){
-  document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" style="${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:#fff`:`color:${h(eqColor)};border-color:${h(eqLight)}`}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${h(eq.n)}</button>`;})).join('');
+  const allowed=allowedTeamOptions().map(o=>o.value);
+  document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).filter(eq=>allowed.includes(cat.name+'|'+eq.n)).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" style="${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:#fff`:`color:${h(eqColor)};border-color:${h(eqLight)}`}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${h(eq.n)}</button>`;})).join('');
 }
 function selEntEquipo(catName,name){
+  const a=assignedTeam();
+  if(isApprovedCoach()&&a!==catName+'|'+name){toast(a?'🔐 El teu compte només té accés a '+teamLabel(a):'🔐 Encara no tens equip assignat. Parla amb en Víctor.');return;}
   ST.entEquipo=catName+'|'+name;ST.entCat=catName;ST.expandedDays={};ST.entDay=null;if(!getFav())setFav(ST.entEquipo);
   document.getElementById('ent-placeholder').classList.add('hidden');
   document.getElementById('ent-main').classList.remove('hidden');
@@ -1814,12 +2315,19 @@ function _write(path,m,data){
 async function fbSet(path,data){return _write(path,'PUT',data);}
 async function fbDel(path){return _write(path,'DELETE');}
 async function flushOutbox(){
-  if(_flushing){_again=true;return;}_flushing=true;
+  if(_flushing){_again=true;return;}
+  // La cua espera un token vàlid i, amb el tancament activat, un compte aprovat.
+  // Mai es descarta feedback per caducitat de sessió: queda guardat al dispositiu.
+  if(AUTH.locked&&!isApproved()){updatePending();return;}
+  if(AUTH.refreshToken&&!(await ensureFreshToken())){updatePending();return;}
+  _flushing=true;
   try{do{_again=false;const items=Object.entries(_outbox).sort((a,b)=>a[1].t-b[1].t);
     for(const [p,it] of items){
+      if(AUTH.locked&&!isApproved())return;
       try{await fbFetch(FB+p+'.json',it.m==='DELETE'?{method:'DELETE'}:{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(it.d)});
         if(_outbox[p]&&_outbox[p].t===it.t){delete _outbox[p];_outSave();}}
       catch(e){
+        if(e.status===401||(e.status===403&&!isApproved()))return; // espera sessió/aprovació, no és error permanent
         if(/HTTP 4\d\d/.test(e.message)&&!/HTTP (408|429)/.test(e.message)){
           if(_outbox[p]&&_outbox[p].t===it.t){_syncErrors[p]={m:it.m,d:it.d===undefined?null:it.d,t:it.t,error:e.message,at:Date.now()};delete _outbox[p];_errSave();_outSave();toast('⚠️ Un canvi no s\'ha pogut sincronitzar. Toca l\'avís per revisar-lo.');}
         }else return;
@@ -1827,6 +2335,7 @@ async function flushOutbox(){
     }}while(_again);}finally{_flushing=false;updatePending();}
 }
 function applyOutbox(){
+  if(!canAccessData())return;
   for(const [p,it] of Object.entries(_outbox)){const parts=p.replace(/^\//,'').split('/');const node=parts[0];if(!(node in DB))continue;
     if(parts.length===1){DB[node]=it.m==='DELETE'?{}:(it.d||{});continue;}
     let o=DB[node];for(let i=1;i<parts.length-1;i++){if(o[parts[i]]==null||typeof o[parts[i]]!=='object')o[parts[i]]={};o=o[parts[i]];}
@@ -1837,7 +2346,7 @@ function applyAll(data){
   if(data?.config)loadConfig(data.config);else applyConfig();if(data?.biblioteca)loadLibreFromDB(data.biblioteca);
   DB.sessions=(data?.sessions)||{};DB.feedbacks=(data?.feedbacks)||{};DB.partits=(data?.partits)||{};DB.traindays=(data?.traindays)||{};applyOutbox();
 }
-function saveSnap(){try{const prev=JSON.parse(localStorage.getItem('cht_snap')||'{}');localStorage.setItem('cht_snap',JSON.stringify({...prev,sessions:DB.sessions,feedbacks:DB.feedbacks,partits:DB.partits,traindays:DB.traindays}));}catch(e){}}
+function saveSnap(){if(!canAccessData())return;try{const prev=JSON.parse(localStorage.getItem('cht_snap')||'{}');localStorage.setItem('cht_snap',JSON.stringify({...prev,sessions:DB.sessions,feedbacks:DB.feedbacks,partits:DB.partits,traindays:DB.traindays}));}catch(e){}}
 window.addEventListener('pagehide',saveSnap);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSnap();});
 
 // ══ Timer HIIT automàtic ══
@@ -2060,26 +2569,45 @@ function dismissNotif(){
 }
 
 document.addEventListener('DOMContentLoaded',async()=>{
-  try{const data=await fbGetAll();applyAll(data);try{localStorage.setItem('cht_snap',JSON.stringify(data||{}));}catch(e){}setConnected();}
-  catch(e){let snap=null;try{snap=JSON.parse(localStorage.getItem('cht_snap')||'null');}catch(_){}if(snap){applyAll(snap);toast('📴 Sense connexió: dades de l\'última vegada');}else applyConfig();setDisconnected();}
+  applyConfig();renderAuthZone();updatePending();
+  await loadPublicConfig();
+  await restoreAuthSession();
+  _booted=true;
+  renderAuthZone();applyAccessGate();
+  if(canAccessData()){
+    try{await loadAllData();setConnected();}
+    catch(e){
+      let snap=null;try{snap=JSON.parse(localStorage.getItem('cht_snap')||'null');}catch(_){}
+      if(snap){applyAll(snap);toast('📴 Sense connexió: dades de l\'última vegada');}else applyConfig();
+      setDisconnected();
+    }
+  }else{
+    // Tancament sense compte aprovat: ni dades del servidor ni còpia local.
+    clearDataInMemory();renderAuthZone();applyAccessGate();setDisconnected();
+    document.getElementById('db-status').textContent='Cal compte aprovat';
+  }
   updatePending();flushOutbox();
   updateLabels();updateEntLabel();
-  if(sessionStorage.getItem('cht_pin')==='1'){ST.pinVerified=true;activateVictor();}
+  if(isAdmin()){activateVictor();}
+  else if(!AUTH.locked&&sessionStorage.getItem('cht_pin')==='1'){ST.pinVerified=true;activateVictor();}
   else{
-    initCatRow();renderEntSelector();renderPlanner();
-    // Auto-càrrega equip favorit
-    const fav=getFav();
-    if(fav){
-      const parts=fav.split('|');
-      if(parts.length===2){
-        const [favCat,favName]=parts;
-        // Espera que les dades carreguin abans de seleccionar
-        const ok=getCats().some(c=>c.name===favCat&&(c.equips||[]).some(e=>e.n===favName));
-        if(ok)selEntEquipo(favCat,favName);else clearFav();
+    initCatRow();renderEntSelector();if(canAccessData())renderPlanner();
+    const a=assignedTeam();
+    if(a&&canAccessData()){const[cat,team]=a.split('|');selEntEquipo(cat,team);}
+    else if(canAccessData()){
+      const fav=getFav();
+      if(fav){
+        const parts=fav.split('|');
+        if(parts.length===2){
+          const [favCat,favName]=parts;
+          const ok=getCats().some(c=>c.name===favCat&&(c.equips||[]).some(e=>e.n===favName));
+          if(ok)selEntEquipo(favCat,favName);else clearFav();
+        }
       }
     }
   }
-  openSSE('sessions');openSSE('feedbacks');openSSE('partits');openSSE('traindays');openSSE('biblioteca');openSSE('config');
+  renderAuthZone();applyAccessGate();
+  startSSEForAccess();
 });
 </script>
 </body>
