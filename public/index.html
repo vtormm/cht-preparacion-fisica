@@ -1475,6 +1475,9 @@ async function loadAdminUsers(){
   if(_adminLoadPromise)return _adminLoadPromise;
   _adminLoadPromise=(async()=>{
     if(users)users.innerHTML=`<div class="loading-row" role="status"><span class="spinner"></span>Carregant registres…</div>`;
+    // Defensa: cap SSE fora dels 4 core pot ocupar la connexió del GET /users.
+    ['biblioteca','config'].forEach(n=>{if(_sse[n]){try{_sse[n].close();}catch(e){}_sse[n]=null;}});
+    if(_profileSSE){try{_profileSSE.close();}catch(e){}_profileSSE=null;}
     let lastErr=null;
     for(let attempt=0;attempt<3;attempt++){
       try{
@@ -1633,15 +1636,54 @@ const _sseTimer={};const SSE_TIMEOUT=120000;const _sseFail={};const _sseBusy={};
 let _profileSSE=null,_profileRefetch=null;
 function sseUrl(path){return FB+path+'.json'+(AUTH.idToken?'?auth='+encodeURIComponent(AUTH.idToken):'');}
 function closeDataSSE(){Object.keys(_sse).forEach(node=>{if(_sse[node]){try{_sse[node].close();}catch(e){}_sse[node]=null;}clearTimeout(_sseTimer[node]);});}
-function closeAllSSE(){closeDataSSE();if(_profileSSE){try{_profileSSE.close();}catch(e){}_profileSSE=null;}}
+function closeAllSSE(){closeDataSSE();if(_profileSSE){try{_profileSSE.close();}catch(e){}_profileSSE=null;}if(typeof _profilePollTimer!=='undefined')clearInterval(_profilePollTimer);}
+// Només 4 SSE permanents (nodes vius de dades). Abans n'hi havia 7
+// (6 nodes + perfil) contra el mateix host: amb el límit de ~6 connexions
+// per host d'HTTP/1.1, qualsevol XHR posterior (p. ex. GET /users a
+// Comptes, o una escriptura) quedava en cua fins al timeout (8 s x 3
+// intents = ~24 s) i només recarregar ho resolvia, perquè al boot les
+// peticions van abans d'obrir els SSE. Biblioteca/config es refresquen
+// en entrar a la pestanya i el perfil per polling lleuger: deixen
+// sempre connexions lliures per a les peticions normals.
+const CORE_SSE_NODES=['sessions','feedbacks','partits','traindays'];
 function startSSEForAccess(){
-  if(canAccessData()){['sessions','feedbacks','partits','traindays','biblioteca','config'].forEach(openSSE);}
+  if(canAccessData()){CORE_SSE_NODES.forEach(openSSE);}
   else closeDataSSE();
-  openProfileSSE();
+  // Tanca SSE heretats de versions anteriors si quedessin oberts.
+  ['biblioteca','config'].forEach(n=>{if(_sse[n]){try{_sse[n].close();}catch(e){}_sse[n]=null;}clearTimeout(_sseTimer[n]);});
+  if(_profileSSE){try{_profileSSE.close();}catch(e){}_profileSSE=null;}
+  startProfilePolling();
+}
+let _profilePollTimer=null;
+function startProfilePolling(){
+  clearInterval(_profilePollTimer);
+  if(!AUTH.uid)return;
+  _profilePollTimer=setInterval(async()=>{
+    if(!AUTH.uid||document.hidden)return;
+    const before=JSON.stringify(AUTH.profile||null);
+    try{await ensureFreshToken();await fetchOwnProfile();}catch(e){return;}
+    if(JSON.stringify(AUTH.profile||null)!==before)await afterAuthChange(true);
+  },45000);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||!AUTH.uid)return;
+  (async()=>{const before=JSON.stringify(AUTH.profile||null);
+    try{await ensureFreshToken();await fetchOwnProfile();}catch(e){return;}
+    if(JSON.stringify(AUTH.profile||null)!==before)await afterAuthChange(true);})();
+});
+let _bibCfgRefetchAt=0;
+async function refetchBibCfg(force=false){
+  if(!canAccessData())return;
+  if(!force&&Date.now()-_bibCfgRefetchAt<30000)return;
+  _bibCfgRefetchAt=Date.now();
+  try{loadLibreFromDB(await fbGet('/biblioteca'));if(ST.tab==='biblioteca')renderBiblioteca('v');if(ST.entTab==='biblioteca')renderBiblioteca('e');}catch(e){}
+  try{loadConfig(await fbGet('/config'));initCatRow();renderEntSelector();renderAuthZone();applyAccessGate();}catch(e){}
 }
 function openProfileSSE(){
+  // Substituït per polling (startProfilePolling): un SSE més saturava
+  // les connexions per host i bloquejava els XHR. No obrir mai.
   if(_profileSSE){try{_profileSSE.close();}catch(e){}_profileSSE=null;}
-  if(!AUTH.uid||!AUTH.idToken)return;
+  return;
   const es=new EventSource(sseUrl('/users/'+AUTH.uid));_profileSSE=es;
   const refetch=()=>{clearTimeout(_profileRefetch);_profileRefetch=setTimeout(async()=>{
     const before=JSON.stringify(AUTH.profile||null);
@@ -1846,13 +1888,13 @@ function setMode(m){
 function setTab(t){
   ST.tab=t;prefSet('cht_tab',t);scrollTopNow();['planificador','cargas','biblioteca','exportar','configuracio'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));
   document.querySelectorAll('.bnav-item').forEach(b=>b.className='bnav-item'+(b.dataset.tab===t?' active':''));
-  if(t==='cargas')setCargaView(cargaView);if(t==='biblioteca')renderBiblioteca('v');if(t==='exportar'){renderExpCatSelect();renderExpEquipos();renderActiveExport();}if(t==='configuracio')renderConfigTab();
+  if(t==='cargas')setCargaView(cargaView);if(t==='biblioteca'){renderBiblioteca('v');refetchBibCfg();}if(t==='exportar'){renderExpCatSelect();renderExpEquipos();renderActiveExport();}if(t==='configuracio'){renderConfigTab();refetchBibCfg();}
 }
 function setEntTab(t){
   ST.entTab=t;scrollTopNow();document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');
   const col=ST.entCat?getCatByName(ST.entCat)||{color:'#C0152A',light:'#FDEAEA'}:{color:'#C0152A',light:'#FDEAEA'};
   [['s','setmana'],['b','biblioteca']].forEach(([x,v])=>{const el=document.getElementById('etab-'+x);const active=t===v;el.className='ent-tab'+(active?' active':'');el.style.background=active?col.color:col.light;el.style.color=active?'#fff':col.color;el.style.borderColor=active?col.color:'transparent';});
-  if(t==='biblioteca')renderBiblioteca('e');
+  if(t==='biblioteca'){renderBiblioteca('e');refetchBibCfg();}
 }
 function setCatIdx(i){ST.selCells=[];ST.catIdx=i;const c=getCats()[i];if(c)prefSet('cht_cat',c.name);initCatRow();renderPlanner();}
 function initCatRow(){document.getElementById('cat-row').innerHTML=getCats().map((c,i)=>{const active=i===ST.catIdx;return `<button class="cat-pill" aria-pressed="${active}" onclick="setCatIdx(${i})" style="background:${h(active?c.color:c.light)};color:${h(active?'#fff':c.color)};border-color:${h(c.color)}">${active?'✓ ':''}${h(c.name)}</button>`;}).join('');}
