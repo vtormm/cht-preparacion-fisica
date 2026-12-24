@@ -584,6 +584,18 @@ input[type=search]{width:100%;font-size:16px;padding:11px 12px;border:1.5px soli
 .pres-body{overflow-y:auto!important}.pres-gif{max-height:min(52vh,420px)!important}
 select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:32px!important}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* cht-v12 detalls 24-12: comptes, xips, filtre, salutacio, KPI */
+#ent-selector .eq-btn:not(.active){background:var(--eqbg);color:#17202A;border-color:var(--eqc);border-style:solid;opacity:1}
+@media(prefers-color-scheme:dark){#ent-selector .eq-btn:not(.active){background:color-mix(in srgb,var(--eqc) 30%,#1A1A1A);color:#FFFFFF;border-color:var(--eqc)}}
+.auth-banner.ok.compact .auth-banner-txt{display:flex;flex-direction:column;justify-content:center;white-space:normal;overflow:hidden;line-height:1.25}
+.auth-banner.ok.compact .auth-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auth-banner.ok.compact .auth-compact-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.stats-row .stat-l{font-size:9px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;overflow-wrap:normal}
+.admin-filter:disabled{opacity:.45;cursor:default}
+.admin-load-err{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ecar-empty .ecard{min-height:104px}
+.chart-wrap-sm{height:196px}
 </style>
 </head>
 <body>
@@ -1006,7 +1018,7 @@ let _booted=false;
 
 function fbFetchRaw(url,opts={}){
   return new Promise((resolve,reject)=>{
-    const xhr=new XMLHttpRequest();xhr.open(opts.method||'GET',url);xhr.timeout=30000;xhr.ontimeout=()=>reject(new Error('Timeout'));
+    const xhr=new XMLHttpRequest();xhr.open(opts.method||'GET',url);xhr.timeout=opts.timeout||30000;xhr.ontimeout=()=>reject(new Error('Timeout'));
     if(opts.headers)Object.entries(opts.headers).forEach(([k,v])=>xhr.setRequestHeader(k,v));
     xhr.onload=()=>{if(xhr.status>=200&&xhr.status<300){try{resolve(JSON.parse(xhr.responseText));}catch(e){resolve(xhr.responseText);}}else{const err=new Error('HTTP '+xhr.status);err.status=xhr.status;reject(err);}};
     xhr.onerror=()=>reject(new Error('Network error'));xhr.send(opts.body||null);
@@ -1339,7 +1351,7 @@ function renderAuthZone(){
     return;
   }
   const sub=isAdmin()?'Administrador':teamLabel(p.equipoAsignado);
-  zone.innerHTML=`<div class="auth-banner ok compact"><div class="auth-banner-txt" title="${h(p.nombre||AUTH.email||'')} · ${h(sub)}"><b>👋 ${h(p.nombre||AUTH.email||'')}</b><span class="auth-compact-sub"> · ${h(sub)}</span></div>${isAdmin()?`<button class="auth-btn alt compact-btn" onclick="setMode('victor');setTab('configuracio')">Comptes</button>`:''}<button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>`;
+  zone.innerHTML=`<div class="auth-banner ok compact"><div class="auth-banner-txt" title="${h(p.nombre||AUTH.email||'')} · ${h(sub)}"><b class="auth-name">👋 ${h(p.nombre||AUTH.email||'')}</b><span class="auth-compact-sub">${h(sub)}</span></div>${isAdmin()?`<button class="auth-btn alt compact-btn" onclick="setMode('victor');setTab('configuracio')">Comptes</button>`:''}<button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>`;
 }
 function applyAccessGate(){
   const gate=document.getElementById('auth-gate');const vv=document.getElementById('view-victor');const ve=document.getElementById('view-entrenador');const mt=document.getElementById('mode-toggle');
@@ -1442,7 +1454,7 @@ async function submitRecover(){
   catch(e){authFormError(e);}
 }
 // ── Administració de comptes (només rol admin) ──────────────────────────────
-let _adminUsers=null;let _adminFilter='pendiente';
+let _adminUsers=null;let _adminFilter='tots';let _adminFilterInit=false;let _adminLoadPromise=null;
 function setAdminFilter(f){_adminFilter=f;renderAdminUsers();}
 function renderAdminSecurity(){
   const lock=document.getElementById('admin-lock');const users=document.getElementById('admin-users');if(!lock||!users)return;
@@ -1460,9 +1472,28 @@ function renderAdminSecurity(){
 async function loadAdminUsers(){
   const users=document.getElementById('admin-users');
   if(!isAdmin()){renderAdminSecurity();return;}
-  if(users)users.innerHTML=`<div class="loading-row" role="status"><span class="spinner"></span>Carregant registres…</div>`;
-  try{_adminUsers=(await fbGet('/users'))||{};renderAdminSecurity();}
-  catch(e){if(users)users.innerHTML=`<p style="font-size:13px;color:var(--red);font-weight:700">No s'han pogut carregar els registres. Revisa la connexió.</p>`;}
+  if(_adminLoadPromise)return _adminLoadPromise;
+  _adminLoadPromise=(async()=>{
+    if(users)users.innerHTML=`<div class="loading-row" role="status"><span class="spinner"></span>Carregant registres…</div>`;
+    let lastErr=null;
+    for(let attempt=0;attempt<3;attempt++){
+      try{
+        // La fitxa pot venir de la còpia local amb el token a punt de caducar:
+        // forcem refresc abans de demanar /users (només admin segons regles).
+        await ensureFreshToken();
+        if(attempt>0)await refreshAuthToken(true).catch(()=>{});
+        _adminUsers=(await fbFetch(FB+'/users.json',{timeout:8000}))||{};
+        renderAdminSecurity();return;
+      }catch(e){
+        lastErr=e;
+        if(e&&e.status===401){try{await refreshAuthToken(true);}catch(_){}}
+        if(attempt<2)await new Promise(r=>setTimeout(r,700*(attempt+1)));
+      }
+    }
+    console.error('loadAdminUsers',lastErr);
+    if(users)users.innerHTML=`<div class="admin-load-err"><p style="font-size:13px;color:var(--red);font-weight:700;flex:1;min-width:180px">No s'han pogut carregar els registres. Revisa la connexió.</p><button class="auth-btn alt" onclick="loadAdminUsers()">↻ Torna-ho a provar</button></div>`;
+  })();
+  try{await _adminLoadPromise;}finally{_adminLoadPromise=null;}
 }
 function renderAdminUsers(){
   const users=document.getElementById('admin-users');if(!users||_adminUsers===null)return;
@@ -1471,10 +1502,10 @@ function renderAdminUsers(){
   if(!entries.length){users.innerHTML=`<p style="font-size:13px;color:var(--text2);line-height:1.5">Encara no s'ha registrat ningú.</p>`;return;}
   const pend=entries.filter(([,u])=>u.estado==='pendiente').length;
   const counts={tots:entries.length,pendiente:pend,aprobado:entries.filter(([,u])=>u.estado==='aprobado').length,rechazado:entries.filter(([,u])=>u.estado==='rechazado').length};
-  if(_adminFilter==='pendiente'&&!pend)_adminFilter='tots';
+  if(!_adminFilterInit){_adminFilter=pend?'pendiente':'tots';_adminFilterInit=true;}
   const shown=_adminFilter==='tots'?entries:entries.filter(([,u])=>u.estado===_adminFilter);
-  const filterRow=`<div class="admin-filter-row">${[['pendiente','⏳ Pendents'],['aprobado','✓ Aprovats'],['rechazado','Rebutjats'],['tots','Tots']].map(([f,l])=>`<button class="admin-filter${_adminFilter===f?' active':''}" aria-pressed="${_adminFilter===f}" onclick="setAdminFilter('${f}')">${_adminFilter===f?'✓ ':''}${l} (${counts[f]})</button>`).join('')}</div>`;
-  users.innerHTML=filterRow+(shown.length?'':`<p style="font-size:13px;color:var(--text2);padding:8px 2px">Cap compte en aquest estat.</p>`)+shown.map(([uid,u])=>{
+  const filterRow=`<div class="admin-filter-row">${[['pendiente','⏳ Pendents'],['aprobado','Aprovats'],['rechazado','Rebutjats'],['tots','Tots']].map(([f,l])=>`<button class="admin-filter${_adminFilter===f?' active':''}" aria-pressed="${_adminFilter===f}" onclick="setAdminFilter('${f}')">${_adminFilter===f?'✓ ':''}${l} (${counts[f]})</button>`).join('')}</div>`;
+  users.innerHTML=filterRow+(shown.length?'':`<p style="font-size:13px;color:var(--text2);padding:8px 2px">${_adminFilter==='pendiente'?'Cap compte pendent. 🎉':'Cap compte en aquest estat.'}</p>`)+shown.map(([uid,u])=>{
     const sel=u.equipoAsignado||u.equipoSolicitado||'';
     const isSelf=uid===AUTH.uid;
     return `<div class="user-row"><div class="user-row-head"><b>${h(u.nombre||'(sense nom)')}${u.rol==='admin'?' 👑':''}${isSelf?' (tu)':''}</b><span class="estado-pill ${h(u.estado||'')}">${h({pendiente:'En espera',aprobado:'Aprovat',rechazado:'Rebutjat'}[u.estado]||u.estado||'')}</span></div>
@@ -2200,13 +2231,13 @@ function renderCargas(){
       tableHTML+='</table></div>';
       block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:${h(cat.color)}">${h(cat.name)} — Detall per equip <span style="font-weight:400;font-size:11px;margin-left:6px">Mitja: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${h(cat.id)}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}${tableHTML}`;
       container.appendChild(block);
-      if(catCnt&&window.Chart)ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:38,minRotation:0,callback:function(v){const s=this.getLabelForValue(v);return s.length>13?s.slice(0,12)+'…':s;}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
+      if(catCnt&&window.Chart)ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:9.5},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
     } else {
       // Vista global: gràfic per categoria (comportament original)
       (cat.equips||[]).forEach(eq=>{let sum=0,cnt=0,rpeSum=0,rpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);const fb=gF(key);if(s){sum+=(CV[s.carga]||0);cnt++;}if(fb?.rpe){const rv=Number(fb.rpe);if(rv>0){rpeSum+=rv;rpeCnt++;}}}const avg=cnt>0?sum/cnt:0;labels.push(eq.n);dataCarga.push(sum);bgColors.push(avg===0?'#e5e7eb':avg<=1.5?'#EAF3DE':avg<=2.5?'#FAEEDA':avg<=3.5?'#FAECE7':'#FCEBEB');dataRpe.push(rpeCnt>0?parseFloat((rpeSum/rpeCnt*4/10).toFixed(2)):null);catSum+=sum;catCnt+=cnt;});
       const avgCat=catCnt>0?Math.round(catSum/catCnt*10)/10:0;const lblCat=avgCat===0?'Sense dades':avgCat<=1.5?'Baixa':avgCat<=2.5?'Mitjana':avgCat<=3.5?'Alta':'Màxima';
       const block=document.createElement('div');block.className='cat-chart-block';block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:${h(cat.color)}">${h(cat.name)} <span style="font-weight:400;font-size:11px;margin-left:6px">Mitja: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${h(cat.id)}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}`;container.appendChild(block);
-      if(catCnt&&window.Chart)ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:10},autoSkip:false,maxRotation:38,minRotation:0,callback:function(v){const s=this.getLabelForValue(v);return s.length>13?s.slice(0,12)+'…':s;}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
+      if(catCnt&&window.Chart)ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:9.5},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
     }
     resumen[cat.id]={cat,sum:catSum,cnt:catCnt};
   });
@@ -2215,7 +2246,7 @@ function renderCargas(){
 
 function renderEntSelector(){
   const allowed=allowedTeamOptions().map(o=>o.value);
-  document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).filter(eq=>allowed.includes(cat.name+'|'+eq.n)).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" aria-pressed="${active}" style="${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:#fff`:`background:${h(eqLight)};color:#1a1a1a;border-color:${h(eqColor)}`}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${active?'✓ ':''}${h(eq.n)}</button>`;})).join('');
+  document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).filter(eq=>allowed.includes(cat.name+'|'+eq.n)).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" aria-pressed="${active}" style="--eqc:${h(eqColor)};--eqbg:${h(eqLight)};${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:#fff`:''}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${active?'✓ ':''}${h(eq.n)}</button>`;})).join('');
 }
 function selEntEquipo(catName,name){
   const a=assignedTeam();
@@ -2729,7 +2760,7 @@ function renderEntHome(){
   }
   el.innerHTML=todayCard+`<div class="eh"><div class="eh-top"><button class="eh-ico" onclick="changeEntWeek(-1)" aria-label="Setmana anterior">‹</button><button class="eh-lbl" onclick="toggleCal('ent-cal')">${wLabel(wo)}${wo===0?' · actual':''} ▾</button><button class="eh-ico" onclick="changeEntWeek(1)" aria-label="Setmana següent">›</button><button class="eh-ico" onclick="toggleEntCfg()" title="Ajustaments" aria-label="Ajustaments">⚙️</button></div><h2>${h(team)}</h2><small>${h(catName)}</small><div class="hstrip">${strip}</div><div class="hd-legend"><span><i class="lg-train"></i>Entrenament</span><span><i class="lg-match"></i>Partit</span><span><i class="lg-today"></i>Avui</span></div></div>
   <div class="card eprog"><div class="ering" style="--p:${pct}"><b>${pct}%</b></div><div><div style="font-weight:800">${done} de ${plan} sessions amb feedback</div><div style="font-size:12px;color:${plan&&done===plan?'#16a34a':'var(--text2)'}">${plan&&done===plan?'Setmana completada! 🔥':plan?'Falten '+(plan-done):'Sense sessions aquesta setmana'}</div></div></div>
-  <div class="ecar">${cards}</div>`;
+  <div class="ecar${plan?'':' ecar-empty'}">${cards}</div>`;
   const sel=el.querySelector('.ecard.sel');const car=el.querySelector('.ecar');if(sel&&car)car.scrollLeft=Math.max(0,sel.offsetLeft-12);
 }
 
