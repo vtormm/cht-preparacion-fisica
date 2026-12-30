@@ -926,7 +926,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
       </div>
           <div class="set-row"><div><b>Compte</b><small id="set-account">—</small></div><button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>
-        </div><div class="set-version">CHT Preparació Física · Versió 19</div>
+        </div><div class="set-version">CHT Preparació Física · Versió 20</div>
       </div>
     </div>
   </div>
@@ -1795,6 +1795,8 @@ async function openSSE(node){
 }
 function setConnected(){document.getElementById('db-dot').style.background='#4ade80';document.getElementById('db-status').textContent='En directe';document.getElementById('refresh-btn').classList.remove('spinning');}
 function setDisconnected(){document.getElementById('db-dot').style.background='#f87171';document.getElementById('db-status').textContent='Reconnectant...';}
+function setUpdating(){const d=document.getElementById('db-dot'),t=document.getElementById('db-status'),b=document.getElementById('refresh-btn');if(d)d.style.background='#fbbf24';if(t)t.textContent='Actualitzant…';if(b)b.classList.add('spinning');}
+function setOfflineSnapshot(){const d=document.getElementById('db-dot'),t=document.getElementById('db-status'),b=document.getElementById('refresh-btn');if(d)d.style.background='#fbbf24';if(t)t.textContent='Dades guardades';if(b)b.classList.remove('spinning');}
 async function loadDataNodes(){
   const nodes=['sessions','feedbacks','partits','traindays','biblioteca','config'];
   const results=await Promise.allSettled(nodes.map(n=>fbGet('/'+n)));
@@ -1803,12 +1805,24 @@ async function loadDataNodes(){
   const core=['sessions','feedbacks','partits','traindays'];if(core.some(n=>!(n in data)))throw new Error('Partial load');
   return data;
 }
+function _coreEmpty(d){return ['sessions','feedbacks','partits','traindays'].every(n=>!d||!d[n]||!Object.keys(d[n]).length);}
 async function loadAllData(){
   if(!canAccessData()){clearDataInMemory();return false;}
   const data=await loadDataNodes();
+  // Una resposta buida no ha de trepitjar dades bones ja pintades/guardades.
+  if(_coreEmpty(data)&&!_coreEmpty(DB))throw new Error('Empty load');
   applyAll(data);
-  try{const prev=JSON.parse(localStorage.getItem('cht_snap')||'{}');localStorage.setItem('cht_snap',JSON.stringify({...prev,...data}));}catch(e){}
+  try{const prev=JSON.parse(localStorage.getItem('cht_snap')||'{}');localStorage.setItem('cht_snap',JSON.stringify({...prev,...data,_uid:AUTH.uid||null,_at:Date.now()}));}catch(e){}
   return true;
+}
+function paintSnapshot(){
+  // Tancament: mai dades guardades sense compte aprovat. Convivència només
+  // si ja sabem que el tancament és obert (lockKnown), no per defecte.
+  if(!isApproved()&&!(AUTH.lockKnown&&!AUTH.locked))return false;
+  let snap=null;try{snap=JSON.parse(localStorage.getItem('cht_snap')||'null');}catch(_){}
+  if(!snap||_coreEmpty(snap))return false;
+  if(snap._uid&&AUTH.uid&&snap._uid!==AUTH.uid)return false;
+  applyAll(snap);setUpdating();return true;
 }
 async function loadPublicConfig(){
   // Només l'interruptor i els noms d'equip són llegibles sense compte aprovat
@@ -2839,7 +2853,7 @@ function applyAll(data){
   if(data?.config)loadConfig(data.config);else applyConfig();if(data?.biblioteca)loadLibreFromDB(data.biblioteca);
   DB.sessions=(data?.sessions)||{};Object.values(DB.sessions).forEach(x=>{if(x&&typeof x.tipo==='string')x.tipo=fixTypos(x.tipo);});DB.feedbacks=(data?.feedbacks)||{};DB.partits=(data?.partits)||{};DB.traindays=(data?.traindays)||{};applyOutbox();
 }
-function saveSnap(){if(!canAccessData())return;try{const prev=JSON.parse(localStorage.getItem('cht_snap')||'{}');localStorage.setItem('cht_snap',JSON.stringify({...prev,sessions:DB.sessions,feedbacks:DB.feedbacks,partits:DB.partits,traindays:DB.traindays}));}catch(e){}}
+function saveSnap(){if(!canAccessData())return;try{const prev=JSON.parse(localStorage.getItem('cht_snap')||'{}');localStorage.setItem('cht_snap',JSON.stringify({...prev,sessions:DB.sessions,feedbacks:DB.feedbacks,partits:DB.partits,traindays:DB.traindays,_uid:AUTH.uid||prev._uid||null,_at:Date.now()}));}catch(e){}}
 window.addEventListener('pagehide',saveSnap);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSnap();});
 
 // ══ Timer HIIT automàtic ══
@@ -3162,25 +3176,8 @@ async function pushResync(){
   }catch(e){}
 }
 
-document.addEventListener('DOMContentLoaded',async()=>{
-  applyConfig();renderAuthZone();updatePending();
-  await loadPublicConfig();
-  await restoreAuthSession();
-  _booted=true;
-  renderAuthZone();applyAccessGate();
-  if(canAccessData()){
-    try{await loadAllData();setConnected();}
-    catch(e){
-      let snap=null;try{snap=JSON.parse(localStorage.getItem('cht_snap')||'null');}catch(_){}
-      if(snap){applyAll(snap);toast('📴 Sense connexió: dades de l\'última vegada');}else applyConfig();
-      setDisconnected();
-    }
-  }else{
-    // Tancament sense compte aprovat: ni dades del servidor ni còpia local.
-    clearDataInMemory();renderAuthZone();applyAccessGate();setDisconnected();
-    document.getElementById('db-status').textContent='Cal compte aprovat';
-  }
-  updatePending();flushOutbox();
+function finishBootUI(){
+  updatePending();
   updateLabels();updateEntLabel();
   const _savedMode=prefGet('cht_mode');
   if(isAdmin()&&_savedMode!=='entrenador'){activateVictor();}
@@ -3204,6 +3201,27 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   renderAuthZone();applyAccessGate();
   if(_savedMode==='victor'&&ST.mode!=='victor'&&!AUTH.locked&&!isAdmin())setMode('victor');
+}
+document.addEventListener('DOMContentLoaded',async()=>{
+  applyConfig();renderAuthZone();updatePending();
+  // Arrancada instantània: pinta l'última còpia guardada (si l'accés ho permet)
+  // i actualitza des de Firebase per darrere, sense pantalla de càrrega.
+  const painted=paintSnapshot();
+  renderAuthZone();applyAccessGate();finishBootUI();
+  if(painted)setUpdating();
+  await loadPublicConfig();
+  await restoreAuthSession();
+  renderAuthZone();applyAccessGate();
+  if(canAccessData()){
+    try{await loadAllData();setConnected();renderEntSelector();renderAll();}
+    catch(e){if(painted&&!_coreEmpty(DB))setOfflineSnapshot();else setDisconnected();}
+  }else{
+    // Tancament sense compte aprovat: ni dades del servidor ni còpia local.
+    clearDataInMemory();renderAuthZone();applyAccessGate();setDisconnected();
+    document.getElementById('db-status').textContent='Cal compte aprovat';
+  }
+  _booted=true;
+  updatePending();flushOutbox();
   startSSEForAccess();pushResync();renderPushCard();
 });
 </script>
