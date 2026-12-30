@@ -596,6 +596,38 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .admin-load-err{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ecar-empty .ecard{min-height:104px}
 .chart-wrap-sm{height:196px}
+/* cht-v14 revisio mobil 30-12: inputs sense estil, tactil i 360px */
+input[type=url],input[type=number]{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);margin-bottom:14px;-webkit-appearance:none;appearance:none;min-height:46px}
+input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline:none}
+.bm-hiit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:430px){.bm-hiit-grid{grid-template-columns:1fr 1fr}}
+.style-opt,.font-opt{min-height:44px}
+.cal-day{min-height:44px;display:flex;align-items:center;justify-content:center}
+#pend-badge{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.carga-table{min-width:430px}
+
+/* cht-v14 revisio real 30-12: contrast, rejilla, editor, seleccio i detall */
+.scroll-hint-wrap::after{display:none!important}
+.cat-pill{border-width:2px}
+.legend-row{background:var(--surface)}
+.legend-item{color:var(--text);font-weight:800}
+.legend-sq{width:16px;height:16px;border-width:2px!important;flex:0 0 16px}
+.sel-toolbar button:disabled{opacity:.38;cursor:not-allowed}
+.bib-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bib-grid-2>div{min-width:0}
+.bib-modal input,.bib-modal textarea,.bib-modal select{min-width:0}
+.bib-modal textarea{overflow-wrap:anywhere}
+.ex-edit-row input{min-width:0}
+.lib-detail{scroll-margin-top:calc(96px + env(safe-area-inset-top))}
+.lib-detail.flash{outline:4px solid var(--brand);outline-offset:3px}
+.lib-empty{border:1.5px dashed var(--border);border-radius:var(--radius-sm);padding:14px;color:var(--text2);font-size:13px;line-height:1.55;background:var(--bg);margin-bottom:12px}
+.pdf-pending{border:1.5px solid var(--amber-b);background:var(--amber-l);color:var(--text);border-radius:8px;padding:10px 12px;font-size:12.5px;font-weight:700;line-height:1.45;margin-bottom:12px}
+@media(max-width:430px){
+  .bib-grid-2{grid-template-columns:1fr;gap:0}
+  .ex-edit-row>div:first-child{flex-direction:column}
+  .ex-edit-row>div:first-child input{width:100%;flex:none!important}
+  .ex-edit-row .ex-del{align-self:flex-end}
+}
 </style>
 </head>
 <body>
@@ -604,7 +636,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <div id="pin-modal" class="pin-overlay hidden">
   <div class="pin-box">
     <div style="display:flex;justify-content:flex-end;margin-bottom:4px">
-      <button onclick="closePinModal()" style="background:none;border:none;font-size:22px;color:var(--text3);cursor:pointer">×</button>
+      <button onclick="closePinModal()" aria-label="Tancar" style="background:none;border:none;font-size:22px;color:var(--text3);cursor:pointer;min-width:44px;min-height:44px">×</button>
     </div>
     <div class="pin-icon">🔐</div>
     <div class="pin-title">Mode Víctor</div>
@@ -673,7 +705,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
         <button onclick="openCopyWeekModal()" aria-label="Copiar setmana" style="min-width:44px;height:44px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0">📋 Copiar</button>
       </div>
     </div>
-    <div id="sel-toolbar" class="hidden"><div class="sel-toolbar"><span id="sel-count-lbl">0 sessions seleccionades</span><button onclick="copySelSessions()">📋 Copiar</button><button onclick="clearSelSessions()">🗑️ Esborrar</button><button onclick="toggleSelMode()" class="confirm">✓ Fet</button></div></div>
+    <div id="sel-toolbar" class="hidden"><div class="sel-toolbar"><span id="sel-count-lbl">0 sessions seleccionades</span><button id="sel-copy-btn" onclick="copySelSessions()" disabled>📋 Copiar</button><button id="sel-del-btn" onclick="clearSelSessions()" disabled>🗑️ Esborrar</button><button onclick="toggleSelMode()" class="confirm">✓ Fet</button></div></div>
     <div id="paste-toolbar" class="hidden"><div class="sel-toolbar" style="background:#047857"><span id="paste-count-lbl">Sessions copiades — toca el destí</span><button onclick="cancelPaste()" class="confirm" style="background:#fff;color:#047857">Cancel·lar</button></div></div>
     <div class="stats-row">
       <div class="stat"><div class="stat-v" id="sv1">0</div><div class="stat-l">Programades</div></div>
@@ -702,19 +734,13 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
         </div>
       </div>
       <!-- Vista selector: Global / per categoria -->
-      <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap">
-        <button class="cat-pill active" id="carga-view-global" onclick="setCargaView('global')">🌐 Global</button>
-        <button class="cat-pill" id="carga-view-Infantil" onclick="setCargaView('Infantil')">Infantil</button>
-        <button class="cat-pill" id="carga-view-Cadete" onclick="setCargaView('Cadete')">Cadete</button>
-        <button class="cat-pill" id="carga-view-Juvenil" onclick="setCargaView('Juvenil')">Juvenil</button>
-        <button class="cat-pill" id="carga-view-Senior" onclick="setCargaView('Senior')">Senior</button>
-      </div>
+      <div id="carga-view-row" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap"></div>
       <div class="legend-row">
-        <div class="legend-item"><div class="legend-sq" style="background:#EAF3DE;border:1px solid #639922"></div>Baixa</div>
-        <div class="legend-item"><div class="legend-sq" style="background:#FAEEDA;border:1px solid #BA7517"></div>Mitja</div>
-        <div class="legend-item"><div class="legend-sq" style="background:#FAECE7;border:1px solid #D85A30"></div>Alta</div>
-        <div class="legend-item"><div class="legend-sq" style="background:#FCEBEB;border:1px solid #E24B4A"></div>Màxima</div>
-        <div class="legend-item"><div class="legend-sq" style="background:rgba(59,109,17,.5);border:1px solid #3B6D11"></div>RPE</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#BBF7D0;border:2px solid #166534"></div>Baixa</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#FDE68A;border:2px solid #92400E"></div>Mitjana</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#FDBA74;border:2px solid #9A3412"></div>Alta</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#FCA5A5;border:2px solid #991B1B"></div>Màxima</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#86EFAC;border:2px solid #166534"></div>RPE</div>
       </div>
       <div id="cat-charts"></div>
     </div>
@@ -724,7 +750,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
         <div class="sec-label" style="margin:0">Sessions disponibles</div>
-        <button onclick="openBibModal(null)" style="padding:6px 14px;font-size:12px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">+ Nova sessió</button>
+        <button onclick="openBibModal(null)" style="padding:11px 14px;min-height:44px;font-size:12px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">+ Nova sessió</button>
       </div>
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
         <input type="search" id="lib-q-v" placeholder="Cerca sessió…" style="flex:1;min-width:160px;margin-bottom:0" oninput="setLibFilter('v','q',this.value)">
@@ -748,7 +774,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
         <button class="exp-tab" id="etab-feedback" onclick="setExpTab('feedback')">✅ Feedback</button>
       </div>
       <div id="epanel-resum">
-        <label class="mlbl">Categoria</label><select id="exp-cat" onchange="renderExpEquipos()"></select>
+        <label class="mlbl">Categoria</label><select id="exp-cat" onchange="renderExpEquipos();renderExport()"></select>
         <label class="mlbl">Equips</label><div class="eq-selector" id="exp-equipos" style="margin-bottom:14px"></div>
         <button onclick="renderExport()" style="width:100%;padding:13px;font-size:14px;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer;font-weight:700;margin-bottom:12px">Generar resum</button>
         <div class="export-box" id="export-box">El resum apareixerà aquí…</div><div class="export-hint hidden" id="hint-export-box">Desplaça dins del quadre per veure-ho tot ↓</div>
@@ -816,7 +842,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
         <div class="cfg-section-title" style="margin:0;border:none;padding:0">📋 Categories i equips</div>
-        <button onclick="addCategoria()" style="padding:6px 14px;font-size:12px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">+ Categoria</button>
+        <button onclick="addCategoria()" style="padding:11px 14px;min-height:44px;font-size:12px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer">+ Categoria</button>
       </div>
       <div id="cfg-cats"></div>
       <button onclick="saveCatsConfig()" style="width:100%;padding:12px;font-size:14px;font-weight:700;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer;margin-top:8px">Desa categories i equips</button>
@@ -851,7 +877,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
       </div>
       <div id="fav-row" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
         <button class="fav-btn" id="fav-toggle-btn" onclick="toggleFavEquip()">☆ Marcar com a favorit</button>
-        <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span>
+        <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
       </div>
       <div class="ent-tab-row">
         <button class="ent-tab active" id="etab-s" onclick="setEntTab('setmana')">📅 Setmana</button>
@@ -929,21 +955,21 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
   <div class="bib-modal">
     <div class="modal-handle"></div>
     <div class="modal-title" id="bm-title">Nova sessió</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="bib-grid-2">
       <div><label class="mlbl">Nom</label><input type="text" id="bm-name" placeholder="Ex: HIIT 3"></div>
       <div><label class="mlbl">Tipus</label><select id="bm-tipo"><option value="HIIT">HIIT</option><option value="Fuerza">Força</option><option value="Funcional">Funcional</option><option value="Carrera">Cursa</option><option value="Gym">Gimnàs</option><option value="Libre">Lliure</option></select></div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="bib-grid-2">
       <div><label class="mlbl">Subtítol</label><input type="text" id="bm-sub" placeholder="Ex: Parelles"></div>
       <div><label class="mlbl">Càrrega</label><input type="text" id="bm-carga" placeholder="Ex: Alta-Màxima"></div>
     </div>
     <label class="mlbl">Descripció</label>
-    <label class="mlbl">Enllaç PDF (opcional)</label>
-    <input type="url" id="bm-pdf" placeholder="https://drive.google.com/..." style="margin-bottom:10px">
     <textarea id="bm-desc" placeholder="Explica la sessió..." style="min-height:80px"></textarea>
+    <label class="mlbl">Enllaç PDF (opcional)</label>
+    <input type="url" id="bm-pdf" placeholder="Enllaç real al PDF (Drive, etc.)" style="margin-bottom:10px">
     <div id="bm-hiit-box" style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;margin-bottom:10px">
       <label class="mlbl" style="margin-top:0">⏱ Temporitzador HIIT (només si el tipus és HIIT)</label>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div class="bm-hiit-grid">
         <div><label class="mlbl">Treball (s)</label><input type="number" id="bm-hiit-work" min="5" max="600" step="5" value="40"></div>
         <div><label class="mlbl">Descans (s)</label><input type="number" id="bm-hiit-rest" min="0" max="600" step="5" value="20"></div>
         <div><label class="mlbl">Sèries</label><input type="number" id="bm-hiit-series" min="1" max="20" step="1" value="3"></div>
@@ -985,7 +1011,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
     <label class="mlbl">Càrrega</label>
     <div class="carga-row">
       <button class="cbtn" id="cb-baja" onclick="selC('baja',this)">🟢 Baixa</button>
-      <button class="cbtn" id="cb-media" onclick="selC('media',this)">🟡 Mitja</button>
+      <button class="cbtn" id="cb-media" onclick="selC('media',this)">🟡 Mitjana</button>
       <button class="cbtn" id="cb-alta" onclick="selC('alta',this)">🟠 Alta</button>
       <button class="cbtn" id="cb-max" onclick="selC('max',this)">🔴 Màxima</button>
     </div>
@@ -1073,7 +1099,7 @@ const CC={baja:'#639922',media:'#BA7517',alta:'#D85A30',max:'#E24B4A'};
 const T_COL={HIIT:'#185FA5',Fuerza:'#534AB7',Funcional:'#854F0B',Carrera:'#3B6D11',Gym:'#993556',Libre:'#3730A3'};
 const T_BG={HIIT:'#E6F1FB',Fuerza:'#EEEDFE',Funcional:'#FAEEDA',Carrera:'#EAF3DE',Gym:'#FBEAF0',Libre:'#F0F4FF'};
 const TIPO_CLS={'HIIT 1':'p-hiit','HIIT 2':'p-hiit','Fuerza Piernas':'p-fuerza','Fuerza Torso':'p-fuerza','Funcional 1':'p-funcional','Funcional 2':'p-funcional','Carrera Continua':'p-carrera','Carrera Intervalos Cortos':'p-carrera','Carrera Intervalos Largos':'p-carrera','Sprints Repetidos':'p-carrera','Circuito COD':'p-carrera','Gym Viernes':'p-gym','Descanso':'p-descanso'};
-const CLUB_EMOJIS=['⚽','🏀','🏐','🤾','🏋️','🥊','🎾','🏊','🚴','🏃','⚡','🔥','💪','🏆','⭐','🦁','🐯','🦅','🦊','🐺','🔵','🔴','⚫','🟡','🟢','🟠','🟣','🔷'];
+const CLUB_EMOJIS=['⚽','🏀','🤾','🏋️','🥊','🎾','🏊','🚴','🏃','⚡','🔥','💪','🏆','⭐','🦁','🐯','🦅','🦊','🐺','🔵','🔴','⚫','🟡','🟢','🟠','🟣','🔷'];
 
 // Color RPE: verd→groc→taronja→vermell
 function rpeColor(v){
@@ -1133,7 +1159,7 @@ function getEqColor(cat,eq){return eq.color||cat.color;}
 function getEqLight(cat,eq){return eq.color?lightColor(eq.color):cat.light;}
 
 function applyConfig(){
-  const {name,badge,color,emoji,img}=CFG.club;
+  const {name,badge,color,img}=CFG.club;const emoji=CFG.club.emoji==='🏐'?'🤾':CFG.club.emoji;
   document.getElementById('club-name-lbl').textContent=name;
   const badgeEl=document.getElementById('club-badge');
   if(safeUrl(img)){badgeEl.textContent='';const im=document.createElement('img');im.src=safeUrl(img);im.alt=badge;im.onerror=()=>{badgeEl.textContent=emoji||badge;};badgeEl.appendChild(im);badgeEl.style.fontSize='11px';}
@@ -1202,9 +1228,14 @@ function authErrorMessage(code){
   };
   return map[code]||"No s'ha pogut completar. Revisa la connexió i torna-ho a provar.";
 }
+async function fetchTimeout(url,opts={},ms=15000){
+  const ctl=('AbortController' in window)?new AbortController():null;
+  const t=ctl?setTimeout(()=>ctl.abort(),ms):null;
+  try{return await fetch(url,ctl?{...opts,signal:ctl.signal}:opts);}finally{if(t)clearTimeout(t);}
+}
 async function authApi(action,body){
   if(!authConfigured()){const e=new Error('AUTH_NOT_CONFIGURED');e.code='AUTH_NOT_CONFIGURED';throw e;}
-  let res;try{res=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
+  let res;try{res=await fetchTimeout('https://identitytoolkit.googleapis.com/v1/accounts:'+action+'?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
   catch(e){const err=new Error('Network error');err.code='NETWORK';throw err;}
   let data=null;try{data=await res.json();}catch(e){}
   if(!res.ok){const code=(data&&data.error&&data.error.message)||('HTTP '+res.status);const err=new Error(code);err.code=String(code).split(' ')[0];err.status=res.status;throw err;}
@@ -1222,7 +1253,7 @@ async function refreshAuthToken(force=false){
   if(_refreshPromise)return _refreshPromise;
   _refreshPromise=(async()=>{
     if(!authConfigured()){const e=new Error('AUTH_NOT_CONFIGURED');e.code='AUTH_NOT_CONFIGURED';throw e;}
-    let res;try{res=await fetch('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AUTH.refreshToken)});}
+    let res;try{res=await fetchTimeout('https://securetoken.googleapis.com/v1/token?key='+encodeURIComponent(FIREBASE_API_KEY),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AUTH.refreshToken)});}
     catch(e){const err=new Error('Network error');err.code='NETWORK';throw err;}
     let data=null;try{data=await res.json();}catch(e){}
     if(!res.ok){
@@ -1243,6 +1274,7 @@ async function ensureFreshToken(){
   return !!(AUTH.idToken&&AUTH.expiresAt>Date.now());
 }
 function applyAuthResponse(data,email){
+  if(AUTH.uid&&AUTH.uid!==data.localId){AUTH.profile=null;AUTH.needsProfile=false;}
   AUTH.uid=data.localId;AUTH.email=data.email||email;AUTH.idToken=data.idToken;AUTH.refreshToken=data.refreshToken;
   AUTH.expiresAt=Date.now()+(parseInt(data.expiresIn,10)||3600)*1000;persistAuth();scheduleAuthRefresh();
 }
@@ -1303,7 +1335,8 @@ async function afterAuthChange(reload=true){
     if(reload){try{await loadAllData();setConnected();}catch(e){setDisconnected();}}
     initCatRow();renderEntSelector();
     const a=assignedTeam();
-    if(a){const[cat,team]=a.split('|');selEntEquipo(cat,team);}
+    if(a&&allTeamOptions().some(o=>o.value===a)){const[cat,team]=a.split('|');selEntEquipo(cat,team);}
+    else if(a)showAssignedTeamMissing(a);
     else if(ST.mode==='victor'&&(isAdmin()||!AUTH.locked)){renderPlanner();}
     flushOutbox();
   }else{
@@ -1331,7 +1364,7 @@ function handleLockChange(){
 }
 // ── Interfície de compte ────────────────────────────────────────────────────
 function renderAuthZone(){
-  const zone=document.getElementById('auth-zone');if(!zone)return;
+  const zone=document.getElementById('auth-zone');if(!zone)return;syncEntLogout();
   if(AUTH.locked&&!isApproved()){zone.innerHTML='';return;}
   if(!AUTH.uid){
     zone.innerHTML=`<div class="auth-banner"><div class="auth-banner-txt"><b>🔐 Nova entrada amb compte</b><small>Registra't ara amb el teu correu: quan activem el tancament, només hi podrà entrar qui tingui el compte aprovat. Mentrestant, l'app funciona com sempre.</small></div><button class="auth-btn" onclick="openAuth('register')">Registrar-me</button><button class="auth-btn alt" onclick="openAuth('login')">Ja tinc compte</button></div>`;
@@ -1342,6 +1375,10 @@ function renderAuthZone(){
     return;
   }
   const p=AUTH.profile||{};
+  if(!p.estado){
+    zone.innerHTML=`<div class="auth-banner wait"><div class="auth-banner-txt"><b>⚠️ Sessió iniciada, fitxa no llegida</b><small>Hi ha hagut un problema de connexió en llegir el teu compte. Toca «Comprovar» quan tinguis cobertura.</small></div><button class="auth-btn alt" onclick="checkOwnStatus()">Comprovar</button><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div>`;
+    return;
+  }
   if(p.estado==='pendiente'){
     zone.innerHTML=`<div class="auth-banner wait"><div class="auth-banner-txt"><b>⏳ Compte en espera, ${h(p.nombre||'')}</b><small>Has demanat ${h(teamLabel(p.equipoSolicitado))}. En Víctor ha d'aprovar-te i assignar-te l'equip.${AUTH.locked?"":" Mentrestant pots seguir fent servir l'app com sempre."}</small></div><button class="auth-btn alt" onclick="checkOwnStatus()">Comprovar</button><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div>`;
     return;
@@ -1351,7 +1388,9 @@ function renderAuthZone(){
     return;
   }
   const sub=isAdmin()?'Administrador':teamLabel(p.equipoAsignado);
-  zone.innerHTML=`<div class="auth-banner ok compact"><div class="auth-banner-txt" title="${h(p.nombre||AUTH.email||'')} · ${h(sub)}"><b class="auth-name">👋 ${h(p.nombre||AUTH.email||'')}</b><span class="auth-compact-sub">${h(sub)}</span></div>${isAdmin()?`<button class="auth-btn alt compact-btn" onclick="setMode('victor');setTab('configuracio')">Comptes</button>`:''}<button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>`;
+  const showBtns=ST.mode==='victor';
+  zone.innerHTML=`<div class="auth-banner ok compact"><div class="auth-banner-txt" title="${h(p.nombre||AUTH.email||'')} · ${h(sub)}"><b class="auth-name">👋 ${h(p.nombre||AUTH.email||'')}</b><span class="auth-compact-sub">${h(sub)}</span></div>${showBtns&&isAdmin()?`<button class="auth-btn alt compact-btn" onclick="setMode('victor');setTab('configuracio')">Comptes</button>`:''}${showBtns?`<button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button>`:''}</div>`;
+  syncEntLogout();
 }
 function applyAccessGate(){
   const gate=document.getElementById('auth-gate');const vv=document.getElementById('view-victor');const ve=document.getElementById('view-entrenador');const mt=document.getElementById('mode-toggle');
@@ -1377,6 +1416,10 @@ function renderGate(){
     return;
   }
   const p=AUTH.profile||{};
+  if(!p.estado){
+    gate.innerHTML=`<div class="card"><h2>⚠️ Fitxa no llegida</h2><p>La sessió està iniciada però no hem pogut llegir la fitxa del teu compte (connexió). Torna-ho a provar amb cobertura; si acabes de registrar-te i et falta completar el registre, l'app t'ho indicarà en comprovar-ho.</p><div class="auth-actions"><button class="auth-btn" onclick="checkOwnStatus()">Comprovar</button><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div></div>`;
+    return;
+  }
   if(p.estado==='rechazado'){
     gate.innerHTML=`<div class="card"><h2>El compte no ha estat aprovat</h2><p>Parla amb en Víctor si creus que és un error. Si has entrat amb un correu equivocat, tanca la sessió i entra amb el correcte.</p><div class="auth-actions"><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div></div>`;
     return;
@@ -1426,19 +1469,25 @@ function closeAuth(){const ov=document.getElementById('auth-overlay');if(ov)ov.c
 function authFormError(e){const el=document.getElementById('auth-err');const msg=e.userMessage||authErrorMessage(e.code);if(el)el.textContent=msg;const b=document.getElementById('auth-submit');if(b)b.disabled=false;}
 function authFormBusy(){const b=document.getElementById('auth-submit');if(b)b.disabled=true;const el=document.getElementById('auth-err');if(el)el.textContent='';}
 async function submitRegister(){
-  authFormBusy();
+  const _beforeUid=AUTH.uid;authFormBusy();
   try{
     await authRegister(document.getElementById('auth-nombre').value,document.getElementById('auth-correo').value,document.getElementById('auth-password').value,document.getElementById('auth-equipo').value);
     closeAuth();await afterAuthChange(true);toast('✅ Registre enviat. En Víctor t\'ha d\'aprovar.');
-  }catch(e){authFormError(e);renderAuthZone();applyAccessGate();}
+  }catch(e){
+    if(AUTH.uid&&AUTH.uid!==_beforeUid&&AUTH.needsProfile){closeAuth();renderAuthZone();applyAccessGate();toast('⚠️ Compte creat, però falta completar el registre. Toca «Completar».',6000);return;}
+    authFormError(e);renderAuthZone();applyAccessGate();
+  }
 }
 async function submitLogin(){
-  authFormBusy();
+  const _beforeUid=AUTH.uid;authFormBusy();
   try{
     await authLogin(document.getElementById('auth-correo').value,document.getElementById('auth-password').value);
     closeAuth();await afterAuthChange(true);if(isAdmin())activateVictor();
     toast(isAdmin()?'👋 Hola, Víctor':isApproved()?'✅ Benvingut/da!':AUTH.needsProfile?'⏳ Et falta completar el registre':'⏳ Compte en espera d\'aprovació');
-  }catch(e){authFormError(e);}
+  }catch(e){
+    if(AUTH.uid&&AUTH.uid!==_beforeUid){closeAuth();renderAuthZone();applyAccessGate();toast('⚠️ Sessió iniciada, però no s\'ha pogut llegir la fitxa. Toca «Comprovar».',6000);return;}
+    authFormError(e);
+  }
 }
 async function submitComplete(){
   authFormBusy();
@@ -1625,7 +1674,7 @@ function updateEntLabel(){
 }
 function renderAll(){
   applyOutbox();const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('fb-note')){ST.pendingRender=true;return;}
-  if(ST.mode==='victor'){renderPlanner();renderFbList();if(ST.tab==='cargues')renderCargas();else if(ST.tab==='exportar')renderActiveExport();else if(ST.tab==='biblioteca')renderBiblioteca('v');}
+  if(ST.mode==='victor'){renderPlanner();renderFbList();if(ST.tab==='cargas')renderCargas();else if(ST.tab==='exportar')renderActiveExport();else if(ST.tab==='biblioteca')renderBiblioteca('v');}
   else if(ST.entEquipo)renderEntContent();
   if(ST.entTab==='biblioteca')renderBiblioteca('e');
 }
@@ -1760,8 +1809,8 @@ function applyVisualConfig(cfg){
 function setVisualStyle(s){_visualCfg.style=s;applyVisualConfig(_visualCfg);}
 function setFontSize(s){_visualCfg.fontSize=s;applyVisualConfig(_visualCfg);}
 async function saveVisualConfig(){
-  _visualCfg.topbarSub=document.getElementById('cfg-topbar-sub').value.trim();applyVisualConfig(_visualCfg);toast('✅ Aspecte guardat');
-  try{await fbSet('/config/visual',_visualCfg);}catch(e){dbg('VISUAL ERR: '+e.message);}
+  _visualCfg.topbarSub=document.getElementById('cfg-topbar-sub').value.trim();applyVisualConfig(_visualCfg);
+  await fbSet('/config/visual',_visualCfg);toast(savedSyncText('Aspecte'));
 }
 
 function loadConfig(cfg){
@@ -1777,8 +1826,9 @@ async function saveClubConfig(){
   const color=document.getElementById('cfg-club-color').value;const img=document.getElementById('cfg-club-img').value.trim();
   const selEmoji=document.querySelector('.emoji-opt.sel');const emoji=selEmoji?selEmoji.dataset.emoji:'';
   if(!name||!badge){toast('⚠️ Omple el nom i les sigles');return;}
-  CFG.club={name,badge,color,emoji,img};applyConfig();toast('✅ Club actualitzat');
-  try{await fbSet('/config/club',CFG.club);}catch(e){dbg('CFG ERR: '+e.message);}
+  if(img&&!safeUrl(img)){toast('⚠️ La URL de la imatge ha de començar per https://');return;}
+  CFG.club={name,badge,color,emoji,img};applyConfig();
+  await fbSet('/config/club',CFG.club);toast(savedSyncText('Club'));
 }
 
 // ── Migració de claus: setmana relativa (0,1,-1) → setmana absoluta (YYYY-MM-DD) ──
@@ -1814,6 +1864,13 @@ async function migrateWeekKeys(){
 let _cfgKnown={c:new Set(),e:new Set()};
 async function saveCatsConfig(){
   const blocks=document.getElementById('cfg-cats').querySelectorAll('.cat-cfg-block');const newCats=[];
+  // Un nom buit en una categoria/equip existent l'esborraria en silenci en desar.
+  for(const block of blocks){
+    if(!block.querySelector('.cat-name-input').value.trim()&&_cfgKnown.c.has(block.dataset.catId)){toast('⚠️ Hi ha una categoria sense nom. Escriu-lo o elimina-la amb la ×.');return;}
+    for(const row of block.querySelectorAll('.eq-cfg-row')){
+      if(!row.querySelector('input[type=text]').value.trim()&&_cfgKnown.e.has(row.dataset.eqId)){toast('⚠️ Hi ha un equip sense nom. Escriu-lo o elimina\'l amb la ×.');return;}
+    }
+  }
   blocks.forEach(block=>{
     const catId=block.dataset.catId;const catName=block.querySelector('.cat-name-input').value.trim();const catColor=block.querySelector('.cat-color-input').value;if(!catName)return;
     const equips=[];block.querySelectorAll('.eq-cfg-row').forEach(row=>{const eqId=row.dataset.eqId;const n=row.querySelector('input[type=text]').value.trim();const g=row.querySelector('.g-toggle').dataset.g;const eqColorEl=row.querySelector('.eq-color-input');const eqColor=eqColorEl?eqColorEl.value:'';if(n)equips.push({id:eqId||('eq_'+Date.now()+'_'+Math.random().toString(36).slice(2,6)),n,g,color:eqColor});});
@@ -1840,8 +1897,8 @@ async function saveCatsConfig(){
       (rc.equips||[]).forEach(re=>{if(re&&re.id&&!localEqIds.has(re.id)&&!_cfgKnown.e.has(re.id))lc.equips.push(re);});
     });
   }catch(e){dbg('saveCatsConfig fetch ERR: '+e.message);}
-  CFG.categories=newCats;if(ST.catIdx>=CFG.categories.length)ST.catIdx=0;applyConfig();initCatRow();renderPlanner();toast('✅ Categories i equips guardats');
-  try{await fbSet('/config/categories',CFG.categories);}catch(e){dbg('CATS ERR: '+e.message);}
+  CFG.categories=newCats;if(ST.catIdx>=CFG.categories.length)ST.catIdx=0;applyConfig();initCatRow();renderPlanner();
+  await fbSet('/config/categories',CFG.categories);toast(savedSyncText('Categories i equips',false).replace('guardat','guardats').replace('sincronitzat','sincronitzats'));
 }
 function renderConfigTab(){renderAdminSecurity();if(isAdmin()&&_adminUsers===null)loadAdminUsers();
   const {name,badge,color,emoji,img}=CFG.club;
@@ -1854,13 +1911,13 @@ function renderCfgCats(){
   _cfgKnown={c:new Set((CFG.categories||[]).map(c=>c.id)),e:new Set((CFG.categories||[]).flatMap(c=>(c.equips||[]).map(e=>e.id)))};
   document.getElementById('cfg-cats').innerHTML=(CFG.categories||[]).map(cat=>`
     <div class="cat-cfg-block" data-cat-id="${h(cat.id)}">
-      <div class="cat-cfg-header"><div class="color-preview" style="background:${h(cat.color)}"></div><input type="color" class="cat-color-input" value="${h(cat.color)}" style="margin-bottom:0" onchange="this.previousElementSibling.style.background=this.value"><input type="text" class="cat-name-input" value="${h(cat.name)}" placeholder="Nom categoria" style="flex:1;margin-bottom:0;font-weight:700"><button onclick="removeCategoria(this)" style="width:34px;height:34px;flex-shrink:0;border:1.5px solid var(--red-b);border-radius:var(--radius-sm);background:var(--red-l);color:var(--red);cursor:pointer;font-size:16px">×</button></div>
+      <div class="cat-cfg-header"><div class="color-preview" style="background:${h(cat.color)}"></div><input type="color" class="cat-color-input" value="${h(cat.color)}" style="margin-bottom:0" onchange="this.previousElementSibling.style.background=this.value"><input type="text" class="cat-name-input" value="${h(cat.name)}" placeholder="Nom categoria" style="flex:1;margin-bottom:0;font-weight:700"><button onclick="removeCategoria(this)" style="width:44px;height:44px;flex-shrink:0;border:1.5px solid var(--red-b);border-radius:var(--radius-sm);background:var(--red-l);color:var(--red);cursor:pointer;font-size:16px">×</button></div>
       <div class="eq-list">${(cat.equips||[]).map(eq=>renderEqCfgRow(eq,cat.color)).join('')}</div>
       <button class="add-eq-btn" onclick="addEquip(this)">+ Afegir equip</button>
     </div>`).join('');
 }
 function renderEqCfgRow(eq,catColor){const c=eq.color||catColor||'#888888';return `<div class="eq-cfg-row" data-eq-id="${h(eq.id)}"><input type="text" value="${h(eq.n)}" placeholder="Nom equip" style="flex:1;min-width:80px"><button class="g-toggle ${h(eq.g)}" data-g="${h(eq.g)}" onclick="toggleGender(this)">${eq.g==='m'?'M':'F'}</button><input type="color" class="eq-color-input" value="${c}" title="Color equip" style="margin-bottom:0"><button class="del-btn" onclick="this.closest('.eq-cfg-row').remove()">×</button></div>`;}
-function addCategoria(){const div=document.createElement('div');div.className='cat-cfg-block';div.dataset.catId='cat_'+Date.now();div.innerHTML=`<div class="cat-cfg-header"><div class="color-preview" style="background:#888"></div><input type="color" class="cat-color-input" value="#888888" style="margin-bottom:0" onchange="this.previousElementSibling.style.background=this.value"><input type="text" class="cat-name-input" value="" placeholder="Nom categoria" style="flex:1;margin-bottom:0;font-weight:700"><button onclick="removeCategoria(this)" style="width:34px;height:34px;flex-shrink:0;border:1.5px solid var(--red-b);border-radius:var(--radius-sm);background:var(--red-l);color:var(--red);cursor:pointer;font-size:16px">×</button></div><div class="eq-list"></div><button class="add-eq-btn" onclick="addEquip(this)">+ Afegir equip</button>`;document.getElementById('cfg-cats').appendChild(div);}
+function addCategoria(){const div=document.createElement('div');div.className='cat-cfg-block';div.dataset.catId='cat_'+Date.now();div.innerHTML=`<div class="cat-cfg-header"><div class="color-preview" style="background:#888"></div><input type="color" class="cat-color-input" value="#888888" style="margin-bottom:0" onchange="this.previousElementSibling.style.background=this.value"><input type="text" class="cat-name-input" value="" placeholder="Nom categoria" style="flex:1;margin-bottom:0;font-weight:700"><button onclick="removeCategoria(this)" style="width:44px;height:44px;flex-shrink:0;border:1.5px solid var(--red-b);border-radius:var(--radius-sm);background:var(--red-l);color:var(--red);cursor:pointer;font-size:16px">×</button></div><div class="eq-list"></div><button class="add-eq-btn" onclick="addEquip(this)">+ Afegir equip</button>`;document.getElementById('cfg-cats').appendChild(div);}
 function removeCategoria(btn){if(!confirm('Eliminar categoria?'))return;btn.closest('.cat-cfg-block').remove();}
 function addEquip(btn){const row=document.createElement('div');row.className='eq-cfg-row';row.dataset.eqId='eq_'+Date.now();const catColor=btn.closest('.cat-cfg-block').querySelector('.cat-color-input').value||'#888888';row.innerHTML=`<input type="text" value="" placeholder="Nom equip" style="flex:1;min-width:80px"><button class="g-toggle m" data-g="m" onclick="toggleGender(this)">M</button><input type="color" class="eq-color-input" value="${catColor}" title="Color equip" style="margin-bottom:0"><button class="del-btn" onclick="this.closest('.eq-cfg-row').remove()">×</button>`;btn.closest('.cat-cfg-block').querySelector('.eq-list').appendChild(row);}
 function toggleGender(btn){const g=btn.dataset.g==='m'?'f':'m';btn.dataset.g=g;btn.className='g-toggle '+g;btn.textContent=g==='m'?'M':'F';}
@@ -1872,7 +1929,7 @@ function activateVictor(){
   document.getElementById('mbtn-victor').classList.add('active');document.getElementById('mbtn-ent').classList.remove('active');
   const _fab=document.getElementById('wa-fab');if(_fab)_fab.classList.add('hidden');
   const _sc=prefGet('cht_cat');const _ci=getCats().findIndex(c=>c.name===_sc);if(_ci>=0)ST.catIdx=_ci;
-  initCatRow();updateLabels();renderPlanner();
+  initCatRow();updateLabels();renderPlanner();renderAuthZone();
   const _st=prefGet('cht_tab');if(_st&&_st!==ST.tab&&['planificador','cargas','biblioteca','exportar','configuracio'].includes(_st))setTab(_st);
 }
 function setMode(m){
@@ -1883,7 +1940,7 @@ function setMode(m){
     document.getElementById('pin-modal').classList.remove('hidden');setTimeout(()=>document.getElementById('pin-input').focus(),80);return;
   }
   ST.mode='entrenador';prefSet('cht_mode','entrenador');scrollTopNow();if(!isAdmin()){ST.pinVerified=false;sessionStorage.removeItem('cht_pin');}
-  document.getElementById('view-victor').classList.add('hidden');document.getElementById('view-entrenador').classList.remove('hidden');document.getElementById('mbtn-victor').classList.remove('active');document.getElementById('mbtn-ent').classList.add('active');const _f=document.getElementById('wa-fab');if(_f)_f.classList.toggle('hidden',!ST.entEquipo);renderEntSelector();
+  document.getElementById('view-victor').classList.add('hidden');document.getElementById('view-entrenador').classList.remove('hidden');document.getElementById('mbtn-victor').classList.remove('active');document.getElementById('mbtn-ent').classList.add('active');renderAuthZone();const _f=document.getElementById('wa-fab');if(_f)_f.classList.toggle('hidden',!ST.entEquipo);renderEntSelector();
 }
 function setTab(t){
   ST.tab=t;prefSet('cht_tab',t);scrollTopNow();['planificador','cargas','biblioteca','exportar','configuracio'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));
@@ -1893,13 +1950,13 @@ function setTab(t){
 function setEntTab(t){
   ST.entTab=t;scrollTopNow();document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');
   const col=ST.entCat?getCatByName(ST.entCat)||{color:'#C0152A',light:'#FDEAEA'}:{color:'#C0152A',light:'#FDEAEA'};
-  [['s','setmana'],['b','biblioteca']].forEach(([x,v])=>{const el=document.getElementById('etab-'+x);const active=t===v;el.className='ent-tab'+(active?' active':'');el.style.background=active?col.color:col.light;el.style.color=active?'#fff':col.color;el.style.borderColor=active?col.color:'transparent';});
+  [['s','setmana'],['b','biblioteca']].forEach(([x,v])=>{const el=document.getElementById('etab-'+x);const active=t===v;el.className='ent-tab'+(active?' active':'');el.style.background=active?col.color:col.light;el.style.color=active?contrastText(col.color):'#17202A';el.style.borderColor=active?col.color:'transparent';});
   if(t==='biblioteca'){renderBiblioteca('e');refetchBibCfg();}
 }
-function setCatIdx(i){ST.selCells=[];ST.catIdx=i;const c=getCats()[i];if(c)prefSet('cht_cat',c.name);initCatRow();renderPlanner();}
-function initCatRow(){document.getElementById('cat-row').innerHTML=getCats().map((c,i)=>{const active=i===ST.catIdx;return `<button class="cat-pill" aria-pressed="${active}" onclick="setCatIdx(${i})" style="background:${h(active?c.color:c.light)};color:${h(active?'#fff':c.color)};border-color:${h(c.color)}">${active?'✓ ':''}${h(c.name)}</button>`;}).join('');}
+function setCatIdx(i){ST.selCells=[];updateSelToolbar();ST.catIdx=i;const c=getCats()[i];if(c)prefSet('cht_cat',c.name);initCatRow();renderPlanner();}
+function initCatRow(){document.getElementById('cat-row').innerHTML=getCats().map((c,i)=>{const active=i===ST.catIdx;return `<button class="cat-pill" aria-pressed="${active}" onclick="setCatIdx(${i})" style="background:${h(active?c.color:c.light)};color:${h(active?contrastText(c.color):'#17202A')};border-color:${h(c.color)}">${active?'✓ ':''}${h(c.name)}</button>`;}).join('');}
 function currentCat(){return getCats()[ST.catIdx]||getCats()[0];}
-function changeWeek(d){ST.selCells=[];ST.weekOff+=d;updateLabels();renderPlanner();}
+function changeWeek(d){ST.selCells=[];updateSelToolbar();ST.weekOff+=d;updateLabels();renderPlanner();}
 function changeEntWeek(d){ST.entWeekOff+=d;ST.entDay=null;updateEntLabel();ST.expandedDays={};renderEntContent();}
 
 function openCopyWeekModal(){ST.copyTargetOff=ST.weekOff+1;document.getElementById('copy-target-lbl').textContent=wLabel(ST.copyTargetOff);document.getElementById('copy-week-overlay').classList.remove('hidden');}
@@ -1923,9 +1980,9 @@ async function doCopyWeek(){
   toast(syncPendingCount()>0?`💾 ${ops.length} sessions copiades en aquest dispositiu (pendent de sincronitzar)`:`✅ ${ops.length} sessions copiades i sincronitzades`);
 }
 
-function toggleSelMode(){ST.selMode=!ST.selMode;ST.selCells=[];ST.pasteMode=false;document.getElementById('sel-mode-btn').className='sel-mode-btn'+(ST.selMode?' active':'');document.getElementById('sel-toolbar').classList.toggle('hidden',!ST.selMode);document.getElementById('paste-toolbar').classList.add('hidden');renderPlanner();}
-function toggleCellSel(catName,team,di,wo){const key=sk(catName,team,di,wo);const idx=ST.selCells.findIndex(c=>c.key===key);if(idx>=0)ST.selCells.splice(idx,1);else ST.selCells.push({catName,team,di,wo,key});document.getElementById('sel-count-lbl').textContent=`${ST.selCells.length} ${ST.selCells.length===1?'sessió seleccionada':'sessions seleccionades'}`;renderPlanner();}
-function copySelSessions(){if(!ST.selCells.length){toast('⚠️ Selecciona almenys una sessió');return;}ST.clipboard=ST.selCells.map(c=>({...c,data:{...gS(c.key)}})).filter(c=>c.data&&c.data.tipo);if(!ST.clipboard.length){toast('⚠️ Les cel·les no tenen sessió');return;}ST.pasteMode=true;ST.selMode=false;ST.selCells=[];document.getElementById('sel-toolbar').classList.add('hidden');document.getElementById('paste-toolbar').classList.remove('hidden');document.getElementById('sel-mode-btn').className='sel-mode-btn';renderPlanner();toast('📋 Toca la cel·la destí');}
+function toggleSelMode(){ST.selMode=!ST.selMode;ST.selCells=[];updateSelToolbar();ST.pasteMode=false;document.getElementById('sel-mode-btn').className='sel-mode-btn'+(ST.selMode?' active':'');document.getElementById('sel-toolbar').classList.toggle('hidden',!ST.selMode);document.getElementById('paste-toolbar').classList.add('hidden');renderPlanner();}
+function toggleCellSel(catName,team,di,wo){const key=sk(catName,team,di,wo);const idx=ST.selCells.findIndex(c=>c.key===key);if(idx>=0)ST.selCells.splice(idx,1);else ST.selCells.push({catName,team,di,wo,key});updateSelToolbar();renderPlanner();}
+function copySelSessions(){if(!ST.selCells.length){toast('⚠️ Selecciona almenys una sessió');return;}ST.clipboard=ST.selCells.map(c=>({...c,data:{...gS(c.key)}})).filter(c=>c.data&&c.data.tipo);if(!ST.clipboard.length){toast('⚠️ Les cel·les no tenen sessió');return;}ST.pasteMode=true;ST.selMode=false;ST.selCells=[];updateSelToolbar();document.getElementById('sel-toolbar').classList.add('hidden');document.getElementById('paste-toolbar').classList.remove('hidden');document.getElementById('sel-mode-btn').className='sel-mode-btn';renderPlanner();toast('📋 Toca la cel·la destí');}
 function cancelPaste(){ST.pasteMode=false;ST.clipboard=[];document.getElementById('paste-toolbar').classList.add('hidden');renderPlanner();}
 async function pasteFromClipboard(catName,team,di,wo){
   if(!ST.clipboard.length)return;
@@ -1943,7 +2000,7 @@ async function pasteFromClipboard(catName,team,di,wo){
   cancelPaste();renderPlanner();
   const n=targets.size;toast((syncErrorCount()>0?'⚠️ ':'📋 ')+n+(n===1?' sessió enganxada':' sessions enganxades')+(skipped?(' · '+skipped+' fora de la setmana, no enganxades'):''));
 }
-async function clearSelSessions(){if(!ST.selCells.length){toast('⚠️ Selecciona sessions primer');return;}if(!confirm(`Eliminar ${ST.selCells.length} sessions?`))return;const promises=[];ST.selCells.forEach(c=>{delete DB.sessions[fk(c.key)];delete DB.feedbacks[fk(c.key)];promises.push(fbDel('/sessions/'+fk(c.key)));promises.push(fbDel('/feedbacks/'+fk(c.key)));});ST.selCells=[];const results=await Promise.allSettled(promises);const failed=results.filter(r=>r.status==='rejected').length;document.getElementById('sel-count-lbl').textContent='0 sessions seleccionades';renderPlanner();toast(syncPendingCount()>0?'🗑️ Sessions eliminades en aquest dispositiu (pendent de sincronitzar)':'🗑️ Sessions eliminades i sincronitzades');}
+async function clearSelSessions(){if(!ST.selCells.length){toast('⚠️ Selecciona sessions primer');return;}if(!confirm(`Eliminar ${ST.selCells.length} sessions?`))return;const promises=[];ST.selCells.forEach(c=>{delete DB.sessions[fk(c.key)];delete DB.feedbacks[fk(c.key)];promises.push(fbDel('/sessions/'+fk(c.key)));promises.push(fbDel('/feedbacks/'+fk(c.key)));});ST.selCells=[];updateSelToolbar();const results=await Promise.allSettled(promises);const failed=results.filter(r=>r.status==='rejected').length;renderPlanner();toast(syncPendingCount()>0?'🗑️ Sessions eliminades en aquest dispositiu (pendent de sincronitzar)':'🗑️ Sessions eliminades i sincronitzades');}
 
 function onDragStart(e,catName,team,di,wo){ST.dragSrc={catName,team,di,wo};e.dataTransfer.effectAllowed='move';e.currentTarget.closest('.scell').classList.add('dragging-source');}
 function onDragEnd(){document.querySelectorAll('.scell').forEach(c=>{c.classList.remove('dragging-source','drag-over');});ST.dragSrc=null;}
@@ -1973,10 +2030,10 @@ function renderExpEquipos(){const catName=document.getElementById('exp-cat').val
 function toggleExpEq(cat,name,btn){if(!ST.expEquipos[cat])ST.expEquipos[cat]={};ST.expEquipos[cat][name]=ST.expEquipos[cat][name]===false?true:false;const sel=ST.expEquipos[cat][name]!==false;btn.className='eq-btn'+(sel?' active':'');btn.setAttribute('aria-pressed',sel);btn.textContent=(sel?'✓ ':'')+name;renderExport();}
 function renderExport(){
   const catName=document.getElementById('exp-cat')?.value;const wo=ST.weekOff;const cat=getCatByName(catName);if(!cat)return;
-  let txt=`🏐 *${CFG.club.name.toUpperCase()} — PREPARACIÓ FÍSICA*\n📋 Categoria: *${catName}*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n`;
+  let txt=`🤾 *${CFG.club.name.toUpperCase()} — PREPARACIÓ FÍSICA*\n📋 Categoria: *${catName}*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n`;
   (cat.equips||[]).forEach(eq=>{
     if(ST.expEquipos[catName]&&ST.expEquipos[catName][eq.n]===false)return;txt+=`*${eq.n}*\n`;let hasSes=false;
-    DIAS_FULL.forEach((dia,di)=>{const key=sk(catName,eq.n,di,wo);const s=gS(key);const isP=gP(key);const fb=gF(key);if(isP){hasSes=true;txt+=`  ${dia}: 🤾 PARTIT\n`;}else if(s){hasSes=true;txt+=`  ${dia}: ${{baja:'🟢',media:'🟡',alta:'🟠',max:'🔴'}[s.carga]} ${s.tipo}\n`;if(s.nota)txt+=`    📌 ${s.nota}\n`;if(fb&&fb.status){const st={ok:'✅',parcial:'⚠️',no:'❌'}[fb.status];txt+=`    ${st} Feedback`;if(fb.rpe)txt+=` · RPE: ${fb.rpe}/10`;txt+='\n';if(fb.note)txt+=`    💬 "${fb.note}"\n`;}}});
+    DIAS_FULL.forEach((dia,di)=>{const key=sk(catName,eq.n,di,wo);const s=gS(key);const isP=gP(key);const fb=gF(key);if(isP){hasSes=true;txt+=`  ${dia}: 🤾 PARTIT\n`;}else if(s){hasSes=true;txt+=`  ${dia}: ${{baja:'🟢',media:'🟡',alta:'🟠',max:'🔴'}[s.carga]||'⚪'} ${s.tipo||'Sessió'}\n`;if(s.nota)txt+=`    📌 ${s.nota}\n`;if(fb&&fb.status){const st={ok:'✅',parcial:'⚠️',no:'❌'}[fb.status];txt+=`    ${st} Feedback`;if(fb.rpe)txt+=` · RPE: ${fb.rpe}/10`;txt+='\n';if(fb.note)txt+=`    💬 "${fb.note}"\n`;}}});
     if(!hasSes)txt+=`  Sense sessions programades\n`;txt+='\n';
   });
   txt+=`━━━━━━━━━━━━━━━━━━\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('export-box').textContent=txt;requestAnimationFrame(()=>updateExportHint('export-box'));
@@ -1988,7 +2045,7 @@ function renderPartitsExport(){
 function renderFeedbackExport(){
   const wo=ST.weekOff;let txt=`✅ *COMPLIMENT DE FEEDBACK*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n`;
   let totalSes=0,totalFb=0,rpeSum=0,rpeCnt=0;
-  getCats().forEach(cat=>{txt+=`*${cat.name}*\n`;(cat.equips||[]).forEach(eq=>{let sessions=0,feedback=0,eqRpeSum=0,eqRpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,wo);const s=gS(key);const fb=gF(key);if(gP(key))continue;if(s){sessions++;if(fb&&fb.status){feedback++;if(fb.rpe){eqRpeSum+=fb.rpe;eqRpeCnt++;rpeSum+=fb.rpe;rpeCnt++;}}}}totalSes+=sessions;totalFb+=feedback;const pct=sessions>0?Math.round(feedback/sessions*100):null;const icon=pct===null?'⚪':pct===100?'✅':pct>=50?'⚠️':'❌';txt+=`  ${icon} ${eq.n}: ${pct===null?'Sense sessions':`${feedback}/${sessions} (${pct}%)`}`;if(eqRpeCnt>0)txt+=` · RPE ${(eqRpeSum/eqRpeCnt).toFixed(1)}`;txt+='\n';});txt+='\n';});
+  getCats().forEach(cat=>{txt+=`*${cat.name}*\n`;(cat.equips||[]).forEach(eq=>{let sessions=0,feedback=0,eqRpeSum=0,eqRpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,wo);const s=gS(key);const fb=gF(key);if(gP(key))continue;if(s){sessions++;if(fb&&fb.status){feedback++;{const rv=Number(fb.rpe);if(rv>=1&&rv<=10){eqRpeSum+=rv;eqRpeCnt++;rpeSum+=rv;rpeCnt++;}}}}}totalSes+=sessions;totalFb+=feedback;const pct=sessions>0?Math.round(feedback/sessions*100):null;const icon=pct===null?'⚪':pct===100?'✅':pct>=50?'⚠️':'❌';txt+=`  ${icon} ${eq.n}: ${pct===null?'Sense sessions':`${feedback}/${sessions} (${pct}%)`}`;if(eqRpeCnt>0)txt+=` · RPE ${(eqRpeSum/eqRpeCnt).toFixed(1)}`;txt+='\n';});txt+='\n';});
   const pctG=totalSes>0?Math.round(totalFb/totalSes*100):0;txt+=`━━━━━━━━━━━━━━━━━━\n📊 *Global: ${totalFb}/${totalSes} (${pctG}%)*`;if(rpeCnt>0)txt+=` · RPE mitjà ${(rpeSum/rpeCnt).toFixed(1)}`;txt+=`\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('feedback-box').textContent=txt;requestAnimationFrame(()=>updateExportHint('feedback-box'));
 }
 function updateExportHint(boxId){const b=document.getElementById(boxId);const hint=document.getElementById('hint-'+boxId);if(!b||!hint)return;const more=b.scrollHeight>b.clientHeight+4&&b.scrollTop+b.clientHeight<b.scrollHeight-4;hint.classList.toggle('hidden',!more);b.classList.toggle('has-more',more);}
@@ -2053,6 +2110,7 @@ let BIBLIOTECA=[
   {id:'gym',name:'Gym divendres',tipo:'Gym',sub:'Força explosiva',carga:'Alta-Màxima',mat:['Barra olímpica','Discs varis','Caixa 40cm'],desc:'Força explosiva + preventiu.',ex:[{n:'Press banca explosiu',d:'4x4'},{n:'Sentadella jump',d:'6x4'},{n:'Depth jumps',d:'6x4'},{n:'Face pulls',d:'3x12'}]}
 ];
 let _bibEditId=null;
+BIBLIOTECA=BIBLIOTECA.map(normalizeBibEntry);
 const DEFAULT_BIB=JSON.parse(JSON.stringify(BIBLIOTECA));
 
 function loadLibreFromDB(bibData){
@@ -2063,7 +2121,7 @@ function loadLibreFromDB(bibData){
   BIBLIOTECA=JSON.parse(JSON.stringify(DEFAULT_BIB)).filter(b=>!fbIds.has(b.id));
   entries.forEach(entry=>{
     if(entry.deleted)return;
-    const safe={mat:[],ex:[],...entry};safe.mat=Array.isArray(safe.mat)?safe.mat:[];safe.ex=Array.isArray(safe.ex)?safe.ex:[];BIBLIOTECA.push(safe);
+    BIBLIOTECA.push(normalizeBibEntry({mat:[],ex:[],...entry}));
   });
 }
 
@@ -2085,13 +2143,13 @@ function openBibModal(id){
   document.getElementById('bm-hiit-work').value=_hc.work;document.getElementById('bm-hiit-rest').value=_hc.rest;document.getElementById('bm-hiit-series').value=_hc.series;document.getElementById('bm-hiit-srest').value=_hc.sRest;document.getElementById('bm-pdf').value=s?(s.pdf||''):'';document.getElementById('bm-del').style.display=s?'flex':'none';
   const matList=document.getElementById('bm-mat-list');matList.innerHTML='';(s?s.mat:[]).forEach(m=>addMatRow(m));
   const exList=document.getElementById('bm-ex-list');exList.innerHTML='';(s?s.ex:[]).forEach(e=>addExRow(e.n,e.d,e.gif||''));
-  document.getElementById('bib-modal-overlay').classList.remove('hidden');
+  const _ov=document.getElementById('bib-modal-overlay');_ov.classList.remove('hidden');const _bm=_ov.querySelector('.bib-modal');if(_bm)_bm.scrollTop=0;_ov.scrollTop=0;requestAnimationFrame(()=>{if(_bm)_bm.scrollTop=0;});
 }
 function closeBibModal(){document.getElementById('bib-modal-overlay').classList.add('hidden');_bibEditId=null;}
-function addMatRow(val=''){const row=document.createElement('div');row.className='mat-edit-row';row.innerHTML=`<input type="text" placeholder="Ex: TRX" value="${String(val).replace(/"/g,'&quot;')}"><button class="mat-del" onclick="this.parentElement.remove()">×</button>`;document.getElementById('bm-mat-list').appendChild(row);}
+function addMatRow(val=''){const row=document.createElement('div');row.className='mat-edit-row';row.innerHTML=`<input type="text" placeholder="Ex: TRX" value="${h(val)}"><button class="mat-del" onclick="this.parentElement.remove()">×</button>`;document.getElementById('bm-mat-list').appendChild(row);}
 function addExRow(n='',d='',gif=''){
   const row=document.createElement('div');row.className='ex-edit-row';row.style.cssText='flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:8px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border)';
-  row.innerHTML=`<div style="display:flex;gap:6px;width:100%"><input type="text" placeholder="Nom exercici" style="flex:1.5;margin-bottom:0;font-size:13px" value="${String(n).replace(/"/g,'&quot;')}"><input type="text" placeholder="Detall" style="flex:1;margin-bottom:0;font-size:13px" value="${String(d).replace(/"/g,'&quot;')}"><button class="ex-del" onclick="this.closest('.ex-edit-row').remove()">×</button></div><div style="display:flex;gap:6px;align-items:center;width:100%;margin-top:4px"><input type="text" class="ex-gif-url" placeholder="URL del GIF (opcional)" style="flex:1;margin-bottom:0;font-size:12px" value="${String(gif).replace(/"/g,'&quot;')}" oninput="previewGif(this)"></div>${gif?`<div class="gif-preview" style="width:100%;margin-top:6px"><img src="${safeUrl(gif)}" style="width:100%;max-height:160px;object-fit:contain;border-radius:6px;background:#000" onerror="this.style.display='none'"></div>`:'<div class="gif-preview" style="width:100%"></div>'}`;
+  row.innerHTML=`<div style="display:flex;gap:6px;width:100%"><input type="text" placeholder="Nom exercici" style="flex:1.5;margin-bottom:0;font-size:13px" value="${h(n)}"><input type="text" placeholder="Detall" style="flex:1;margin-bottom:0;font-size:13px" value="${h(d)}"><button class="ex-del" onclick="this.closest('.ex-edit-row').remove()">×</button></div><div style="display:flex;gap:6px;align-items:center;width:100%;margin-top:4px"><input type="text" class="ex-gif-url" placeholder="URL del GIF (opcional)" style="flex:1;margin-bottom:0;font-size:12px" value="${h(gif)}" oninput="previewGif(this)"></div>${gif?`<div class="gif-preview" style="width:100%;margin-top:6px"><img src="${safeUrl(gif)}" style="width:100%;max-height:160px;object-fit:contain;border-radius:6px;background:#000" onerror="this.style.display='none'"></div>`:'<div class="gif-preview" style="width:100%"></div>'}`;
   document.getElementById('bm-ex-list').appendChild(row);
 }
 function previewGif(input){const preview=input.closest('.ex-edit-row').querySelector('.gif-preview');const url=input.value.trim();if(url)preview.innerHTML=safeUrl(url)?`<img src="${safeUrl(url)}" style="width:100%;max-height:160px;object-fit:contain;border-radius:6px;background:#000;margin-top:6px" onerror="this.style.display='none'">`:'';else preview.innerHTML='';}
@@ -2101,16 +2159,20 @@ async function doSaveBib(){
   const existing=BIBLIOTECA.find(x=>x.id===id);
   const entry={id,name,tipo:document.getElementById('bm-tipo').value,sub:document.getElementById('bm-sub').value.trim(),carga:document.getElementById('bm-carga').value.trim(),desc:document.getElementById('bm-desc').value.trim(),pdf:document.getElementById('bm-pdf').value.trim(),
     hidden:existing?.hidden||false,
-    hiit:{work:Math.max(5,parseInt(document.getElementById('bm-hiit-work').value)||40),rest:Math.max(0,parseInt(document.getElementById('bm-hiit-rest').value)||0),series:Math.max(1,parseInt(document.getElementById('bm-hiit-series').value)||3),sRest:Math.max(0,parseInt(document.getElementById('bm-hiit-srest').value)||0)},
+    hiit:{work:Math.min(600,Math.max(5,parseInt(document.getElementById('bm-hiit-work').value)||40)),rest:Math.min(600,Math.max(0,parseInt(document.getElementById('bm-hiit-rest').value)||0)),series:Math.min(20,Math.max(1,parseInt(document.getElementById('bm-hiit-series').value)||3)),sRest:Math.min(600,Math.max(0,parseInt(document.getElementById('bm-hiit-srest').value)||0))},
     mat:[...document.getElementById('bm-mat-list').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean),
     ex:[...document.getElementById('bm-ex-list').querySelectorAll('.ex-edit-row')].map(row=>{const ins=[...row.querySelectorAll('input[type=text]')];return{n:ins[0]?.value.trim()||'',d:ins[1]?.value.trim()||'',gif:ins[2]?.value.trim()||''};}).filter(e=>e.n)
   };
+  Object.assign(entry,normalizeBibEntry(entry));
+  if(entry.pdf&&!safeUrl(entry.pdf)){toast('⚠️ L\'enllaç PDF ha de començar per https://');return;}
+  if(entry.pdf&&isPlaceholderPdfUrl(entry.pdf)){toast('⚠️ Aquest enllaç PDF sembla de relleno. Posa l\'enllaç real o deixa el camp buit.');return;}
+  if(entry.ex.some(e=>e.gif&&!safeUrl(e.gif))){toast('⚠️ La URL d\'un GIF ha de començar per https://');return;}
   const dup=BIBLIOTECA.find(x=>x.id!==id&&!x.deleted&&x.name.toLowerCase()===name.toLowerCase());
   if(dup){toast('⚠️ Ja hi ha una sessió amb aquest nom a la biblioteca');return;}
   if(existing&&existing.name!==name){const used=Object.values(DB.sessions||{}).filter(x=>x&&x.tipo===existing.name).length;if(used&&!confirm('Canviar el nom deixarà '+used+' sessió(ns) programada(es) sense detall. Continuar?'))return;}
   const idx=BIBLIOTECA.findIndex(x=>x.id===id);if(idx>=0)BIBLIOTECA[idx]=entry;else BIBLIOTECA.push(entry);
   closeBibModal();renderBiblioteca('v');
-  try{await fbSet('/biblioteca/'+id,entry);toast('✅ Sessió desada');}catch(e){dbg('BIB ERR: '+e.message);toast('❌ No s’ha pogut desar.');}
+  await fbSet('/biblioteca/'+id,entry);toast(savedSyncText('Sessió',true));
 }
 async function doDelBib(){
   if(!_bibEditId)return;const id=_bibEditId;const s=BIBLIOTECA.find(x=>x.id===id);
@@ -2130,7 +2192,8 @@ function renderBiblioteca(t){
   let list=(t==='v'?BIBLIOTECA:BIBLIOTECA.filter(s=>!s.hidden)).filter(s=>!s.deleted);
   const tipoSel=document.getElementById('lib-tipo-'+t);
   if(tipoSel){const tipos=[...new Set(list.map(s=>s.tipo).filter(Boolean))].sort();const cur=ST.libFilter[t].tipo;
-    tipoSel.innerHTML='<option value="">Tots els tipus</option>'+tipos.map(x=>`<option value="${h(x)}"${x===cur?' selected':''}>${h(tipoLabel(x))}</option>`).join('');}
+    tipoSel.innerHTML='<option value="">Tots els tipus</option>'+tipos.map(x=>`<option value="${h(x)}"${x===cur?' selected':''}>${h(tipoLabel(x))}</option>`).join('');
+    if(cur&&!tipos.includes(cur))ST.libFilter[t].tipo='';}
   const f=ST.libFilter[t];const q=_normTxt(f.q).trim();
   if(f.tipo)list=list.filter(s=>s.tipo===f.tipo);
   if(q)list=list.filter(s=>_normTxt([s.name,s.tipo,s.sub,s.desc,(s.mat||[]).join(' ')].join(' ')).includes(q));
@@ -2144,26 +2207,28 @@ function renderBiblioteca(t){
   }).join('');
   if(sel)renderLibDetail(sel,t);
 }
-function selLib(id,t){if(t==='v')ST.libSelV=id;else ST.libSelE=id;renderBiblioteca(t);setTimeout(()=>{const d=document.querySelector('#lib-detail-'+t+' .lib-detail');if(d){d.classList.add('flash');d.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>d.classList.remove('flash'),2200);}},60);}
+function selLib(id,t){if(t==='v')ST.libSelV=id;else ST.libSelE=id;renderBiblioteca(t);scrollLibDetail(t);}
 function closeLibDetail(t){if(t==='v')ST.libSelV=null;else ST.libSelE=null;const el=document.getElementById('lib-detail-'+t);if(el)el.innerHTML='';renderBiblioteca(t);}
 function renderLibDetail(id,t){
   const s=BIBLIOTECA.find(x=>x.id===id);const _el=document.getElementById(t==='v'?'lib-detail-v':'lib-detail-e');if(!s){if(_el)_el.innerHTML='';return;}const tc=T_COL[s.tipo]||'#888';const tb=T_BG[s.tipo]||'#eee';
   const el=document.getElementById(t==='v'?'lib-detail-v':'lib-detail-e');if(!el)return;
-  const pdfBtn=s.pdf?`<a href="${safeUrl(s.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`:'';
+  const pdfBtn=pdfUrl(s.pdf)?`<a href="${pdfUrl(s.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`:'';
   const presBtn=(s.ex||[]).length?`<button onclick="openPresFromLib('${esc(s.id)}')" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#DC2626;border:none;border-radius:8px;padding:10px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">▶ Presentació</button>`:'';
   const actionBtns=(pdfBtn||presBtn)?`<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">${pdfBtn}${presBtn}</div>`:'';
-  el.innerHTML=`<div class="lib-detail"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="lib-type" style="background:${h(tb)};color:${h(tc)}">${h(tipoLabel(s.tipo))}</span><h3 style="flex:1;min-width:120px">${h(s.name)}</h3><span style="font-size:11px;color:var(--text2);font-weight:700">${h(s.carga)}</span><button class="expand-btn" onclick="closeLibDetail('${t}')">× Tanca</button></div>${actionBtns}<p>${h(s.desc||'')}</p><div class="sec-label">Material</div><div style="margin-bottom:12px">${(s.mat||[]).length?(s.mat||[]).map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join(''):'<span class="mat-tag">Sense material</span>'}</div>${(s.ex||[]).length?`<div class="sec-label">Exercicis (${s.ex.length})</div><div class="ex-grid">${s.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${e.gif?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`:''}</div>`;
+  const pdfPending=(t==='v'&&s.pdf&&!pdfUrl(s.pdf))?`<div class="pdf-pending">⚠️ PDF pendent: l'enllaç guardat sembla de relleno o no és vàlid, per això no es mostra als entrenadors. Posa l'enllaç real o esborra'l des d'«Edita».</div>`:'';
+  const noContent=(!String(s.desc||'').trim()&&!(s.ex||[]).length)?`<div class="lib-empty">Encara no hi ha contingut en aquesta sessió${t==='v'?' — omple descripció i exercicis des d\'«Edita»':''}.</div>`:'';
+  el.innerHTML=`<div class="lib-detail"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="lib-type" style="background:${h(tb)};color:${h(tc)}">${h(tipoLabel(s.tipo))}</span><h3 style="flex:1;min-width:120px">${h(s.name)}</h3><span style="font-size:11px;color:var(--text2);font-weight:700">${h(s.carga)}</span><button class="expand-btn" onclick="closeLibDetail('${t}')">× Tanca</button></div>${actionBtns}${pdfPending}${noContent}${s.desc?`<p>${h(s.desc)}</p>`:''}<div class="sec-label">Material</div><div style="margin-bottom:12px">${(s.mat||[]).length?(s.mat||[]).map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join(''):'<span class="mat-tag">Sense material</span>'}</div>${(s.ex||[]).length?`<div class="sec-label">Exercicis (${s.ex.length})</div><div class="ex-grid">${s.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${safeUrl(e.gif)?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`:''}</div>`;
 }
 
 function renderPlanner(){
   const cat=currentCat();if(!cat)return;const wo=ST.weekOff;updateLabels();let tot=0,comp=0,fbct=0,csum=0;const cols='106px repeat(7,1fr)';
-  let html=`<div class="pgrid-header" style="grid-template-columns:${cols}"><div class="ghc" style="color:${h(cat.color)}">${h(cat.name)}</div>${DIAS.map((d,i)=>`<div class="ghc${WE.includes(i)?' we':''}">${d}</div>`).join('')}</div>`;
+  let html=`<div class="pgrid-header" style="grid-template-columns:${cols}"><div class="ghc" style="color:var(--text);box-shadow:inset 0 -3px 0 ${h(cat.color)}">${h(cat.name)}</div>${DIAS.map((d,i)=>`<div class="ghc${WE.includes(i)?' we':''}">${d}</div>`).join('')}</div>`;
   (cat.equips||[]).forEach(eq=>{
     const trainDays=getTrainDays(cat.name+'|'+eq.n);const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);
     html+=`<div class="trow" style="grid-template-columns:${cols};border-left:3px solid ${h(eqColor)}"><div class="tname">${h(eq.n)}<span class="gbadge b${h(eq.g)}">${eq.g==='m'?'M':'F'}</span></div>`;
     for(let di=0;di<7;di++){
       const key=sk(cat.name,eq.n,di,wo);const s=gS(key);const fb=gF(key);const isP=gP(key);const isWE=WE.includes(di);const isTrain=trainDays.includes(di);
-      if(s){tot++;csum+=(CV[s.carga]||0);if(fb){fbct++;if(fb.status==='ok')comp++;}}
+      if(s){tot++;csum+=(CV[s.carga]||0);if(fb&&fb.status){fbct++;if(fb.status==='ok')comp++;}}
       const cellStyle=isTrain&&!isWE?`border-top:2px solid ${h(eqColor)};background:${h(eqLight)}`:'';
       const isSel=ST.selCells.some(c=>c.key===key);
       const dragAttrs=s&&!ST.selMode&&!ST.pasteMode?`draggable="true" ondragstart="onDragStart(event,'${esc(cat.name)}','${esc(eq.n)}',${di},${wo})" ondragend="onDragEnd()"` :'';
@@ -2203,7 +2268,7 @@ function renderFbList(){
 }
 function renderHorarisResum(){
   const el=document.getElementById('horaris-resum');if(!el)return;const cat=currentCat();if(!cat)return;let html='';
-  (cat.equips||[]).forEach(eq=>{const days=getTrainDays(cat.name+'|'+eq.n);if(!days.length)return;const eqColor=getEqColor(cat,eq);html+=`<div class="horaris-row"><span class="horaris-name">${h(eq.n)}</span><span class="horaris-pills">${DIAS.map((d,i)=>`<span class="horaris-pill" style="background:${h(days.includes(i)?eqColor:'var(--bg)')};color:${h(days.includes(i)?'#fff':'var(--text2)')};border:1px solid ${h(days.includes(i)?eqColor:'var(--border)')}">${d}</span>`).join('')}</span></div>`;});
+  (cat.equips||[]).forEach(eq=>{const days=getTrainDays(cat.name+'|'+eq.n);if(!days.length)return;const eqColor=getEqColor(cat,eq);html+=`<div class="horaris-row"><span class="horaris-name">${h(eq.n)}</span><span class="horaris-pills">${DIAS.map((d,i)=>`<span class="horaris-pill" style="background:${h(days.includes(i)?eqColor:'var(--bg)')};color:${h(days.includes(i)?contrastText(eqColor):'var(--text2)')};border:1px solid ${h(days.includes(i)?eqColor:'var(--border)')}">${d}</span>`).join('')}</span></div>`;});
   el.innerHTML=html||'<span style="font-size:12px;color:var(--text3)">Cap entrenador ha marcat els seus dies encara.</span>';
 }
 
@@ -2211,22 +2276,19 @@ function renderHorarisResum(){
 let cargaView = 'global';
 
 function setCargaView(view){
+  // Les píndoles es generen des de la config: renombrar una categoria
+  // ja no deixa la vista de càrregues buida ni amb botons morts.
+  if(view!=='global'&&!getCats().some(c=>c.name===view))view='global';
   cargaView = view;
-  // Update pills
-  ['global','Infantil','Cadete','Juvenil','Senior'].forEach(v=>{
-    const btn = document.getElementById('carga-view-'+v);
-    if(!btn) return;
-    const cat = getCats().find(c=>c.name===v);
-    const col = cat ? cat.color : 'var(--blue)';
-    const light = cat ? cat.light : 'var(--blue-l)';
-    const active = v === view;
-    btn.style.background = active ? col : light;
-    btn.style.color = active ? '#fff' : 'var(--text)';
-    btn.style.borderColor = col;
-    btn.setAttribute('aria-pressed',active);
-    const base={global:'🌐 Global',Infantil:'Infantil',Cadete:'Cadete',Juvenil:'Juvenil',Senior:'Senior'}[v];
-    btn.textContent=(active?'✓ ':'')+base;
-  });
+  const row=document.getElementById('carga-view-row');
+  if(row){
+    const pill=(v,label,col,light)=>{
+      const active=v===view;
+      return `<button class="cat-pill" aria-pressed="${active}" onclick="setCargaView('${esc(v)}')" style="background:${h(active?col:light)};color:${active?contrastText(col):'#17202A'};border-color:${h(col)}">${active?'✓ ':''}${h(label)}</button>`;
+    };
+    row.innerHTML=pill('global','🌐 Global','#C0152A','#FDEAEA')
+      +getCats().map(c=>pill(c.name,c.name,c.color,c.light)).join('');
+  }
   renderCargas();
 }
 
@@ -2235,7 +2297,7 @@ function renderCargas(){
   Object.values(ST.catCharts).forEach(c=>{try{c.destroy();}catch(e){}});ST.catCharts={};const resumen={};
   // Filtra per vista: global = totes les categories, altrement = una sola
   const catsToShow = cargaView==='global' ? getCats() : getCats().filter(c=>c.name===cargaView);
-  catsToShow.forEach(cat=>{
+  catsToShow.forEach((cat,catIdx)=>{
     const labels=[];const dataCarga=[];const bgColors=[];const dataRpe=[];let catSum=0,catCnt=0;
     // En vista de categoria: desplega per equip amb barra per dia de la setmana
     const isSingleCat = cargaView!=='global';
@@ -2246,7 +2308,7 @@ function renderCargas(){
         for(let di=0;di<7;di++){
           const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);const fb=gF(key);
           if(s){sum+=(CV[s.carga]||0);cnt++;}
-          if(fb?.rpe){const rv=Number(fb.rpe);if(rv>0){rpeSum+=rv;rpeCnt++;}}
+          if(fb?.rpe){const rv=Number(fb.rpe);if(rv>=1&&rv<=10){rpeSum+=rv;rpeCnt++;}}
         }
         const avg=cnt>0?sum/cnt:0;
         labels.push(eq.n);dataCarga.push(sum);
@@ -2258,7 +2320,7 @@ function renderCargas(){
       const avgCat=catCnt>0?Math.round(catSum/catCnt*10)/10:0;const lblCat=avgCat===0?'Sense dades':avgCat<=1.5?'Baixa':avgCat<=2.5?'Mitjana':avgCat<=3.5?'Alta':'Màxima';
       const block=document.createElement('div');block.className='cat-chart-block';
       // Table detail per equip i dia
-      let tableHTML='<div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:11px">';
+      let tableHTML='<div style="overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch"><table class="carga-table" style="width:100%;border-collapse:collapse;font-size:11px">';
       tableHTML+=`<tr style="background:var(--bg)"><th style="padding:5px 8px;text-align:left;font-weight:700;border-bottom:1px solid var(--border)">Equip</th>${['Dll','Dm','Dc','Dj','Dv','Ds','Dg'].map(d=>`<th style="padding:5px 4px;text-align:center;font-weight:700;border-bottom:1px solid var(--border)">${d}</th>`).join('')}<th style="padding:5px 6px;text-align:center;font-weight:700;border-bottom:1px solid var(--border)">Total</th></tr>`;
       (cat.equips||[]).forEach(eq=>{
         let rowTotal=0;
@@ -2271,24 +2333,29 @@ function renderCargas(){
         tableHTML+=`<tr><td style="padding:5px 8px;font-weight:600;border-bottom:1px solid var(--border)">${h(eq.n)}</td>${cells.join('')}<td style="padding:5px 6px;text-align:center;font-weight:900;border-bottom:1px solid var(--border);color:${h(cat.color)}">${rowTotal}</td></tr>`;
       });
       tableHTML+='</table></div>';
-      block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:${h(cat.color)}">${h(cat.name)} — Detall per equip <span style="font-weight:400;font-size:11px;margin-left:6px">Mitja: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${h(cat.id)}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}${tableHTML}`;
+      block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:#17202A;box-shadow:inset 4px 0 0 ${h(cat.color)}">${h(cat.name)} — Detall per equip <span style="font-weight:400;font-size:11px;margin-left:6px">Mitjana: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${catIdx}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}${tableHTML}`;
       container.appendChild(block);
-      if(catCnt&&window.Chart)ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:9.5},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
+      if(catCnt&&window.Chart)ST.catCharts[catIdx]=new Chart(document.getElementById('chart-'+catIdx),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:9.5},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
     } else {
       // Vista global: gràfic per categoria (comportament original)
-      (cat.equips||[]).forEach(eq=>{let sum=0,cnt=0,rpeSum=0,rpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);const fb=gF(key);if(s){sum+=(CV[s.carga]||0);cnt++;}if(fb?.rpe){const rv=Number(fb.rpe);if(rv>0){rpeSum+=rv;rpeCnt++;}}}const avg=cnt>0?sum/cnt:0;labels.push(eq.n);dataCarga.push(sum);bgColors.push(avg===0?'#e5e7eb':avg<=1.5?'#EAF3DE':avg<=2.5?'#FAEEDA':avg<=3.5?'#FAECE7':'#FCEBEB');dataRpe.push(rpeCnt>0?parseFloat((rpeSum/rpeCnt*4/10).toFixed(2)):null);catSum+=sum;catCnt+=cnt;});
+      (cat.equips||[]).forEach(eq=>{let sum=0,cnt=0,rpeSum=0,rpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);const fb=gF(key);if(s){sum+=(CV[s.carga]||0);cnt++;}if(fb?.rpe){const rv=Number(fb.rpe);if(rv>=1&&rv<=10){rpeSum+=rv;rpeCnt++;}}}const avg=cnt>0?sum/cnt:0;labels.push(eq.n);dataCarga.push(sum);bgColors.push(avg===0?'#e5e7eb':avg<=1.5?'#EAF3DE':avg<=2.5?'#FAEEDA':avg<=3.5?'#FAECE7':'#FCEBEB');dataRpe.push(rpeCnt>0?parseFloat((rpeSum/rpeCnt*4/10).toFixed(2)):null);catSum+=sum;catCnt+=cnt;});
       const avgCat=catCnt>0?Math.round(catSum/catCnt*10)/10:0;const lblCat=avgCat===0?'Sense dades':avgCat<=1.5?'Baixa':avgCat<=2.5?'Mitjana':avgCat<=3.5?'Alta':'Màxima';
-      const block=document.createElement('div');block.className='cat-chart-block';block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:${h(cat.color)}">${h(cat.name)} <span style="font-weight:400;font-size:11px;margin-left:6px">Mitja: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${h(cat.id)}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}`;container.appendChild(block);
-      if(catCnt&&window.Chart)ST.catCharts[cat.id]=new Chart(document.getElementById('chart-'+cat.id),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:9.5},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
+      const block=document.createElement('div');block.className='cat-chart-block';block.innerHTML=`<div class="cat-chart-title" style="background:${h(cat.light)};color:#17202A;box-shadow:inset 4px 0 0 ${h(cat.color)}">${h(cat.name)} <span style="font-weight:400;font-size:11px;margin-left:6px">Mitjana: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${catIdx}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}`;container.appendChild(block);
+      if(catCnt&&window.Chart)ST.catCharts[catIdx]=new Chart(document.getElementById('chart-'+catIdx),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{font:{size:9.5},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,font:{size:9}},grid:{color:'rgba(128,128,128,.08)'}}}}});
     }
     resumen[cat.id]={cat,sum:catSum,cnt:catCnt};
   });
-  document.getElementById('carga-resumen').innerHTML=Object.values(resumen).map(({cat,sum,cnt})=>{const avg=cnt>0?Math.round(sum/cnt*10)/10:0;const lbl=avg===0?'Sense dades':avg<=1.5?'Baixa':avg<=2.5?'Mitjana':avg<=3.5?'Alta':'Màxima';return `<div style="background:${h(cat.light)};border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:${h(cat.color)};margin-bottom:3px">${h(cat.name)} · ${cnt} ${cnt===1?'sessió':'sessions'}</div><div style="font-size:20px;font-weight:700;color:${h(cat.color)}">${lbl}</div></div>`;}).join('');
+  document.getElementById('carga-resumen').innerHTML=Object.values(resumen).map(({cat,sum,cnt})=>{const avg=cnt>0?Math.round(sum/cnt*10)/10:0;const lbl=avg===0?'Sense dades':avg<=1.5?'Baixa':avg<=2.5?'Mitjana':avg<=3.5?'Alta':'Màxima';return `<div style="background:${h(cat.light)};border-radius:8px;padding:12px 14px;box-shadow:inset 4px 0 0 ${h(cat.color)}"><div style="font-size:11px;font-weight:800;color:#17202A;margin-bottom:3px">${h(cat.name)} · ${cnt} ${cnt===1?'sessió':'sessions'}</div><div style="font-size:20px;font-weight:800;color:#17202A">${lbl}</div></div>`;}).join('');
 }
 
 function renderEntSelector(){
   const allowed=allowedTeamOptions().map(o=>o.value);
-  document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).filter(eq=>allowed.includes(cat.name+'|'+eq.n)).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" aria-pressed="${active}" style="--eqc:${h(eqColor)};--eqbg:${h(eqLight)};${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:#fff`:''}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${active?'✓ ':''}${h(eq.n)}</button>`;})).join('');
+  document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).filter(eq=>allowed.includes(cat.name+'|'+eq.n)).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" aria-pressed="${active}" style="--eqc:${h(eqColor)};--eqbg:${h(eqLight)};${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:${contrastText(eqColor)}`:''}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${active?'✓ ':''}${h(eq.n)}</button>`;})).join('');
+}
+function showAssignedTeamMissing(a){
+  const ph=document.getElementById('ent-placeholder');
+  if(ph){ph.classList.remove('hidden');ph.innerHTML='<div style="font-size:14px;font-weight:600;margin-bottom:6px">⚠️ El teu equip assignat ja no existeix</div><div style="font-size:12px">El compte té assignat «'+h(teamLabel(a))+'», que ja no és a la llista d\'equips (potser s\'ha renombrat). Avisa en Víctor perquè te\'l reassigni.</div>';}
+  toast('⚠️ El teu equip assignat ja no existeix. Avisa en Víctor.',6000);
 }
 function selEntEquipo(catName,name){
   const a=assignedTeam();
@@ -2338,18 +2405,18 @@ function renderEntContent(){
   const cat=getCatByName(catName)||{color:'#C0152A',light:'#FDEAEA',name:catName,equips:[]};
   const eqObj=(cat.equips||[]).find(e=>e.n===team)||{};const eqColor=getEqColor(cat,eqObj);const eqLight=getEqLight(cat,eqObj);
   renderEntHome();renderPendBanner();updateEntLabel();const trainDays=getTrainDays(ST.entEquipo);
-  let html=`<div class="card" style="border-top:3px solid ${h(eqColor)}"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div><span style="font-size:15px;font-weight:700">${h(team)}</span><span style="font-size:11px;color:${h(eqColor)};font-weight:700;margin-left:8px;background:${h(eqLight)};padding:2px 8px;border-radius:10px">${h(catName)}</span></div><span style="font-size:11px;color:var(--text2)">${wLabel(wo)}</span></div>`;
+  let html=`<div class="card" style="border-top:3px solid ${h(eqColor)}"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div><span style="font-size:15px;font-weight:700">${h(team)}</span><span style="font-size:11px;color:#17202A;font-weight:800;margin-left:8px;background:${h(eqLight)};border:1px solid ${h(eqColor)};padding:2px 8px;border-radius:10px">${h(catName)}</span></div><span style="font-size:11px;color:var(--text2)">${wLabel(wo)}</span></div>`;
   for(let di=0;di<7;di++){
     if(di!==ST.entDay)continue;
     const dia=DIAS_FULL[di];const isWE=WE.includes(di);const isTrainDay=trainDays.includes(di);const key=sk(catName,team,di,wo);const s=gS(key);const fb=gF(key);const isP=gP(key);const keyId=fk(key);const expanded=ST.expandedDays[keyId]!==false;
     const rowStyle=isTrainDay&&!isWE?`border-left:3px solid ${h(eqColor)};padding-left:8px;background:${h(eqLight)}`:'';
-    html+=`<div class="wday-row" style="${rowStyle}"><div class="wday-top"><span class="wday-name${isWE?' we':''}">${dia}${isTrainDay&&!isWE?` <span style="font-size:11px;background:${h(eqColor)};color:#fff;padding:1px 5px;border-radius:8px;margin-left:3px">Entrena</span>`:''}</span>`;
+    html+=`<div class="wday-row" style="${rowStyle}"><div class="wday-top"><span class="wday-name${isWE?' we':''}">${dia}${isTrainDay&&!isWE?` <span style="font-size:11px;background:${h(eqColor)};color:${contrastText(eqColor)};padding:1px 5px;border-radius:8px;margin-left:3px">Entrena</span>`:''}</span>`;
     if(isP){html+=`<span class="spill p-partido" style="flex:none;padding:4px 10px;font-size:11px">🤾 Partit</span><button class="partido-btn active" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">✅ Treure</button>`;}
     else if(isWE&&!s){html+=`<span style="font-size:11px;color:var(--text3);font-style:italic">Cap activitat</span><button class="partido-btn" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">🤾 Marcar partit</button>`;}
     else if(s){const cls=sesCls(s);html+=`<span class="spill ${cls}" style="flex:none;padding:4px 10px;font-size:11px">${h(s.tipo)}</span><button class="expand-btn" onclick="toggleDayDetail('${keyId}')" style="margin-left:6px">${expanded?'▲ Tancar':'▼ Detalls'}</button>${fb&&fb.status?`<span class="spill" style="margin-left:auto;flex:none;padding:4px 10px;font-size:11px;background:${fb.status==='ok'?'#15803d':fb.status==='parcial'?'#b45309':'#b91c1c'};color:#fff">${fb.status==='ok'?'✓ Feta':fb.status==='parcial'?'⚠ Parcial':'✕ No feta'}</span>`:''}`;}
     else{html+=`<span style="font-size:11px;color:var(--text3)">Sense sessió</span>`;}
     html+='</div>';
-    if(s&&expanded){html+=`<div class="session-detail">`;if(s.nota)html+=`<div class="session-detail-title">📌 Nota</div><div style="font-size:12px;margin-bottom:10px;font-style:italic">${h(s.nota)}</div>`;if(s.esLliure&&s.desc)html+=`<div class="session-detail-title">📝 Prescripció</div><div style="font-size:12px;margin-bottom:10px;white-space:pre-wrap">${h(s.desc)}</div>`;if(!s.esLliure){const lib=BIBLIOTECA.find(l=>l.name===s.tipo);if(lib){if(lib.pdf||lib.ex?.length){html+=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">`;if(lib.pdf)html+=`<a href="${safeUrl(lib.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`;if(lib.ex?.length)html+=`<button onclick="openPres('${esc(catName)}','${esc(team)}',${di},${wo})" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#DC2626;border:1.5px solid #B91C1C;border-radius:8px;padding:10px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;border:none">▶ Presentació</button>`;html+=`</div>`;}if(lib.desc)html+=`<div class="session-detail-title">ℹ️ Descripció</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px">${h(lib.desc)}</div>`;if((lib.mat||[]).length)html+=`<div class="session-detail-title">🎒 Material</div><div style="margin-bottom:10px">${lib.mat.map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join('')}</div>`;if((lib.ex||[]).length)html+=`<div class="session-detail-title">💪 Exercicis</div><div class="ex-grid">${lib.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${e.gif?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`;}}html+=`</div>`;}
+    if(s&&expanded){html+=`<div class="session-detail">`;if(s.nota)html+=`<div class="session-detail-title">📌 Nota</div><div style="font-size:12px;margin-bottom:10px;font-style:italic">${h(s.nota)}</div>`;if(s.esLliure&&s.desc)html+=`<div class="session-detail-title">📝 Prescripció</div><div style="font-size:12px;margin-bottom:10px;white-space:pre-wrap">${h(s.desc)}</div>`;if(!s.esLliure){const lib=bibByName(s.tipo);if(lib){if(pdfUrl(lib.pdf)||lib.ex?.length){html+=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">`;if(pdfUrl(lib.pdf))html+=`<a href="${pdfUrl(lib.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`;if(lib.ex?.length)html+=`<button onclick="openPres('${esc(catName)}','${esc(team)}',${di},${wo})" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#DC2626;border:1.5px solid #B91C1C;border-radius:8px;padding:10px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;border:none">▶ Presentació</button>`;html+=`</div>`;}if(lib.desc)html+=`<div class="session-detail-title">ℹ️ Descripció</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px">${h(lib.desc)}</div>`;if((lib.mat||[]).length)html+=`<div class="session-detail-title">🎒 Material</div><div style="margin-bottom:10px">${lib.mat.map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join('')}</div>`;if((lib.ex||[]).length)html+=`<div class="session-detail-title">💪 Exercicis</div><div class="ex-grid">${lib.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${safeUrl(e.gif)?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`;}}html+=`</div>`;}
 
     // Feedback en un sol flux: estat + RPE + nota junts
     if(s){
@@ -2377,14 +2444,16 @@ function renderEntContent(){
 async function saveFbField(catName,team,di,wo,field,value){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const statusMissing=!prev.status;const data={...prev,[field]:value};if(!data.status)data.status='ok';DB.feedbacks[fk(key)]=data;try{await fbSet('/feedbacks/'+fk(key)+'/'+field,value);if(statusMissing&&field!=='status')await fbSet('/feedbacks/'+fk(key)+'/status','ok');}catch(e){dbg('saveFbField ERR: '+e.message);}}
 async function togglePartit(catName,team,di,wo){const key=sk(catName,team,di,wo);const current=gP(key);if(current){delete DB.partits[fk(key)];toast('Partit eliminat');}else{DB.partits[fk(key)]=true;toast('🤾 Partit marcat!');}renderEntContent();if(ST.mode==='victor')renderPlanner();try{if(current)await fbDel('/partits/'+fk(key));else await fbSet('/partits/'+fk(key),true);}catch(e){dbg('togglePartit ERR: '+e.message);}}
 async function setFb(catName,team,di,wo,status){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const data={...prev,status};DB.feedbacks[fk(key)]=data;renderEntContent();await fbSet('/feedbacks/'+fk(key)+'/status',status);toast(savedSyncText('Feedback'));}
-async function saveFbNote(catName,team,di,wo,silent){const key=sk(catName,team,di,wo);const el=document.getElementById('fbn-'+fk(key));const val=el?el.value:ST.drafts[fk(key)];if(val===undefined)return;const prev=gF(key)||{};const data={...prev,note:val};if(!data.status&&val.trim())data.status='ok';DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];await fbSet('/feedbacks/'+fk(key)+'/note',val);if(data.status&&!prev.status)await fbSet('/feedbacks/'+fk(key)+'/status',data.status);if(!silent)toast(savedSyncText('Nota',true));}
+async function saveFbNote(catName,team,di,wo,silent){const key=sk(catName,team,di,wo);const el=document.getElementById('fbn-'+fk(key));const val=el?el.value:ST.drafts[fk(key)];if(val===undefined)return;  const prev=gF(key)||{};
+  if(!val.trim()&&!prev.status){delete ST.drafts[fk(key)];if(!silent)toast('⚠️ Escriu una nota o tria Feta / Parcial / No feta');return;}
+  const data={...prev,note:val};if(!data.status&&val.trim())data.status='ok';DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];await fbSet('/feedbacks/'+fk(key)+'/note',val);if(data.status&&!prev.status)await fbSet('/feedbacks/'+fk(key)+'/status',data.status);if(!silent)toast(savedSyncText('Nota',true));}
 
 // ── Mode Presentació ────────────────────────────────────────────────
 let PRES={exs:[],idx:0,session:null,timer:null,timerSec:0,timerTotal:0,timerRunning:false,phase:'work',wakeLock:null,started:false};
 
 function openPres(catName,team,di,wo){
   const key=sk(catName,team,di,wo);const s=gS(key);if(!s)return;
-  const lib=BIBLIOTECA.find(l=>l.name===s.tipo);
+  const lib=bibByName(s.tipo);
   const exs=lib?(lib.ex||[]):[];
   if(!exs.length){toast('Sense exercicis per presentar');return;}
   _startPres({tipo:s.tipo,nota:s.nota||'',carga:s.carga,libTipo:lib?lib.tipo:'',hiit:lib?lib.hiit:null,ctx:{catName,team,di,wo}},exs);
@@ -2400,7 +2469,10 @@ function openPresFromLib(libId){
 function _startPres(session,exs){
   PRES.exs=exs;PRES.session=session;PRES.idx=-1;PRES.started=false;PRES.h=null;PRES.gen=null;PRES.genDone=false;
   PRES.timerRunning=false;clearInterval(PRES.timer);
-  if('wakeLock' in navigator)navigator.wakeLock.request('screen').then(wl=>{PRES.wakeLock=wl;}).catch(()=>{});
+  if('wakeLock' in navigator)navigator.wakeLock.request('screen').then(wl=>{
+    if(document.getElementById('pres-overlay').classList.contains('hidden')){try{wl.release();}catch(e){}}
+    else PRES.wakeLock=wl;
+  }).catch(()=>{});
   document.getElementById('pres-topbar-title').textContent=session.tipo;
   document.getElementById('pres-footer').style.display='none';
   document.getElementById('pres-overlay').classList.remove('hidden');
@@ -2442,7 +2514,7 @@ function renderPresBody(){
     footer.style.display='none';
     const cIcon={baja:'🟢',media:'🟡',alta:'🟠',max:'🔴'}[PRES.session.carga]||'⚪';
     body.innerHTML=`<div class="pres-start-screen">
-      <div style="font-size:60px">🏐</div>
+      <div style="font-size:60px">🤾</div>
       <div style="font-size:28px;font-weight:900">${h(PRES.session.tipo)}</div>
       ${PRES.session.nota?`<div style="font-size:14px;opacity:.65;font-style:italic">📌 ${h(PRES.session.nota)}</div>`:''}
       <div style="font-size:15px;opacity:.6">${total} exercici${total!==1?'s':''} · ${cIcon} ${h(PRES.session.carga||'')}</div>
@@ -2540,7 +2612,7 @@ function updatePresNav(){
   const next=document.getElementById('pres-next');
   const action=document.getElementById('pres-action');
   if(prev) prev.disabled=PRES.idx<=0;
-  if(next) next.disabled=PRES.idx>=PRES.exs.length;
+  if(next) next.disabled=PRES.idx>=PRES.exs.length-1;
   if(action&&PRES.idx>=PRES.exs.length) action.textContent='✅ Tancar';
 }
 
@@ -2550,6 +2622,71 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.
 // ══ Utilidades de seguridad ══
 function h(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?h(u):'';}
+function contrastText(hex){
+  const m=String(hex||'').trim().match(/^#([0-9a-f]{6})$/i);if(!m)return '#fff';
+  const n=parseInt(m[1],16),r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  const lum=(0.2126*r+0.7152*g+0.0722*b)/255;return lum>0.62?'#17202A':'#fff';
+}
+function fixTypos(x){
+  return String(x==null?'':x)
+    .replace(/\bHITT\b/g,'HIIT').replace(/\bHitt\b/g,'HIIT').replace(/\bhitt\b/g,'HIIT')
+    .replace(/Pliometr[ií]a/g,'Pliometria').replace(/pliometr[ií]a/g,'pliometria')
+    .replace(/Fittball/g,'Fitball').replace(/fittball/g,'fitball');
+}
+function normalizeBibEntry(entry){
+  if(!entry||typeof entry!=='object')return entry;
+  const e={...entry};
+  ['name','sub','carga','desc'].forEach(k=>{if(typeof e[k]==='string')e[k]=fixTypos(e[k]);});
+  e.mat=Array.isArray(e.mat)?e.mat.map(m=>fixTypos(m)):[];
+  e.ex=Array.isArray(e.ex)?e.ex.map(x=>x&&typeof x==='object'?{...x,n:fixTypos(x.n||''),d:fixTypos(x.d||'')}:x):[];
+  // Duplicat vist en real a HIIT 1: dues planxes laterals dretes -> dreta + esquerra.
+  let dreta=0,generic=0;
+  e.ex.forEach(x=>{
+    const n=String(x&&x.n||'').toLowerCase();
+    if(/planxa lateral dreta/.test(n)){dreta++;if(dreta>1)x.n=String(x.n).replace(/dreta/i,'esquerra');}
+    else if(/^\s*planxa lateral\s*$/.test(n)){generic++;if(generic===1)x.n='Planxa lateral dreta';else if(generic===2)x.n='Planxa lateral esquerra';}
+  });
+  return e;
+}
+function isPlaceholderPdfUrl(u){
+  const raw=String(u||'').trim();if(!raw)return false;
+  const low=raw.toLowerCase();
+  if(/(\.\.\.|…|example|placeholder|todo|xxx|tu[-_ ]?enlace|enlace[-_ ]?pdf|pendiente|pendent)/.test(low))return true;
+  let url;try{url=new URL(raw);}catch(e){return true;}
+  if(url.protocol!=='https:'&&url.protocol!=='http:')return true;
+  const host=url.hostname.toLowerCase();
+  if(host==='drive.google.com'){
+    const m=url.pathname.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+    const id=(m&&m[1])||url.searchParams.get('id')||'';
+    if(!id||id.length<15||/^(.)\1+$/.test(id))return true;
+  }
+  if(host==='docs.google.com'){
+    const m=url.pathname.match(/\/(?:document|spreadsheets|presentation)\/d\/([A-Za-z0-9_-]+)/);
+    if(!m||m[1].length<15)return true;
+  }
+  return false;
+}
+function pdfUrl(u){return isPlaceholderPdfUrl(u)?'':safeUrl(u);}
+function bibByName(name){const n=fixTypos(name||'');return BIBLIOTECA.find(x=>fixTypos(x.name)===n);}
+function updateSelToolbar(){
+  const n=(ST.selCells||[]).length;
+  const lbl=document.getElementById('sel-count-lbl');
+  if(lbl)lbl.textContent=`${n} ${n===1?'sessió seleccionada':'sessions seleccionades'}`;
+  ['sel-copy-btn','sel-del-btn'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=n===0;});
+}
+function scrollLibDetail(t){
+  requestAnimationFrame(()=>setTimeout(()=>{
+    const d=document.querySelector('#lib-detail-'+t+' .lib-detail');if(!d)return;
+    d.classList.add('flash');
+    const y=d.getBoundingClientRect().top+window.scrollY-96;
+    window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+    setTimeout(()=>d.classList.remove('flash'),2400);
+  },60));
+}
+function syncEntLogout(){
+  const b=document.getElementById('ent-logout-btn');if(b)b.classList.toggle('hidden',!AUTH.uid);
+}
+
 let _fbT={};
 function onFbNoteInput(el,c,t,d,w){const id=el.id.slice(4);ST.drafts[id]=el.value;clearTimeout(_fbT[id]);_fbT[id]=setTimeout(()=>saveFbNote(c,t,d,w,true),1500);}
 function flushRender(){if(ST.pendingRender){ST.pendingRender=false;renderAll();}}
@@ -2569,8 +2706,10 @@ function updatePending(){
   b.classList.toggle('hidden',n===0&&errs===0);
   const ov=document.getElementById('sync-overlay');if(ov&&!ov.classList.contains('hidden'))renderSyncPanel();
 }
-function _outSave(){try{localStorage.setItem(_OUT_KEY,JSON.stringify(_outbox));}catch(e){}updatePending();}
-function _errSave(){try{localStorage.setItem(_ERR_KEY,JSON.stringify(_syncErrors));}catch(e){}updatePending();}
+let _quotaWarned=false;
+function _quotaWarn(){if(_quotaWarned)return;_quotaWarned=true;toast('⚠️ Sense espai al dispositiu per guardar canvis pendents. Connecta\'t perquè es pugin.',7000);}
+function _outSave(){try{localStorage.setItem(_OUT_KEY,JSON.stringify(_outbox));}catch(e){_quotaWarn();}updatePending();}
+function _errSave(){try{localStorage.setItem(_ERR_KEY,JSON.stringify(_syncErrors));}catch(e){_quotaWarn();}updatePending();}
 function renderSyncPanel(){
   const n=syncPendingCount(),errs=syncErrorCount();
   const sum=document.getElementById('sync-summary');const det=document.getElementById('sync-detail');const dis=document.getElementById('sync-discard-btn');
@@ -2587,7 +2726,7 @@ function renderSyncPanel(){
 function openSyncPanel(){renderSyncPanel();document.getElementById('sync-overlay').classList.remove('hidden');}
 function closeSyncPanel(){document.getElementById('sync-overlay').classList.add('hidden');}
 async function retrySync(){
-  Object.entries(_syncErrors).forEach(([p,it])=>{_outbox[p]={m:it.m,d:it.d===undefined?null:it.d,t:Date.now()+Math.random()};});
+  Object.entries(_syncErrors).forEach(([p,it])=>{_outbox[p]={m:it.m,d:it.d===undefined?null:it.d,t:_nextOutT()};});
   _syncErrors={};_errSave();_outSave();await flushOutbox();renderSyncPanel();
   toast(syncErrorCount()>0?'⚠️ Encara hi ha errors de sincronització':(syncPendingCount()>0?'⏳ Encara pendent de sincronitzar':'✅ Tot sincronitzat'));
 }
@@ -2596,8 +2735,10 @@ async function discardSyncErrors(){
   if(!confirm(`Descartar ${errs} canvi${errs>1?'s':' rebutjat'}? Es recarregaran les dades del servidor i aquests canvis es perdran.`))return;
   _syncErrors={};_errSave();closeSyncPanel();await manualRefresh();
 }
+let _outSeq=0;
+function _nextOutT(){return Date.now()*1000+(++_outSeq%1000);}
 function _write(path,m,data){
-  _outbox[path]={m,d:data===undefined?null:data,t:Date.now()+Math.random()};
+  _outbox[path]={m,d:data===undefined?null:data,t:_nextOutT()};
   if(_syncErrors[path]){delete _syncErrors[path];_errSave();}
   _outSave();
   const flushed=flushOutbox();
@@ -2627,16 +2768,35 @@ async function flushOutbox(){
 }
 function applyOutbox(){
   if(!canAccessData())return;
-  for(const [p,it] of Object.entries(_outbox)){const parts=p.replace(/^\//,'').split('/');const node=parts[0];if(!(node in DB))continue;
+  for(const [p,it] of Object.entries(_outbox).sort((a,b)=>a[1].t-b[1].t)){
+    const parts=p.replace(/^\//,'').split('/');const node=parts[0];
+    if(node==='biblioteca'&&parts.length===2){
+      const id=parts[1];
+      if(it.m==='DELETE'||(it.d&&it.d.deleted))BIBLIOTECA=BIBLIOTECA.filter(x=>x.id!==id);
+      else if(it.d){const e=normalizeBibEntry({mat:[],ex:[],...it.d});const i=BIBLIOTECA.findIndex(x=>x.id===id);if(i>=0)BIBLIOTECA[i]=e;else BIBLIOTECA.push(e);}
+      continue;
+    }
+    if(node==='config'&&parts.length===2&&it.m!=='DELETE'){
+      if(parts[1]==='club'&&it.d){CFG.club={...CFG.club,...it.d};applyConfig();}
+      else if(parts[1]==='categories'&&Array.isArray(it.d)&&it.d.length){CFG.categories=it.d.map(c=>({...c,light:c.light||lightColor(c.color||'#888'),equips:Array.isArray(c.equips)?c.equips.map(e=>({...e})):[]}));applyConfig();}
+      else if(parts[1]==='visual'&&it.d){_visualCfg={..._visualCfg,...it.d};applyVisualConfig(_visualCfg);}
+      continue;
+    }
+    if(!(node in DB))continue;
     if(parts.length===1){DB[node]=it.m==='DELETE'?{}:(it.d||{});continue;}
     let o=DB[node];for(let i=1;i<parts.length-1;i++){if(o[parts[i]]==null||typeof o[parts[i]]!=='object')o[parts[i]]={};o=o[parts[i]];}
     const last=parts[parts.length-1];if(it.m==='DELETE')delete o[last];else o[last]=it.d;}
 }
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;['auth-overlay','pin-modal','sync-overlay','copy-week-overlay','bib-modal-overlay','modal-overlay'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.classList.contains('hidden'))el.classList.add('hidden');});});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const pres=document.getElementById('pres-overlay');
+  if(pres&&!pres.classList.contains('hidden')){closePres();return;}
+  closeAuth();closePinModal();closeSyncPanel();closeCopyWeekModal();closeBibModal();closeModal();
+});
 window.addEventListener('online',flushOutbox);setInterval(flushOutbox,20000);
 function applyAll(data){
   if(data?.config)loadConfig(data.config);else applyConfig();if(data?.biblioteca)loadLibreFromDB(data.biblioteca);
-  DB.sessions=(data?.sessions)||{};DB.feedbacks=(data?.feedbacks)||{};DB.partits=(data?.partits)||{};DB.traindays=(data?.traindays)||{};applyOutbox();
+  DB.sessions=(data?.sessions)||{};Object.values(DB.sessions).forEach(x=>{if(x&&typeof x.tipo==='string')x.tipo=fixTypos(x.tipo);});DB.feedbacks=(data?.feedbacks)||{};DB.partits=(data?.partits)||{};DB.traindays=(data?.traindays)||{};applyOutbox();
 }
 function saveSnap(){if(!canAccessData())return;try{const prev=JSON.parse(localStorage.getItem('cht_snap')||'{}');localStorage.setItem('cht_snap',JSON.stringify({...prev,sessions:DB.sessions,feedbacks:DB.feedbacks,partits:DB.partits,traindays:DB.traindays}));}catch(e){}}
 window.addEventListener('pagehide',saveSnap);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveSnap();});
@@ -2650,7 +2810,8 @@ function hiitDur(ph){const c=hiitCfg();return ph==='work'?c.work:ph==='rest'?c.r
 // Temporitzador genèric: segons escrits al detall de l'exercici (ex: 40", 30 seg, 1 min)
 function genSeconds(ex){
   if(!ex||!ex.d)return 0;const d=String(ex.d);
-  let m=d.match(/(\d+)(?:\s*-\s*\d+)?\s*(?:"|″|seg|secons?|s\b)/i);if(m)return Math.min(3600,parseInt(m[1]));
+  let m=d.match(/(\d+)\s*min(?:uts?)?\s*(\d+)\s*(?:"|″|seg|secons?|s\b)/i);if(m)return Math.min(3600,parseInt(m[1])*60+parseInt(m[2]));
+  m=d.match(/(\d+)(?:\s*-\s*\d+)?\s*(?:"|″|seg|secons?|s\b)/i);if(m)return Math.min(3600,parseInt(m[1]));
   m=d.match(/(\d+)(?:\s*-\s*\d+)?\s*min/i);if(m)return Math.min(3600,parseInt(m[1])*60);
   return 0;
 }
@@ -2694,7 +2855,7 @@ function hiitPaint(){
   const ph={work:['⏱ TREBALL','#DC2626'],rest:['😮‍💨 DESCANS · segueix:','#16a34a'],sRest:['🔁 DESCANS ENTRE SÈRIES','#2563EB']}[hh.ph];
   const set=(id,fn)=>{const e=document.getElementById(id);if(e)fn(e);};
   set('pres-timer-phase',e=>e.textContent=ph[0]);set('pres-timer-num',e=>e.textContent=Math.ceil(rem));
-  set('pres-timer-bar',e=>{e.style.width=(rem/hh.tot*100)+'%';e.style.background=ph[1];});
+  set('pres-timer-bar',e=>{e.style.width=(hh.tot?rem/hh.tot*100:0)+'%';e.style.background=ph[1];});
   const _nxt=(hh.ph==='rest'||hh.ph==='sRest')?PRES.exs[PRES.idx]:null;
   set('pres-next-ex',e=>e.textContent=_nxt?('Següent: '+_nxt.n):'');
   set('pres-action',e=>e.textContent=hh.run?'⏸ Pausa':(rem<hh.tot?'▶ Continuar':'▶ Iniciar'));
@@ -2717,17 +2878,19 @@ function hiitNext(){
     else if(hh.s<hiitCfg().series){hh.s++;PRES.idx=0;hh.ph='sRest';}
     else{clearInterval(PRES.timer);hh.run=false;PRES.idx=n;beep(1000,.8);renderPresBody();return;}
   }else hh.ph='work';
-  hh.tot=hiitDur(hh.ph);hh.rem=hh.tot;hh.end=Date.now()+hh.tot*1000;hh.last=null;beep(hh.ph==='work'?1000:500,.4);renderPresBody();
+  hh.tot=hiitDur(hh.ph);hh.rem=hh.tot;hh.end=Date.now()+hh.tot*1000;hh.last=null;
+  if(hh.tot<=0){hiitNext();return;}
+  beep(hh.ph==='work'?1000:500,.4);renderPresBody();
 }
-document.addEventListener('visibilitychange',()=>{const ov=document.getElementById('pres-overlay');if(!document.hidden&&ov&&!ov.classList.contains('hidden')&&'wakeLock' in navigator)navigator.wakeLock.request('screen').then(wl=>{PRES.wakeLock=wl;}).catch(()=>{});});
+document.addEventListener('visibilitychange',()=>{const ov=document.getElementById('pres-overlay');if(!document.hidden&&ov&&!ov.classList.contains('hidden')&&'wakeLock' in navigator)navigator.wakeLock.request('screen').then(wl=>{if(ov.classList.contains('hidden')){try{wl.release();}catch(e){}}else PRES.wakeLock=wl;}).catch(()=>{});});
 
 // ── Equip Favorit ──────────────────────────────────────────────────
 const FAV_KEY='cht_fav_equip';
 const NOTIF_SEEN_KEY='cht_notif_seen';
 
-function getFav(){ return localStorage.getItem(FAV_KEY)||null; }
-function setFav(id){ localStorage.setItem(FAV_KEY,id); }
-function clearFav(){ localStorage.removeItem(FAV_KEY); }
+function getFav(){ try{return localStorage.getItem(FAV_KEY)||null;}catch(e){return null;} }
+function setFav(id){ try{localStorage.setItem(FAV_KEY,id);}catch(e){} }
+function clearFav(){ try{localStorage.removeItem(FAV_KEY);}catch(e){} }
 
 function toggleFavEquip(){
   const cur=getFav();
@@ -2759,7 +2922,7 @@ const TIPO_COL={'p-hiit':'#EF4444','p-fuerza':'#3B82F6','p-funcional':'#14B8A6',
 const TIPO_ICO={'p-hiit':'⚡','p-fuerza':'🏋️','p-funcional':'🤸','p-carrera':'🏃','p-gym':'💪','p-descanso':'😴','p-libre':'✏️'};
 const CAT_CLS={HIIT:'p-hiit',Fuerza:'p-fuerza',Funcional:'p-funcional',Carrera:'p-carrera',Gym:'p-gym',Libre:'p-libre'};
 const ID_ICO={hiit1:'⚡',hiit2:'🤝',fp:'🦵',ft:'💪',fn1:'🤸',fn2:'🔄',cc:'🏃',ci:'⏱️',cl:'🛣️',sp:'💨',cod:'🔀',gym:'🏋️'};
-function sesBib(s){return (typeof BIBLIOTECA!=='undefined'?BIBLIOTECA:[]).find(x=>x.name===s.tipo);}
+function sesBib(s){return (typeof BIBLIOTECA!=='undefined'?bibByName(s.tipo):undefined);}
 function sesCls(s){const b=sesBib(s);return s.esLliure?'p-libre':(b&&CAT_CLS[b.tipo])||TIPO_CLS[s.tipo]||'p-libre';}
 function sesIco(s){const b=sesBib(s);if(b&&ID_ICO[b.id])return ID_ICO[b.id];if(/joc/i.test(s.tipo||''))return '🎲';return TIPO_ICO[sesCls(s)]||'✏️';}
 function renderEntHome(){
@@ -2789,7 +2952,7 @@ function renderEntHome(){
   let todayCard='';
   if(wo===0&&today>=0){
     const tk=sk(catName,team,today,0);const ts=gS(tk),tfb=gF(tk),tp=gP(tk);
-    const lib=ts?BIBLIOTECA.find(l=>l.name===ts.tipo):null;
+    const lib=ts?bibByName(ts.tipo):null;
     const hasEx=!!(lib&&(lib.ex||[]).length);
     const kc2=tp?'#B45309':ts?(TIPO_COL[sesCls(ts)]||'#F59E0B'):'#64748B';
     const tit=tp?'🤾 Partit':ts?(sesIco(ts)+' '+ts.tipo):'😴 Descans';
@@ -2827,7 +2990,7 @@ function checkNewSessions(){
   const seenKey=NOTIF_SEEN_KEY+'_'+fk(ST.entEquipo)+'_'+weekKey(wo);
   const seenRaw=localStorage.getItem(seenKey);
   const firstCheck=seenRaw===null;
-  const seen=seenRaw?JSON.parse(seenRaw):[];
+  let seen=[];try{seen=seenRaw?JSON.parse(seenRaw):[];if(!Array.isArray(seen))seen=[];}catch(e){seen=[];}
   const newSessions=[];
   for(let di=0;di<7;di++){
     const key=sk(cat,team,di,wo);
@@ -2841,7 +3004,7 @@ function checkNewSessions(){
   if(firstCheck){
     // Primer cop que es consulta aquest equip/setmana en aquest dispositiu:
     // no notifiquem sessions que ja existien abans, només guardem l'estat inicial.
-    localStorage.setItem(seenKey,JSON.stringify(allKeys));
+    try{localStorage.setItem(seenKey,JSON.stringify(allKeys));}catch(e){}
     return;
   }
   if(newSessions.length>0){
@@ -2852,7 +3015,7 @@ function checkNewSessions(){
       title.textContent=`🔔 ${newSessions.length} session${newSessions.length>1?'s noves programades':' nova programada'}!`;
       sub.innerHTML=newSessions.map(s=>`<strong>${h(s.dia)}:</strong> ${h(s.tipo)}`).join(' · ');
       banner.classList.remove('hidden');
-      localStorage.setItem(seenKey,JSON.stringify(allKeys));
+      try{localStorage.setItem(seenKey,JSON.stringify(allKeys));}catch(e){}
     }
   }
 }
@@ -2888,7 +3051,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   else{
     initCatRow();renderEntSelector();if(canAccessData())renderPlanner();
     const a=assignedTeam();
-    if(a&&canAccessData()){const[cat,team]=a.split('|');selEntEquipo(cat,team);}
+    if(a&&canAccessData()&&allTeamOptions().some(o=>o.value===a)){const[cat,team]=a.split('|');selEntEquipo(cat,team);}
+    else if(a&&canAccessData())showAssignedTeamMissing(a);
     else if(canAccessData()){
       const fav=prefGet('cht_ent_equip')||getFav();
       if(fav){
@@ -2896,7 +3060,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
         if(parts.length===2){
           const [favCat,favName]=parts;
           const ok=getCats().some(c=>c.name===favCat&&(c.equips||[]).some(e=>e.n===favName));
-          if(ok)selEntEquipo(favCat,favName);else clearFav();
+          if(ok)selEntEquipo(favCat,favName);else{clearFav();prefSet('cht_ent_equip',null);}
         }
       }
     }
