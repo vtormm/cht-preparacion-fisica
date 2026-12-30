@@ -179,20 +179,6 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === '/__push-test' && request.method === 'POST' && url.searchParams.get('t') === 'd97542360b30bbc591caaf90f3ff8e6b4e0f0c0f9ee8c3f6') {
-      const [users, pushSubs] = await Promise.all([fbReq(env, '/users'), fbReq(env, '/pushSubs')]);
-      let best = null, bestTeam = '';
-      for (const [uid, devices] of Object.entries(pushSubs || {})) {
-        const user = users && users[uid];
-        if (!user || user.estado !== 'aprobado') continue;
-        for (const sub of Object.values(devices || {})) {
-          if (sub && sub.endpoint && sub.keys && (!best || (sub.createdAt||0) > (best.createdAt||0))) { best = sub; bestTeam = user.equipoAsignado || ''; }
-        }
-      }
-      if (!best) return Response.json({ sent: 0, reason: 'sin-suscripcion', subs: Object.keys(pushSubs||{}).length, users: Object.keys(users||{}).length });
-      const res = await sendPush(best, env);
-      return Response.json({ sent: res.ok || res.status === 201 ? 1 : 0, status: res.status, team: bestTeam });
-    }
     if (url.pathname === '/api/feedback-push' && request.method === 'POST') return handleFeedbackPush(request, env);
 
     if (url.pathname !== '/' && url.pathname !== '/index.html') return env.ASSETS.fetch(request);
