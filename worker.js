@@ -185,13 +185,13 @@ export default {
       const expected = b64url(Uint8Array.from('295c0a81c8563e1011ac0b1bda6fbb17dc695d295144fd20e560b44c49ccd7bc'.match(/../g).map(h => parseInt(h, 16))));
       if (digest !== expected) return Response.json({ error: 'no' }, { status: 401 });
       const [users, pushSubs] = await Promise.all([fbReq(env, '/users'), fbReq(env, '/pushSubs')]);
-      const targets = Object.entries(users || {}).filter(([uid, u]) => u && u.estado === 'aprobado' && u.rol === 'admin' && String(u.equipoAsignado || '').includes('Senior Masc A'));
+      const targets = Object.entries(users || {}).filter(([uid, u]) => u && u.estado === 'aprobado' && u.rol === 'admin');
       let sent = 0, subs = 0, statuses = [];
       for (const [uid] of targets) for (const sub of Object.values((pushSubs && pushSubs[uid]) || {})) {
         if (!sub || !sub.endpoint || !sub.keys) continue; subs++;
         try { const r = await sendPush(sub, env, fetch, JSON.stringify({ title: 'CHT — Prova', body: 'Notificació de prova, Víctor. Ja funciona ✅', url: '/', tag: 'cht-test' })); statuses.push(r.status); if (r.ok || r.status === 201) sent++; } catch (e) { statuses.push('err'); }
       }
-      return Response.json({ sent, subs, targets: targets.length, statuses, users: Object.values(users||{}).map(u=>({rol:u&&u.rol,estado:u&&u.estado,equipo:u&&u.equipoAsignado})), subUids:Object.keys(pushSubs||{}).length, subCounts:Object.values(pushSubs||{}).map(d=>Object.keys(d||{}).length) });
+      return Response.json({ sent, subs, targets: targets.length, statuses });
     }
     if (url.pathname === '/api/feedback-push' && request.method === 'POST') return handleFeedbackPush(request, env);
 
