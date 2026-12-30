@@ -2457,7 +2457,7 @@ function renderEntContent(){
         </div>
         ${rpeSliderHTML(k2,rpeVal,catName,team,di,wo)}
         <textarea class="fb-note" id="fbn-${k2}" placeholder="Com ha anat la sessió?" oninput="onFbNoteInput(this,'${esc(catName)}','${esc(team)}',${di},${wo})" onblur="setTimeout(flushRender,0)">${h(ST.drafts[k2]!==undefined?ST.drafts[k2]:((fb&&fb.note)||''))}</textarea>
-        <button class="save-note-btn" onclick="saveFbNote('${esc(catName)}','${esc(team)}',${di},${wo})">Desa el feedback</button>
+        <button class="save-note-btn" onclick="saveFbNote('${esc(catName)}','${esc(team)}',${di},${wo})">Desa el feedback</button>${fb&&fb.status?`<div style="font-size:12px;color:var(--text2);margin-top:8px">${fb.seenAt?'👁 Vist per en Víctor · '+h(fmtSeen(fb.seenAt)):'● Encara no vist per en Víctor'}</div>`:''}
       </div>`;
     }
     html+='</div>';
@@ -2465,12 +2465,20 @@ function renderEntContent(){
   html+='</div>';cont.innerHTML=html;
 }
 
-async function saveFbField(catName,team,di,wo,field,value){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const statusMissing=!prev.status;const data={...prev,[field]:value};if(!data.status)data.status='ok';DB.feedbacks[fk(key)]=data;try{await fbSet('/feedbacks/'+fk(key)+'/'+field,value);if(statusMissing&&field!=='status')await fbSet('/feedbacks/'+fk(key)+'/status','ok');notifyFeedbackPush(key);}catch(e){dbg('saveFbField ERR: '+e.message);}}
+function fmtSeen(ts){try{return new Intl.DateTimeFormat('ca-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(ts));}catch(e){return '';}}
+async function toggleFbSeen(catName,team,di,wo){
+  if(!isAdmin()&&AUTH.locked){toast('⚠️ Només en Víctor pot marcar-ho com a vist');return;}
+  const key=sk(catName,team,di,wo);const prev=gF(key);if(!prev||!prev.status)return;
+  if(prev.seenAt){const data={...prev};delete data.seenAt;delete data.seenBy;DB.feedbacks[fk(key)]=data;renderFbList();await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');toast('Feedback marcat com a no vist');}
+  else{const at=Date.now();DB.feedbacks[fk(key)]={...prev,seenAt:at,seenBy:AUTH.uid||'victor'};renderFbList();await fbSet('/feedbacks/'+fk(key)+'/seenAt',at);await fbSet('/feedbacks/'+fk(key)+'/seenBy',AUTH.uid||'victor');toast('👁 Feedback vist');}
+}
+
+async function saveFbField(catName,team,di,wo,field,value){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const statusMissing=!prev.status;const data={...prev,[field]:value};delete data.seenAt;delete data.seenBy;if(!data.status)data.status='ok';DB.feedbacks[fk(key)]=data;try{await fbSet('/feedbacks/'+fk(key)+'/'+field,value);if(prev.seenAt){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}if(statusMissing&&field!=='status')await fbSet('/feedbacks/'+fk(key)+'/status','ok');notifyFeedbackPush(key);}catch(e){dbg('saveFbField ERR: '+e.message);}}
 async function togglePartit(catName,team,di,wo){const key=sk(catName,team,di,wo);const current=gP(key);if(current){delete DB.partits[fk(key)];toast('Partit eliminat');}else{DB.partits[fk(key)]=true;toast('🤾 Partit marcat!');}renderEntContent();if(ST.mode==='victor')renderPlanner();try{if(current)await fbDel('/partits/'+fk(key));else await fbSet('/partits/'+fk(key),true);}catch(e){dbg('togglePartit ERR: '+e.message);}}
-async function setFb(catName,team,di,wo,status){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const data={...prev,status};DB.feedbacks[fk(key)]=data;renderEntContent();await fbSet('/feedbacks/'+fk(key)+'/status',status);notifyFeedbackPush(key);toast(savedSyncText('Feedback'));}
+async function setFb(catName,team,di,wo,status){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const data={...prev,status};delete data.seenAt;delete data.seenBy;DB.feedbacks[fk(key)]=data;renderEntContent();await fbSet('/feedbacks/'+fk(key)+'/status',status);if(prev.seenAt){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}notifyFeedbackPush(key);toast(savedSyncText('Feedback'));}
 async function saveFbNote(catName,team,di,wo,silent){const key=sk(catName,team,di,wo);const el=document.getElementById('fbn-'+fk(key));const val=el?el.value:ST.drafts[fk(key)];if(val===undefined)return;  const prev=gF(key)||{};
   if(!val.trim()&&!prev.status){delete ST.drafts[fk(key)];if(!silent)toast('⚠️ Escriu una nota o tria Feta / Parcial / No feta');return;}
-  const data={...prev,note:val};if(!data.status&&val.trim())data.status='ok';DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];await fbSet('/feedbacks/'+fk(key)+'/note',val);if(data.status&&!prev.status)await fbSet('/feedbacks/'+fk(key)+'/status',data.status);notifyFeedbackPush(key);if(!silent)toast(savedSyncText('Nota',true));}
+  const data={...prev,note:val};if(val!==(prev.note||'')){delete data.seenAt;delete data.seenBy;}if(!data.status&&val.trim())data.status='ok';DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];await fbSet('/feedbacks/'+fk(key)+'/note',val);if(prev.seenAt&&val!==(prev.note||'')){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}if(data.status&&!prev.status)await fbSet('/feedbacks/'+fk(key)+'/status',data.status);notifyFeedbackPush(key);if(!silent)toast(savedSyncText('Nota',true));}
 
 // ── Mode Presentació ────────────────────────────────────────────────
 let PRES={exs:[],idx:0,session:null,timer:null,timerSec:0,timerTotal:0,timerRunning:false,phase:'work',wakeLock:null,started:false};
