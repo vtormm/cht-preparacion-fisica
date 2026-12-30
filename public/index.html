@@ -872,6 +872,14 @@ input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline
         </div>
         <button class="notif-banner-close" onclick="dismissNotif()">×</button>
       </div>
+      <div id="push-card" class="notif-banner hidden" style="align-items:center">
+        <span class="notif-banner-icon">🔔</span>
+        <div class="notif-banner-body">
+          <div class="notif-banner-title" id="push-title">Avisos al mòbil</div>
+          <div class="notif-banner-sub" id="push-sub">Rep un avís quan tinguis una valoració pendent. Màxim un al dia.</div>
+        </div>
+        <button class="auth-btn compact-btn" id="push-btn" onclick="togglePush()">Activar avisos</button>
+      </div>
       <div id="pend-banner" class="notif-banner hidden" style="cursor:pointer" onclick="goPendingFb()">
         <span class="notif-banner-icon">⭐</span>
         <div class="notif-banner-body">
@@ -1041,6 +1049,7 @@ const FIREBASE_API_KEY='AIzaSyDNbhRJ5aqKfFzAZ-dlN12sqGWwMbEcl-0';
 // AUTH.locked és l'interruptor de tancament (/config/authLock):
 //  · false (convivència): sense sessió l'app funciona com fins ara i convida a registrar-se.
 //  · true (tancament): sense compte aprovat no es carreguen ni es mostren dades.
+const VAPID_PUBLIC_KEY='__VAPID_PUBLIC_KEY__';
 const AUTH_KEY='cht_auth';const LOCK_KEY='cht_auth_lock';
 let AUTH={uid:null,email:null,idToken:null,refreshToken:null,expiresAt:0,profile:null,needsProfile:false,locked:false,lockKnown:false};
 try{AUTH.locked=localStorage.getItem(LOCK_KEY)==='1';AUTH.lockKnown=localStorage.getItem(LOCK_KEY)!==null;}catch(e){}
@@ -1354,7 +1363,8 @@ async function checkOwnStatus(){
     toast(isApproved()?'✅ Compte aprovat. Benvingut/da!':(AUTH.profile&&AUTH.profile.estado==='rechazado'?'El compte no ha estat aprovat. Parla amb en Víctor.':'⏳ Encara estàs en espera.'));}
   catch(e){toast('❌ Sense connexió. Torna-ho a provar.');}
 }
-function authLogout(){
+async function authLogout(){
+  try{await pushUnsubscribe(true);}catch(e){}
   closeAllSSE();clearTimeout(_refreshTimer);clearAuthSession();
   ST.pinVerified=false;try{sessionStorage.removeItem('cht_pin');}catch(e){}
   if(AUTH.locked){clearDataInMemory();ST.mode='entrenador';}
@@ -2409,7 +2419,7 @@ function renderEntContent(){
   const [catName,team]=ST.entEquipo.split('|');const wo=ST.entWeekOff;
   const cat=getCatByName(catName)||{color:'#C0152A',light:'#FDEAEA',name:catName,equips:[]};
   const eqObj=(cat.equips||[]).find(e=>e.n===team)||{};const eqColor=getEqColor(cat,eqObj);const eqLight=getEqLight(cat,eqObj);
-  renderEntHome();renderPendBanner();updateEntLabel();const trainDays=getTrainDays(ST.entEquipo);
+  renderEntHome();renderPendBanner();renderPushCard();updateEntLabel();const trainDays=getTrainDays(ST.entEquipo);
   let html=`<div class="card" style="border-top:3px solid ${h(eqColor)}"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div><span style="font-size:15px;font-weight:700">${h(team)}</span><span style="font-size:11px;color:#17202A;font-weight:800;margin-left:8px;background:${h(eqLight)};border:1px solid ${h(eqColor)};padding:2px 8px;border-radius:10px">${h(catName)}</span></div><span style="font-size:11px;color:var(--text2)">${wLabel(wo)}</span></div>`;
   for(let di=0;di<7;di++){
     if(di!==ST.entDay)continue;
@@ -3030,6 +3040,70 @@ function dismissNotif(){
   if(banner) banner.classList.add('hidden');
 }
 
+
+// ── Avisos push (Web Push VAPID) ──────────────────────────────────────────
+// Solo aviso genérico de valoración pendiente, máximo 1/día (lo impone el
+// Worker). La suscripción se guarda en /pushSubs/<uid>/<deviceId>.
+function pushSupported(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+function pushStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}
+function pushIsIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function pushDeviceId(){let id=prefGet('cht_push_device');if(!id){id='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);prefSet('cht_push_device',id);}return id;}
+function urlB64ToBytes(b64){const pad='='.repeat((4-b64.length%4)%4);const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(raw,c=>c.charCodeAt(0));}
+async function pushCurrentSub(){if(!pushSupported())return null;const reg=await navigator.serviceWorker.ready;return reg.pushManager.getSubscription();}
+async function renderPushCard(){
+  const card=document.getElementById('push-card');if(!card)return;
+  if(!isApproved()){card.classList.add('hidden');return;}
+  card.classList.remove('hidden');
+  const title=document.getElementById('push-title'),sub=document.getElementById('push-sub'),btn=document.getElementById('push-btn');
+  if(!pushSupported()){
+    title.textContent='Avisos al mòbil';
+    sub.textContent=pushIsIOS()&&!pushStandalone()?'A l\u2019iPhone cal afegir l\u2019app a la pantalla d\u2019inici: Compartir \u2192 Afegir a la pantalla d\u2019inici, obre-la des de la icona i torna aquí.':'Aquest navegador no admet avisos push.';
+    btn.classList.add('hidden');return;
+  }
+  btn.classList.remove('hidden');
+  if(Notification.permission==='denied'){
+    title.textContent='Avisos bloquejats';sub.textContent='Has denegat els avisos. Activa\u2019ls als ajustos del mòbil per a aquesta app.';btn.classList.add('hidden');return;
+  }
+  const subsc=await pushCurrentSub().catch(()=>null);
+  if(subsc){title.textContent='Avisos activats ✅';sub.textContent='T\u2019avisarem si tens una valoració pendent. Màxim un avís al dia.';btn.textContent='Desactivar';}
+  else{title.textContent='Avisos al mòbil';sub.textContent='Rep un avís quan tinguis una valoració pendent. Màxim un al dia.';btn.textContent='Activar avisos';}
+}
+async function pushSaveSub(subsc){
+  if(!AUTH.uid||!subsc)return;
+  const j=subsc.toJSON();
+  await fbDirectSet('/pushSubs/'+AUTH.uid+'/'+pushDeviceId(),{endpoint:j.endpoint,keys:{p256dh:j.keys.p256dh,auth:j.keys.auth},createdAt:Date.now(),ua:(navigator.userAgent||'').slice(0,180)});
+}
+async function pushSubscribe(){
+  if(VAPID_PUBLIC_KEY.startsWith('__')){toast('⚠️ Els avisos encara no estan configurats. Avisa en Víctor.');return;}
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted'){toast('Avisos no activats.');renderPushCard();return;}
+  const reg=await navigator.serviceWorker.ready;
+  const subsc=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToBytes(VAPID_PUBLIC_KEY)});
+  await pushSaveSub(subsc);
+  toast('🔔 Avisos activats');
+}
+async function pushUnsubscribe(silent){
+  const subsc=await pushCurrentSub().catch(()=>null);
+  if(AUTH.uid){try{await fbDirectDel('/pushSubs/'+AUTH.uid+'/'+pushDeviceId());}catch(e){}}
+  if(subsc)await subsc.unsubscribe().catch(()=>{});
+  if(!silent)toast('Avisos desactivats');
+}
+async function togglePush(){
+  try{
+    const subsc=await pushCurrentSub().catch(()=>null);
+    if(subsc)await pushUnsubscribe(false);else await pushSubscribe();
+  }catch(e){toast('❌ No s\u2019han pogut canviar els avisos. Torna-ho a provar.');}
+  renderPushCard();
+}
+async function pushResync(){
+  // Si el permiso sigue concedido, re-guardar la suscripción (cambio de móvil, caducidad).
+  try{
+    if(!isApproved()||!pushSupported()||Notification.permission!=='granted')return;
+    const subsc=await pushCurrentSub();
+    if(subsc)await pushSaveSub(subsc);
+  }catch(e){}
+}
+
 document.addEventListener('DOMContentLoaded',async()=>{
   applyConfig();renderAuthZone();updatePending();
   await loadPublicConfig();
@@ -3072,7 +3146,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   }
   renderAuthZone();applyAccessGate();
   if(_savedMode==='victor'&&ST.mode!=='victor'&&!AUTH.locked&&!isAdmin())setMode('victor');
-  startSSEForAccess();
+  startSSEForAccess();pushResync();renderPushCard();
 });
 </script>
 </body>

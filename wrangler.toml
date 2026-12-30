@@ -5,3 +5,8 @@ compatibility_date = "2024-01-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
+
+[triggers]
+# 21:30 Europe/Madrid todo el año: 19:30 UTC en verano, 20:30 UTC en invierno.
+# El Worker filtra por hora local y solo envía a las 21:30.
+crons = ["30 19,20 * * *"]
