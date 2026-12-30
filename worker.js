@@ -37,8 +37,8 @@ export async function vapidJwt(endpoint, env) {
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(header + '.' + claims));
   return header + '.' + claims + '.' + b64url(sig);
 }
-export async function sendPush(sub, env, fetchFn = fetch) {
-  const body = await encryptPushPayload(sub, PUSH_PAYLOAD);
+export async function sendPush(sub, env, fetchFn = fetch, payload = PUSH_PAYLOAD) {
+  const body = await encryptPushPayload(sub, payload);
   const jwt = await vapidJwt(sub.endpoint, env);
   return fetchFn(sub.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'Content-Encoding': 'aes128gcm', TTL: '43200', Urgency: 'normal', Authorization: 'vapid t=' + jwt + ', k=' + env.VAPID_PUBLIC_KEY }, body });
 }
@@ -119,23 +119,66 @@ export async function runPushCron(env, now = new Date(), fetchFn = fetch) {
   return { sent, cleaned, skippedDup, date: local.date };
 }
 
+const FIREBASE_API_KEY = 'AIzaSyDNbhRJ5aqKfFzAZ-dlN12sqGWwMbEcl-0';
+export async function verifyFirebaseUser(request, fetchFn = fetch) {
+  const auth = request.headers.get('Authorization') || '';
+  const idToken = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  if (!idToken) return null;
+  const res = await fetchFn('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=' + FIREBASE_API_KEY, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }),
+  });
+  if (!res.ok) return null;
+  const data = await res.json().catch(() => null);
+  const uid = data && data.users && data.users[0] && data.users[0].localId;
+  return uid || null;
+}
+export function feedbackPushPayload(team, sessionName) {
+  const clean = s => String(s || '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 80);
+  return JSON.stringify({ title: 'CHT — Nou feedback', body: clean(team) + (sessionName ? ' · ' + clean(sessionName) : '') + ': feedback rebut a l\u2019app.', url: '/', tag: 'cht-feedback' });
+}
+export async function handleFeedbackPush(request, env, fetchFn = fetch) {
+  if (!env.VAPID_PRIVATE_JWK || !env.VAPID_PUBLIC_KEY || !env.VAPID_SUBJECT || !env.FIREBASE_SERVICE_ACCOUNT_JSON) return Response.json({ sent: 0, reason: 'sin-secretos' }, { status: 503 });
+  const uid = await verifyFirebaseUser(request, fetchFn);
+  if (!uid) return Response.json({ error: 'no-autorizado' }, { status: 401 });
+  let body; try { body = await request.json(); } catch (e) { return Response.json({ error: 'json' }, { status: 400 }); }
+  const key = String((body && body.key) || '');
+  if (!/^[A-Za-z0-9_-]{8,300}$/.test(key)) return Response.json({ error: 'clave' }, { status: 400 });
+  let decoded; try { decoded = decodeKey(key); } catch (e) { return Response.json({ error: 'clave' }, { status: 400 }); }
+  const parts = decoded.split('|'); if (parts.length !== 4) return Response.json({ error: 'clave' }, { status: 400 });
+  const team = parts[0] + '|' + parts[1];
+  const [sender, session, feedback, users, pushSubs, pushLog] = await Promise.all([
+    fbReq(env, '/users/' + uid), fbReq(env, '/sessions/' + key), fbReq(env, '/feedbacks/' + key),
+    fbReq(env, '/users'), fbReq(env, '/pushSubs'), fbReq(env, '/pushLog'),
+  ]);
+  if (!sender || sender.estado !== 'aprobado') return Response.json({ error: 'no-aprobado' }, { status: 403 });
+  if (sender.rol !== 'admin' && sender.equipoAsignado !== team) return Response.json({ error: 'equipo' }, { status: 403 });
+  if (!session || !feedback || !feedback.status) return Response.json({ sent: 0, reason: 'sin-feedback' });
+  const last = pushLog && pushLog.feedback && pushLog.feedback[key] && pushLog.feedback[key].at;
+  if (last && Date.now() - last < 6 * 3600 * 1000) return Response.json({ sent: 0, reason: 'duplicado' });
+  const prefs = (pushLog && pushLog.adminFeedback) || {};
+  const payload = feedbackPushPayload(parts[1], session.tipo || session.nombre || '');
+  let sent = 0, cleaned = 0;
+  for (const [adminUid, enabled] of Object.entries(prefs)) {
+    if (!enabled || adminUid === uid) continue;
+    const admin = users && users[adminUid];
+    if (!admin || admin.estado !== 'aprobado' || admin.rol !== 'admin') continue;
+    for (const [deviceId, sub] of Object.entries((pushSubs && pushSubs[adminUid]) || {})) {
+      if (!sub || !sub.endpoint || !sub.keys) continue;
+      try {
+        const res = await sendPush(sub, env, fetchFn, payload);
+        if (res.status === 404 || res.status === 410) { await fbReq(env, '/pushSubs/' + adminUid + '/' + deviceId, { method: 'DELETE' }); cleaned++; }
+        else if (res.ok || res.status === 201) sent++;
+      } catch (e) {}
+    }
+  }
+  if (sent > 0) await fbReq(env, '/pushLog/feedback/' + key, { method: 'PUT', body: JSON.stringify({ at: Date.now(), team }) });
+  return Response.json({ sent, cleaned });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === '/__push-test' && request.method === 'POST' && url.searchParams.get('t') === 'd97542360b30bbc591caaf90f3ff8e6b4e0f0c0f9ee8c3f6') {
-      const [users, pushSubs] = await Promise.all([fbReq(env, '/users'), fbReq(env, '/pushSubs')]);
-      let best = null;
-      for (const [uid, devices] of Object.entries(pushSubs || {})) {
-        const user = users && users[uid];
-        if (!user || user.estado !== 'aprobado' || user.equipoAsignado !== 'Infantil|Infantil Masc Vermell') continue;
-        for (const sub of Object.values(devices || {})) {
-          if (sub && sub.endpoint && sub.keys && (!best || (sub.createdAt||0) > (best.createdAt||0))) best = sub;
-        }
-      }
-      if (!best) return Response.json({ sent: 0, reason: 'sin-suscripcion-equipo' });
-      const res = await sendPush(best, env);
-      return Response.json({ sent: res.ok || res.status === 201 ? 1 : 0, status: res.status });
-    }
+    if (url.pathname === '/api/feedback-push' && request.method === 'POST') return handleFeedbackPush(request, env);
 
     if (url.pathname !== '/' && url.pathname !== '/index.html') return env.ASSETS.fetch(request);
     const htmlResp = await env.ASSETS.fetch(new Request(new URL('/index.html', request.url)));
