@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CHT Físic">
 <meta name="theme-color" content="#C0152A">
+<script>try{var _t=localStorage.getItem("cht_theme")||"system";document.documentElement.dataset.themePref=_t;document.documentElement.dataset.theme=_t==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):_t;}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>CHT — Preparació Física</title>
@@ -40,8 +41,7 @@ input, textarea, [contenteditable="true"] {
   --text:#1a1a1a;--text2:#4d4d4d;--text3:#595959;
   --radius:12px;--radius-sm:8px;--nav-h:56px;--bot-h:64px;--brand:#C0152A;
 }
-@media(prefers-color-scheme:dark){
-  :root{--bg:#0f0f0f;--surface:#1a1a1a;--border:rgba(255,255,255,.08);
+html[data-theme="dark"]{--bg:#0f0f0f;--surface:#1a1a1a;--border:rgba(255,255,255,.08);
     --text:#f0f0f0;--text2:#b5b5b5;--text3:#a8a8a8;
     --blue-l:#2a0a0e;--blue-d:#f08090;--purple-l:#1e1a4a;
     --amber-l:#2a1500;--green-l:#0f2200;--coral-l:#2a0e05;
@@ -410,7 +410,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
 
 /* Tanda pulido 2026-12-22: mismo diseño, arreglar pisados/cortes/contraste */
 :root{--text3:#4B5563}
-@media(prefers-color-scheme:dark){:root{--text3:#C9C9C9}}
+html[data-theme="dark"]{--text3:#C9C9C9}}
 /* 1 Toast humano, sobre navegación, nunca bloquea (solo la × recibe toques) */
 .toast{bottom:calc(var(--bot-h) + env(safe-area-inset-bottom) + 14px);left:12px;right:12px;transform:none;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 12px 11px 18px;border-radius:16px;line-height:1.35;pointer-events:none;visibility:hidden}
 .toast.show{visibility:visible}
@@ -508,7 +508,7 @@ input[type=search]{width:100%;font-size:16px;padding:11px 12px;border:1.5px soli
 .ecard.off .etit{color:var(--text2)}
 .ecard.off .eday{color:var(--text2)}
 .ering{background:conic-gradient(#22C55E calc(var(--p)*1%),#C3CAD4 0);border:1px solid #9AA5B3}
-@media(prefers-color-scheme:dark){.ering{background:conic-gradient(#22C55E calc(var(--p)*1%),#4B5563 0)}}
+html[data-theme="dark"] .ering{background:conic-gradient(#22C55E calc(var(--p)*1%),#4B5563 0)}}
 .train-day-btn.active{box-shadow:0 0 0 3px var(--blue-l)}
 .bnav-item.active{box-shadow:inset 0 3px 0 var(--brand)}
 .sec-label{color:var(--text2)}
@@ -574,7 +574,7 @@ input[type=search]{width:100%;font-size:16px;padding:11px 12px;border:1.5px soli
 
 /* cht-v11 auditoria 24-12: contrast fosc, seleccio, tactil, focus */
 .export-box,.lib-detail,.session-detail,.fb-row,.user-meta{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
-@media(prefers-color-scheme:dark){:root{--purple:#C4B5FD;--green:#86EFAC;--amber:#FCD34D;--coral:#FCA5A5;--red:#FCA5A5;--pink:#F9A8D4;--blue-d:#F08090}
+html[data-theme="dark"]{--purple:#C4B5FD;--green:#86EFAC;--amber:#FCD34D;--coral:#FCA5A5;--red:#FCA5A5;--pink:#F9A8D4;--blue-d:#F08090}
 .auth-link{color:#F08090}.auth-err,.pin-error{color:#FCA5A5}}
 .rpe-track{height:44px!important}.rpe-track input[type=range]{height:44px}
 .vis-btn,.lib-edit-btn,.auth-btn.compact-btn,.mode-btn,.add-eq-btn{min-height:44px}
@@ -587,7 +587,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 
 /* cht-v12 detalls 24-12: comptes, xips, filtre, salutacio, KPI */
 #ent-selector .eq-btn:not(.active){background:var(--eqbg);color:#17202A;border-color:var(--eqc);border-style:solid;opacity:1}
-@media(prefers-color-scheme:dark){#ent-selector .eq-btn:not(.active){background:color-mix(in srgb,var(--eqc) 30%,#1A1A1A);color:#FFFFFF;border-color:var(--eqc)}}
+html[data-theme="dark"] #ent-selector .eq-btn:not(.active){background:color-mix(in srgb,var(--eqc) 30%,#1A1A1A);color:#FFFFFF;border-color:var(--eqc)}}
 .auth-banner.ok.compact .auth-banner-txt{display:flex;flex-direction:column;justify-content:center;white-space:normal;overflow:hidden;line-height:1.25}
 .auth-banner.ok.compact .auth-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .auth-banner.ok.compact .auth-compact-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
@@ -609,8 +609,8 @@ input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline
 /* cht-v15 contrast fosc Carregues 30-12 */
 .cat-soft{background:color-mix(in srgb,var(--catc) 14%,var(--surface))!important;color:var(--text)!important;border-color:var(--catc)!important}
 .cat-chart-title.cat-soft{box-shadow:inset 4px 0 0 var(--catc)}
-.cat-resumen-card{background:color-mix(in srgb,var(--catc) 14%,var(--surface));color:var(--text);border-radius:8px;padding:12px 14px;box-shadow:inset 4px 0 0 var(--catc)}
-@media(prefers-color-scheme:dark){.cat-soft{background:color-mix(in srgb,var(--catc) 34%,#1A1A1A)!important;color:#FFFFFF!important}.cat-resumen-card{background:color-mix(in srgb,var(--catc) 34%,#1A1A1A);color:#FFFFFF}}
+html[data-theme="dark"] .cat-resumen-card{background:color-mix(in srgb,var(--catc) 14%,var(--surface));color:var(--text);border-radius:8px;padding:12px 14px;box-shadow:inset 4px 0 0 var(--catc)}
+html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#1A1A1A)!important;color:#FFFFFF!important}html[data-theme="dark"] .cat-resumen-card{background:color-mix(in srgb,var(--catc) 34%,#1A1A1A);color:#FFFFFF}}
 /* cht-v14 revisio real 30-12: contrast, rejilla, editor, seleccio i detall */
 .scroll-hint-wrap::after{display:none!important}
 .cat-pill{border-width:2px}
@@ -633,6 +633,7 @@ input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline
   .ex-edit-row>div:first-child input{width:100%;flex:none!important}
   .ex-edit-row .ex-del{align-self:flex-end}
 }
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.set-row:last-child{border-bottom:none}.set-row b{font-size:14px}.set-row small{display:block;color:var(--text2);font-size:12px;line-height:1.45;margin-top:2px}.seg{display:flex;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:3px}.seg button{min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--text2);font-weight:700;cursor:pointer}.seg button.active{background:var(--brand);color:#fff}.set-version{text-align:center;color:var(--text3);font-size:12px;padding:4px 0 12px}
 </style>
 </head>
 <body>
@@ -881,14 +882,6 @@ input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline
         </div>
         <button class="notif-banner-close" onclick="dismissNotif()">×</button>
       </div>
-      <div id="push-card" class="notif-banner hidden" style="align-items:center">
-        <span class="notif-banner-icon">🔔</span>
-        <div class="notif-banner-body">
-          <div class="notif-banner-title" id="push-title">Avisos al mòbil</div>
-          <div class="notif-banner-sub" id="push-sub">Rep un avís quan tinguis una valoració pendent. Màxim un al dia.</div>
-        </div>
-        <button class="auth-btn compact-btn" id="push-btn" onclick="togglePush()">Activar avisos</button>
-      </div>
       <div id="pend-banner" class="notif-banner hidden" style="cursor:pointer" onclick="goPendingFb()">
         <span class="notif-banner-icon">⭐</span>
         <div class="notif-banner-body">
@@ -897,13 +890,9 @@ input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline
         </div>
         <button class="notif-banner-close" onclick="event.stopPropagation();dismissPend()" aria-label="Amagar avís">×</button>
       </div>
-      <div id="fav-row" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-        <button class="fav-btn" id="fav-toggle-btn" onclick="toggleFavEquip()">☆ Marcar com a favorit</button>
-        <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
-      </div>
       <div class="ent-tab-row">
         <button class="ent-tab active" id="etab-s" onclick="setEntTab('setmana')">📅 Setmana</button>
-        <button class="ent-tab" id="etab-b" onclick="setEntTab('biblioteca')">📚 Biblioteca</button>
+        <button class="ent-tab" id="etab-b" onclick="setEntTab('biblioteca')">📚 Biblioteca</button><button class="ent-tab" id="etab-a" onclick="setEntTab('ajustaments')">⚙️ Ajustos</button>
       </div>
       <div id="etab-setmana-content">
         <div style="position:relative"><div id="ent-home"></div><div id="ent-cal" class="cal-dropdown hidden" style="top:56px"></div></div>
@@ -918,6 +907,26 @@ input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline
         </div>
         <div class="lib-grid" id="lib-grid-e"></div></div>
         <div id="lib-detail-e"></div>
+      </div>
+      <div id="etab-ajustaments-content" class="hidden">
+        <div class="card"><div class="sec-label">Ajustaments</div>
+          <div class="set-row"><div><b>🔔 Notificacions</b><small id="set-push-state">Avisos de valoracions pendents, màxim un al dia.</small></div></div>
+          <div id="push-card" class="notif-banner hidden" style="align-items:center">
+        <span class="notif-banner-icon">🔔</span>
+        <div class="notif-banner-body">
+          <div class="notif-banner-title" id="push-title">Avisos al mòbil</div>
+          <div class="notif-banner-sub" id="push-sub">Rep un avís quan tinguis una valoració pendent. Màxim un al dia.</div>
+        </div>
+        <button class="auth-btn compact-btn" id="push-btn" onclick="togglePush()">Activar avisos</button>
+      </div>
+          <div class="set-row"><div><b>Tema</b><small>Clar, fosc o com el mòbil.</small></div><div class="seg" id="theme-seg"><button data-theme-pref="light" onclick="setThemePref('light')">Clar</button><button data-theme-pref="dark" onclick="setThemePref('dark')">Fosc</button><button data-theme-pref="system" onclick="setThemePref('system')">Sistema</button></div></div>
+          <div class="set-row"><div><b>El meu equip</b><small id="set-team">—</small></div><button class="auth-btn alt compact-btn hidden" id="set-team-btn" onclick="toggleEntCfg()">Canviar equip</button></div>
+          <div id="fav-row" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <button class="fav-btn" id="fav-toggle-btn" onclick="toggleFavEquip()">☆ Marcar com a favorit</button>
+        <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
+      </div>
+          <div class="set-row"><div><b>Compte</b><small id="set-account">—</small></div><button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>
+        </div><div class="set-version">CHT Preparació Física · Versió 19</div>
       </div>
     </div>
   </div>
@@ -1972,10 +1981,10 @@ function setTab(t){
   if(t==='cargas')setCargaView(cargaView);if(t==='biblioteca'){renderBiblioteca('v');refetchBibCfg();}if(t==='exportar'){renderExpCatSelect();renderExpEquipos();renderActiveExport();}if(t==='configuracio'){renderConfigTab();refetchBibCfg();renderAdminPushPref();}
 }
 function setEntTab(t){
-  ST.entTab=t;scrollTopNow();document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');
+  ST.entTab=t;scrollTopNow();document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');document.getElementById('etab-ajustaments-content').classList.toggle('hidden',t!=='ajustaments');
   const col=ST.entCat?getCatByName(ST.entCat)||{color:'#C0152A',light:'#FDEAEA'}:{color:'#C0152A',light:'#FDEAEA'};
-  [['s','setmana'],['b','biblioteca']].forEach(([x,v])=>{const el=document.getElementById('etab-'+x);const active=t===v;el.className='ent-tab'+(active?' active':'');el.style.background=active?col.color:col.light;el.style.color=active?contrastText(col.color):'#17202A';el.style.borderColor=active?col.color:'transparent';});
-  if(t==='biblioteca'){renderBiblioteca('e');refetchBibCfg();}
+  [['s','setmana'],['b','biblioteca'],['a','ajustaments']].forEach(([x,v])=>{const el=document.getElementById('etab-'+x);const active=t===v;el.className='ent-tab'+(active?' active':'');const dark=document.documentElement.dataset.theme==='dark';el.style.background=active?col.color:(dark?`color-mix(in srgb,${col.color} 34%,#1A1A1A)`:col.light);el.style.color=active?contrastText(col.color):(dark?'#FFFFFF':'#17202A');el.style.borderColor=active?col.color:'transparent';});
+  if(t==='biblioteca'){renderBiblioteca('e');refetchBibCfg();}if(t==='ajustaments')renderEntSettings();
 }
 function setCatIdx(i){ST.selCells=[];updateSelToolbar();ST.catIdx=i;const c=getCats()[i];if(c)prefSet('cht_cat',c.name);initCatRow();renderPlanner();}
 function initCatRow(){document.getElementById('cat-row').innerHTML=getCats().map((c,i)=>{const active=i===ST.catIdx;return `<button class="cat-pill${active?'':' cat-soft'}" aria-pressed="${active}" onclick="setCatIdx(${i})" style="--catc:${h(c.color)};${active?`background:${h(c.color)};color:${h(contrastText(c.color))};border-color:${h(c.color)}`:''}">${active?'✓ ':''}${h(c.name)}</button>`;}).join('');}
@@ -2359,13 +2368,13 @@ function renderCargas(){
       tableHTML+='</table></div>';
       block.innerHTML=`<div class="cat-chart-title cat-soft" style="--catc:${h(cat.color)}">${h(cat.name)} — Detall per equip <span style="font-weight:400;font-size:11px;margin-left:6px">Mitjana: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${catIdx}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}${tableHTML}`;
       container.appendChild(block);
-      if(catCnt&&window.Chart)ST.catCharts[catIdx]=new Chart(document.getElementById('chart-'+catIdx),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{color:matchMedia('(prefers-color-scheme: dark)').matches?'#E5E7EB':'#374151',font:{size:10.5,weight:'600'},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,color:matchMedia('(prefers-color-scheme: dark)').matches?'#D1D5DB':'#4B5563',font:{size:10,weight:'600'}},grid:{color:matchMedia('(prefers-color-scheme: dark)').matches?'rgba(255,255,255,.14)':'rgba(0,0,0,.08)'}}}}});
+      if(catCnt&&window.Chart)ST.catCharts[catIdx]=new Chart(document.getElementById('chart-'+catIdx),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{color:document.documentElement.dataset.theme==='dark'?'#E5E7EB':'#374151',font:{size:10.5,weight:'600'},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,color:document.documentElement.dataset.theme==='dark'?'#D1D5DB':'#4B5563',font:{size:10,weight:'600'}},grid:{color:document.documentElement.dataset.theme==='dark'?'rgba(255,255,255,.14)':'rgba(0,0,0,.08)'}}}}});
     } else {
       // Vista global: gràfic per categoria (comportament original)
       (cat.equips||[]).forEach(eq=>{let sum=0,cnt=0,rpeSum=0,rpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);const fb=gF(key);if(s){sum+=(CV[s.carga]||0);cnt++;}if(fb?.rpe){const rv=Number(fb.rpe);if(rv>=1&&rv<=10){rpeSum+=rv;rpeCnt++;}}}const avg=cnt>0?sum/cnt:0;labels.push(eq.n);dataCarga.push(sum);bgColors.push(avg===0?'#e5e7eb':avg<=1.5?'#EAF3DE':avg<=2.5?'#FAEEDA':avg<=3.5?'#FAECE7':'#FCEBEB');dataRpe.push(rpeCnt>0?parseFloat((rpeSum/rpeCnt*4/10).toFixed(2)):null);catSum+=sum;catCnt+=cnt;});
       const avgCat=catCnt>0?Math.round(catSum/catCnt*10)/10:0;const lblCat=avgCat===0?'Sense dades':avgCat<=1.5?'Baixa':avgCat<=2.5?'Mitjana':avgCat<=3.5?'Alta':'Màxima';
       const block=document.createElement('div');block.className='cat-chart-block';block.innerHTML=`<div class="cat-chart-title cat-soft" style="--catc:${h(cat.color)}">${h(cat.name)} <span style="font-weight:400;font-size:11px;margin-left:6px">Mitjana: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${catIdx}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}`;container.appendChild(block);
-      if(catCnt&&window.Chart)ST.catCharts[catIdx]=new Chart(document.getElementById('chart-'+catIdx),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{color:matchMedia('(prefers-color-scheme: dark)').matches?'#E5E7EB':'#374151',font:{size:10.5,weight:'600'},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,color:matchMedia('(prefers-color-scheme: dark)').matches?'#D1D5DB':'#4B5563',font:{size:10,weight:'600'}},grid:{color:matchMedia('(prefers-color-scheme: dark)').matches?'rgba(255,255,255,.14)':'rgba(0,0,0,.08)'}}}}});
+      if(catCnt&&window.Chart)ST.catCharts[catIdx]=new Chart(document.getElementById('chart-'+catIdx),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{color:document.documentElement.dataset.theme==='dark'?'#E5E7EB':'#374151',font:{size:10.5,weight:'600'},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,color:document.documentElement.dataset.theme==='dark'?'#D1D5DB':'#4B5563',font:{size:10,weight:'600'}},grid:{color:document.documentElement.dataset.theme==='dark'?'rgba(255,255,255,.14)':'rgba(0,0,0,.08)'}}}}});
     }
     resumen[cat.id]={cat,sum:catSum,cnt:catCnt};
   });
@@ -2948,8 +2957,8 @@ function entDefaultDay(){
   for(let i=0;i<7;i++){if(gS(sk(c,n,i,ST.entWeekOff)))return i;}return 0;
 }
 function selEntDay(di){ST.entDay=di;renderEntContent();}
-function toggleEntCfg(){['ent-sel-card','fav-row','ent-train-card'].forEach(id=>document.getElementById(id).classList.toggle('hidden'));}
-function hideEntCfg(){['ent-sel-card','fav-row','ent-train-card'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('hidden');});}
+function toggleEntCfg(){['ent-sel-card','ent-train-card'].forEach(id=>document.getElementById(id).classList.toggle('hidden'));}
+function hideEntCfg(){['ent-sel-card','ent-train-card'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('hidden');});}
 const TIPO_COL={'p-hiit':'#EF4444','p-fuerza':'#3B82F6','p-funcional':'#14B8A6','p-carrera':'#22C55E','p-gym':'#A855F7','p-descanso':'#64748B','p-libre':'#F59E0B'};
 const TIPO_ICO={'p-hiit':'⚡','p-fuerza':'🏋️','p-funcional':'🤸','p-carrera':'🏃','p-gym':'💪','p-descanso':'😴','p-libre':'✏️'};
 const CAT_CLS={HIIT:'p-hiit',Fuerza:'p-fuerza',Funcional:'p-funcional',Carrera:'p-carrera',Gym:'p-gym',Libre:'p-libre'};
@@ -2995,7 +3004,7 @@ function renderEntHome(){
       ${ts?`<div class="tc-btns">${hasEx?`<button onclick="event.stopPropagation();openPres('${esc(catName)}','${esc(team)}',${today},0)">▶ Presentació</button>`:''}<button class="${hasEx?'alt':''}" onclick="event.stopPropagation();selEntDay(${today});setTimeout(()=>{const e=document.getElementById('fb-card-${fk(tk)}');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});},150)">⭐ Valorar</button></div>`:''}
     </div>`;
   }
-  el.innerHTML=todayCard+`<div class="eh"><div class="eh-top"><button class="eh-ico" onclick="changeEntWeek(-1)" aria-label="Setmana anterior">‹</button><button class="eh-lbl" onclick="toggleCal('ent-cal')">${wLabel(wo)}${wo===0?' · actual':''} ▾</button><button class="eh-ico" onclick="changeEntWeek(1)" aria-label="Setmana següent">›</button><button class="eh-ico" onclick="toggleEntCfg()" title="Ajustaments" aria-label="Ajustaments">⚙️</button></div><h2>${h(team)}</h2><small>${h(catName)}</small><div class="hstrip">${strip}</div><div class="hd-legend"><span><i class="lg-train"></i>Entrenament</span><span><i class="lg-match"></i>Partit</span><span><i class="lg-today"></i>Avui</span></div></div>
+  el.innerHTML=todayCard+`<div class="eh"><div class="eh-top"><button class="eh-ico" onclick="changeEntWeek(-1)" aria-label="Setmana anterior">‹</button><button class="eh-lbl" onclick="toggleCal('ent-cal')">${wLabel(wo)}${wo===0?' · actual':''} ▾</button><button class="eh-ico" onclick="changeEntWeek(1)" aria-label="Setmana següent">›</button><button class="eh-ico" onclick="setEntTab('ajustaments')" title="Ajustaments" aria-label="Ajustaments">⚙️</button></div><h2>${h(team)}</h2><small>${h(catName)}</small><div class="hstrip">${strip}</div><div class="hd-legend"><span><i class="lg-train"></i>Entrenament</span><span><i class="lg-match"></i>Partit</span><span><i class="lg-today"></i>Avui</span></div></div>
   <div class="card eprog"><div class="ering" style="--p:${pct}"><b>${pct}%</b></div><div><div style="font-weight:800">${done} de ${plan} sessions amb feedback</div><div style="font-size:12px;color:${plan&&done===plan?'#16a34a':'var(--text2)'}">${plan&&done===plan?'Setmana completada! 🔥':plan?'Falten '+(plan-done):'Sense sessions aquesta setmana'}</div></div></div>
   <div class="ecar${plan?'':' ecar-empty'}">${cards}</div>`;
   const sel=el.querySelector('.ecard.sel');const car=el.querySelector('.ecar');if(sel&&car)car.scrollLeft=Math.max(0,sel.offsetLeft-12);
@@ -3058,6 +3067,10 @@ function dismissNotif(){
 }
 
 
+
+function setThemePref(pref){try{localStorage.setItem('cht_theme',pref)}catch(e){}document.documentElement.dataset.themePref=pref;document.documentElement.dataset.theme=pref==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):pref;renderEntSettings();setEntTab(ST.entTab||'setmana');}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(document.documentElement.dataset.themePref==='system')setThemePref('system')});
+function renderEntSettings(){const p=AUTH.profile||{};const team=document.getElementById('set-team');if(team)team.textContent=isAdmin()?('Administrador · veient '+(ST.entEquipo?teamLabel(ST.entEquipo):'cap equip')):teamLabel(p.equipoAsignado);const b=document.getElementById('set-team-btn');if(b)b.classList.toggle('hidden',!isAdmin());const a=document.getElementById('set-account');if(a)a.textContent=(p.nombre||'')+(AUTH.email?' · '+AUTH.email:'');document.querySelectorAll('#theme-seg button').forEach(x=>x.classList.toggle('active',x.dataset.themePref===(document.documentElement.dataset.themePref||'system')));renderPushCard();}
 // ── Avisos push (Web Push VAPID) ──────────────────────────────────────────
 // Solo aviso genérico de valoración pendiente, máximo 1/día (lo impone el
 // Worker). La suscripción se guarda en /pushSubs/<uid>/<deviceId>.
