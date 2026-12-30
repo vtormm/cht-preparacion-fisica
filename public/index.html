@@ -812,6 +812,15 @@ input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline
       </div>
       <div id="admin-users"><p style="font-size:13px;color:var(--text2);line-height:1.5">Carregant…</p></div>
     </div>
+    <div class="card" id="admin-push-card">
+      <div class="cfg-section-title">🔔 Els meus avisos</div>
+      <div style="display:flex;align-items:center;gap:12px;min-height:44px">
+        <div style="flex:1;font-size:14px;line-height:1.45"><b>Avisos quan arribi feedback</b><div style="font-size:12px;color:var(--text2)">Rep una notificació quan un entrenador enviï feedback d'una sessió.</div></div>
+        <input type="checkbox" id="admin-feedback-push" aria-label="Rebre avisos quan arribi feedback" onchange="toggleAdminFeedbackPush(this.checked)" style="width:28px;height:28px;flex:0 0 auto">
+      </div>
+      <div id="admin-push-sub" style="font-size:12px;color:var(--text2);line-height:1.5;margin:6px 0 10px">Cal tenir els avisos activats en aquest mòbil.</div>
+      <button class="auth-btn alt" id="admin-push-btn" onclick="togglePush();setTimeout(renderAdminPushPref,600)">Activar avisos en aquest mòbil</button>
+    </div>
     <div class="card">
       <div class="cfg-section-title">🏟️ Club</div>
       <label class="mlbl">Nom del club</label><input type="text" id="cfg-club-name" placeholder="Ex: Handbol Terrassa">
@@ -1960,7 +1969,7 @@ function setMode(m){
 function setTab(t){
   ST.tab=t;prefSet('cht_tab',t);scrollTopNow();['planificador','cargas','biblioteca','exportar','configuracio'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('hidden',x!==t));
   document.querySelectorAll('.bnav-item').forEach(b=>b.className='bnav-item'+(b.dataset.tab===t?' active':''));
-  if(t==='cargas')setCargaView(cargaView);if(t==='biblioteca'){renderBiblioteca('v');refetchBibCfg();}if(t==='exportar'){renderExpCatSelect();renderExpEquipos();renderActiveExport();}if(t==='configuracio'){renderConfigTab();refetchBibCfg();}
+  if(t==='cargas')setCargaView(cargaView);if(t==='biblioteca'){renderBiblioteca('v');refetchBibCfg();}if(t==='exportar'){renderExpCatSelect();renderExpEquipos();renderActiveExport();}if(t==='configuracio'){renderConfigTab();refetchBibCfg();renderAdminPushPref();}
 }
 function setEntTab(t){
   ST.entTab=t;scrollTopNow();document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');
@@ -2456,12 +2465,12 @@ function renderEntContent(){
   html+='</div>';cont.innerHTML=html;
 }
 
-async function saveFbField(catName,team,di,wo,field,value){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const statusMissing=!prev.status;const data={...prev,[field]:value};if(!data.status)data.status='ok';DB.feedbacks[fk(key)]=data;try{await fbSet('/feedbacks/'+fk(key)+'/'+field,value);if(statusMissing&&field!=='status')await fbSet('/feedbacks/'+fk(key)+'/status','ok');}catch(e){dbg('saveFbField ERR: '+e.message);}}
+async function saveFbField(catName,team,di,wo,field,value){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const statusMissing=!prev.status;const data={...prev,[field]:value};if(!data.status)data.status='ok';DB.feedbacks[fk(key)]=data;try{await fbSet('/feedbacks/'+fk(key)+'/'+field,value);if(statusMissing&&field!=='status')await fbSet('/feedbacks/'+fk(key)+'/status','ok');notifyFeedbackPush(key);}catch(e){dbg('saveFbField ERR: '+e.message);}}
 async function togglePartit(catName,team,di,wo){const key=sk(catName,team,di,wo);const current=gP(key);if(current){delete DB.partits[fk(key)];toast('Partit eliminat');}else{DB.partits[fk(key)]=true;toast('🤾 Partit marcat!');}renderEntContent();if(ST.mode==='victor')renderPlanner();try{if(current)await fbDel('/partits/'+fk(key));else await fbSet('/partits/'+fk(key),true);}catch(e){dbg('togglePartit ERR: '+e.message);}}
-async function setFb(catName,team,di,wo,status){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const data={...prev,status};DB.feedbacks[fk(key)]=data;renderEntContent();await fbSet('/feedbacks/'+fk(key)+'/status',status);toast(savedSyncText('Feedback'));}
+async function setFb(catName,team,di,wo,status){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const data={...prev,status};DB.feedbacks[fk(key)]=data;renderEntContent();await fbSet('/feedbacks/'+fk(key)+'/status',status);notifyFeedbackPush(key);toast(savedSyncText('Feedback'));}
 async function saveFbNote(catName,team,di,wo,silent){const key=sk(catName,team,di,wo);const el=document.getElementById('fbn-'+fk(key));const val=el?el.value:ST.drafts[fk(key)];if(val===undefined)return;  const prev=gF(key)||{};
   if(!val.trim()&&!prev.status){delete ST.drafts[fk(key)];if(!silent)toast('⚠️ Escriu una nota o tria Feta / Parcial / No feta');return;}
-  const data={...prev,note:val};if(!data.status&&val.trim())data.status='ok';DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];await fbSet('/feedbacks/'+fk(key)+'/note',val);if(data.status&&!prev.status)await fbSet('/feedbacks/'+fk(key)+'/status',data.status);if(!silent)toast(savedSyncText('Nota',true));}
+  const data={...prev,note:val};if(!data.status&&val.trim())data.status='ok';DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];await fbSet('/feedbacks/'+fk(key)+'/note',val);if(data.status&&!prev.status)await fbSet('/feedbacks/'+fk(key)+'/status',data.status);notifyFeedbackPush(key);if(!silent)toast(savedSyncText('Nota',true));}
 
 // ── Mode Presentació ────────────────────────────────────────────────
 let PRES={exs:[],idx:0,session:null,timer:null,timerSec:0,timerTotal:0,timerRunning:false,phase:'work',wakeLock:null,started:false};
@@ -3095,6 +3104,34 @@ async function togglePush(){
   }catch(e){toast('❌ No s\u2019han pogut canviar els avisos. Torna-ho a provar.');}
   renderPushCard();
 }
+async function notifyFeedbackPush(key){
+  try{
+    if(!AUTH.uid||!isApproved())return;
+    await ensureFreshToken();
+    if(!AUTH.idToken)return;
+    await fetch('/api/feedback-push',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+AUTH.idToken},body:JSON.stringify({key:fk(key)})});
+  }catch(e){}
+}
+async function renderAdminPushPref(){
+  const card=document.getElementById('admin-push-card');if(!card)return;
+  if(!isAdmin()){card.classList.add('hidden');return;}
+  card.classList.remove('hidden');
+  const box=document.getElementById('admin-feedback-push'),sub=document.getElementById('admin-push-sub'),btn=document.getElementById('admin-push-btn');
+  try{box.checked=!!(await fbGet('/pushLog/adminFeedback/'+AUTH.uid));}catch(e){}
+  const subsc=await pushCurrentSub().catch(()=>null);
+  if(subsc){sub.textContent='Avisos activats en aquest mòbil ✅';btn.textContent='Desactivar avisos en aquest mòbil';}
+  else{sub.textContent=pushIsIOS()&&!pushStandalone()?'A l\u2019iPhone obre l\u2019app des de la icona de la pantalla d\u2019inici per activar-los.':'Activa els avisos en aquest mòbil perquè t\u2019arribin.';btn.textContent='Activar avisos en aquest mòbil';}
+}
+async function toggleAdminFeedbackPush(on){
+  if(!isAdmin())return;
+  try{
+    await fbDirectSet('/pushLog/adminFeedback/'+AUTH.uid,!!on);
+    if(on){const subsc=await pushCurrentSub().catch(()=>null);if(!subsc)await pushSubscribe();}
+    toast(on?'🔔 T\u2019avisarem quan arribi feedback':'Avisos de feedback desactivats');
+  }catch(e){toast('❌ No s\u2019ha pogut desar. Revisa la connexió.');}
+  renderAdminPushPref();
+}
+
 async function pushResync(){
   // Si el permiso sigue concedido, re-guardar la suscripción (cambio de móvil, caducidad).
   try{

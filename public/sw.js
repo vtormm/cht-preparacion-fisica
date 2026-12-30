@@ -1,4 +1,4 @@
-const V='cht-v16';
+const V='cht-v17';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['/','/manifest.json','/icon-192.png'])).catch(()=>{}));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
@@ -12,7 +12,7 @@ self.addEventListener('fetch',e=>{
 self.addEventListener('push',e=>{
   let data={title:'CHT — Preparació Física',body:'Tens una valoració pendent a l\u2019app del CHT.',url:'/'};
   try{if(e.data){const j=e.data.json();data={...data,...j};}}catch(_){try{data.body=e.data.text()||data.body;}catch(__){}}
-  e.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'/icon-192.png',badge:'/icon-192.png',tag:'cht-valoracio-pendent',data:{url:data.url||'/'}}));
+  e.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'/icon-192.png',badge:'/icon-192.png',tag:data.tag||'cht-valoracio-pendent',data:{url:data.url||'/'}}));
 });
 self.addEventListener('notificationclick',e=>{
   e.notification.close();

@@ -43,3 +43,10 @@ assert.deepEqual([madridNow(new Date('2026-12-30T20:30:00Z')).hour,madridNow(new
 assert.deepEqual([madridNow(new Date('2027-07-01T19:30:00Z')).hour,madridNow(new Date('2027-07-01T19:30:00Z')).minute],[21,30]);
 console.log('cron 21:30 Madrid: OK');
 console.log('TODAS LAS PRUEBAS PUSH OK');
+import { verifyFirebaseUser, feedbackPushPayload, handleFeedbackPush } from '../worker.js';
+assert.equal(await verifyFirebaseUser(new Request('https://x.test/',{headers:{Authorization:'Bearer tok'}}), async()=>({ok:true,json:async()=>({users:[{localId:'uid1'}]})})),'uid1');
+assert.equal(await verifyFirebaseUser(new Request('https://x.test/')),null);
+assert.match(feedbackPushPayload('Infantil Masc Vermell','HIIT 1'),/Nou feedback/);
+const noauth=await handleFeedbackPush(new Request('https://x.test/api/feedback-push',{method:'POST',body:'{}'}),{...env,FIREBASE_SERVICE_ACCOUNT_JSON:'{}'});
+assert.equal(noauth.status,401);
+console.log('feedback admin auth/payload: OK');
