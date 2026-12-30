@@ -926,7 +926,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
       </div>
           <div class="set-row"><div><b>Compte</b><small id="set-account">—</small></div><button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>
-        </div><div class="set-version">CHT Preparació Física · Versió 20</div>
+        </div><div class="set-version">CHT Preparació Física · Versió 21</div>
       </div>
     </div>
   </div>
@@ -1420,8 +1420,9 @@ function renderAuthZone(){
     zone.innerHTML=`<div class="auth-banner wait"><div class="auth-banner-txt"><b>El compte no ha estat aprovat</b><small>Parla amb en Víctor si creus que és un error.</small></div><button class="auth-btn alt" onclick="authLogout()">Sortir</button></div>`;
     return;
   }
+  if(ST.mode!=='victor'){zone.innerHTML='';syncEntLogout();return;}
   const sub=isAdmin()?'Administrador':teamLabel(p.equipoAsignado);
-  const showBtns=ST.mode==='victor';
+  const showBtns=true;
   zone.innerHTML=`<div class="auth-banner ok compact"><div class="auth-banner-txt" title="${h(p.nombre||AUTH.email||'')} · ${h(sub)}"><b class="auth-name">👋 ${h(p.nombre||AUTH.email||'')}</b><span class="auth-compact-sub">${h(sub)}</span></div>${showBtns&&isAdmin()?`<button class="auth-btn alt compact-btn" onclick="setMode('victor');setTab('configuracio')">Comptes</button>`:''}${showBtns?`<button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button>`:''}</div>`;
   syncEntLogout();
 }
