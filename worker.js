@@ -191,7 +191,7 @@ export default {
         if (!sub || !sub.endpoint || !sub.keys) continue; subs++;
         try { const r = await sendPush(sub, env, fetch, JSON.stringify({ title: 'CHT — Prova', body: 'Notificació de prova, Víctor. Ja funciona ✅', url: '/', tag: 'cht-test' })); statuses.push(r.status); if (r.ok || r.status === 201) sent++; } catch (e) { statuses.push('err'); }
       }
-      return Response.json({ sent, subs, targets: targets.length, statuses });
+      return Response.json({ sent, subs, targets: targets.length, statuses, users: Object.values(users||{}).map(u=>({rol:u&&u.rol,estado:u&&u.estado,equipo:u&&u.equipoAsignado})), subUids:Object.keys(pushSubs||{}).length, subCounts:Object.values(pushSubs||{}).map(d=>Object.keys(d||{}).length) });
     }
     if (url.pathname === '/api/feedback-push' && request.method === 'POST') return handleFeedbackPush(request, env);
 
