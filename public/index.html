@@ -1049,7 +1049,7 @@ const FIREBASE_API_KEY='AIzaSyDNbhRJ5aqKfFzAZ-dlN12sqGWwMbEcl-0';
 // AUTH.locked és l'interruptor de tancament (/config/authLock):
 //  · false (convivència): sense sessió l'app funciona com fins ara i convida a registrar-se.
 //  · true (tancament): sense compte aprovat no es carreguen ni es mostren dades.
-const VAPID_PUBLIC_KEY='__VAPID_PUBLIC_KEY__';
+const VAPID_PUBLIC_KEY='BOC0ufrAwygj4Nlm3NXly1qiG1pDVQHRkpt__QBCpMXGoSXEywbzHPgrGHcUYt11aVSt8bDt3FfUdLRj90kQtaI';
 const AUTH_KEY='cht_auth';const LOCK_KEY='cht_auth_lock';
 let AUTH={uid:null,email:null,idToken:null,refreshToken:null,expiresAt:0,profile:null,needsProfile:false,locked:false,lockKnown:false};
 try{AUTH.locked=localStorage.getItem(LOCK_KEY)==='1';AUTH.lockKnown=localStorage.getItem(LOCK_KEY)!==null;}catch(e){}
