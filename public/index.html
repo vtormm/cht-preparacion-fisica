@@ -926,7 +926,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
       </div>
           <div class="set-row"><div><b>Compte</b><small id="set-account">—</small></div><button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>
-        </div><div class="set-version">CHT Preparació Física · Versió 22</div>
+        </div><div class="set-version">CHT Preparació Física · Versió 23</div>
       </div>
     </div>
   </div>
@@ -1238,6 +1238,16 @@ function isAdmin(){return !!(AUTH.uid&&AUTH.profile&&AUTH.profile.estado==='apro
 function isApproved(){return !!(AUTH.uid&&AUTH.profile&&AUTH.profile.estado==='aprobado'&&(AUTH.profile.rol==='entrenador'||AUTH.profile.rol==='admin'));}
 function isApprovedCoach(){return isApproved()&&!isAdmin();}
 function canAccessData(){return !AUTH.locked||isApproved();}
+function syncRoleUI(){
+  const coach=isApprovedCoach(),loggedCoach=!!AUTH.uid&&!isAdmin();
+  const bv=document.getElementById('mbtn-victor'),be=document.getElementById('mbtn-ent'),mt=document.getElementById('mode-toggle');
+  if(bv)bv.classList.toggle('hidden',loggedCoach);
+  if(be){be.classList.toggle('active',ST.mode!=='victor');be.innerHTML=coach?'👥 Entrenador ✓':'<span class="mode-ico">👥</span>Entrenador';}
+  if(mt)mt.classList.toggle('coach-only',coach);
+  if(loggedCoach){ST.pinVerified=false;try{sessionStorage.removeItem('cht_pin');}catch(e){}const pm=document.getElementById('pin-modal');if(pm)pm.classList.add('hidden');if(ST.mode==='victor'){ST.mode='entrenador';prefSet('cht_mode','entrenador');}}
+  const sel=document.getElementById('ent-sel-card');if(sel&&coach)sel.classList.add('hidden');
+  const fav=document.getElementById('fav-row');if(fav)fav.classList.toggle('hidden',coach);
+}
 let _configLoaded=false;
 function _teamNorm(x){const alias={cadete:'cadet',cadet:'cadet',cad:'cadet',infantil:'infantil',inf:'infantil',juvenil:'juvenil',juv:'juvenil',senior:'senior',sr:'senior',masculino:'masc',masculi:'masc',masc:'masc',femenino:'fem',femeni:'fem',fem:'fem',vermell:'vermell',rojo:'vermell',blau:'blau',azul:'blau',negre:'negre',negro:'negre'};return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).map(w=>alias[w]||w).join(' ');}
 function canonicalTeamValue(v){if(!v)return '';const opts=allTeamOptions();const exact=opts.find(o=>o.value===v);if(exact)return exact.value;const parts=String(v).split('|');const catN=_teamNorm(parts[0]),teamN=_teamNorm(parts.slice(1).join('|'));let hits=opts.filter(o=>{const q=o.value.split('|');return _teamNorm(q[0])===catN&&_teamNorm(q.slice(1).join('|'))===teamN;});if(hits.length===1)return hits[0].value;hits=opts.filter(o=>_teamNorm(o.value.split('|').slice(1).join('|'))===teamN);return hits.length===1?hits[0].value:'';}
@@ -1400,7 +1410,7 @@ function handleLockChange(){
 }
 // ── Interfície de compte ────────────────────────────────────────────────────
 function renderAuthZone(){
-  const zone=document.getElementById('auth-zone');if(!zone)return;syncEntLogout();
+  const zone=document.getElementById('auth-zone');if(!zone)return;syncRoleUI();syncEntLogout();
   if(AUTH.locked&&!isApproved()){zone.innerHTML='';return;}
   if(!AUTH.uid){
     zone.innerHTML=`<div class="auth-banner"><div class="auth-banner-txt"><b>🔐 Nova entrada amb compte</b><small>Registra't ara amb el teu correu: quan activem el tancament, només hi podrà entrar qui tingui el compte aprovat. Mentrestant, l'app funciona com sempre.</small></div><button class="auth-btn" onclick="openAuth('register')">Registrar-me</button><button class="auth-btn alt" onclick="openAuth('login')">Ja tinc compte</button></div>`;
@@ -1437,7 +1447,7 @@ function applyAccessGate(){
     const fab=document.getElementById('wa-fab');if(fab)fab.classList.add('hidden');
     renderGate();return;
   }
-  gate.classList.add('hidden');gate.innerHTML='';if(mt)mt.classList.remove('hidden');
+  gate.classList.add('hidden');gate.innerHTML='';if(mt)mt.classList.remove('hidden');syncRoleUI();
   if(ST.mode==='victor'&&(isAdmin()||(!AUTH.locked&&ST.pinVerified))){if(vv)vv.classList.remove('hidden');if(ve)ve.classList.add('hidden');}
   else{ST.mode='entrenador';if(vv)vv.classList.add('hidden');if(ve)ve.classList.remove('hidden');
     const b1=document.getElementById('mbtn-victor'),b2=document.getElementById('mbtn-ent');if(b1)b1.classList.remove('active');if(b2)b2.classList.add('active');}
@@ -1986,6 +1996,7 @@ function activateVictor(){
 function setMode(m){
   if(m==='victor'){
     if(isAdmin()){activateVictor();return;}
+    if(AUTH.uid){toast('🔐 El Mode Víctor és només per al compte administrador');return;}
     if(AUTH.locked){toast('🔐 El Mode Víctor és només per al compte administrador');if(!AUTH.uid)openAuth('login');return;}
     if(ST.pinVerified||sessionStorage.getItem('cht_pin')==='1'){ST.pinVerified=true;activateVictor();return;}
     document.getElementById('pin-modal').classList.remove('hidden');setTimeout(()=>document.getElementById('pin-input').focus(),80);return;
@@ -2399,7 +2410,7 @@ function renderCargas(){
   document.getElementById('carga-resumen').innerHTML=Object.values(resumen).map(({cat,sum,cnt})=>{const avg=cnt>0?Math.round(sum/cnt*10)/10:0;const lbl=avg===0?'Sense dades':avg<=1.5?'Baixa':avg<=2.5?'Mitjana':avg<=3.5?'Alta':'Màxima';return `<div class="cat-resumen-card" style="--catc:${h(cat.color)}"><div style="font-size:11px;font-weight:800;margin-bottom:3px">${h(cat.name)} · ${cnt} ${cnt===1?'sessió':'sessions'}</div><div style="font-size:20px;font-weight:800">${lbl}</div></div>`;}).join('');
 }
 
-function renderEntSelector(){
+function renderEntSelector(){syncRoleUI();
   const allowed=allowedTeamOptions().map(o=>o.value);
   document.getElementById('ent-selector').innerHTML=getCats().flatMap(cat=>(cat.equips||[]).filter(eq=>allowed.includes(cat.name+'|'+eq.n)).map(eq=>{const id=cat.name+'|'+eq.n;const active=ST.entEquipo===id;const eqColor=getEqColor(cat,eq);const eqLight=getEqLight(cat,eq);return `<button class="eq-btn${active?' active':''}" aria-pressed="${active}" style="--eqc:${h(eqColor)};--eqbg:${h(eqLight)};${active?`background:${h(eqColor)};border-color:${h(eqColor)};color:${contrastText(eqColor)}`:''}" onclick="selEntEquipo('${esc(cat.name)}','${esc(eq.n)}')">${active?'✓ ':''}${h(eq.n)}</button>`;})).join('');
 }
@@ -2975,7 +2986,7 @@ function entDefaultDay(){
   for(let i=0;i<7;i++){if(gS(sk(c,n,i,ST.entWeekOff)))return i;}return 0;
 }
 function selEntDay(di){ST.entDay=di;renderEntContent();}
-function toggleEntCfg(){['ent-sel-card','ent-train-card'].forEach(id=>document.getElementById(id).classList.toggle('hidden'));}
+function toggleEntCfg(){if(isApprovedCoach()){document.getElementById('ent-sel-card').classList.add('hidden');document.getElementById('ent-train-card').classList.toggle('hidden');return;}['ent-sel-card','ent-train-card'].forEach(id=>document.getElementById(id).classList.toggle('hidden'));}
 function hideEntCfg(){['ent-sel-card','ent-train-card'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('hidden');});}
 const TIPO_COL={'p-hiit':'#EF4444','p-fuerza':'#3B82F6','p-funcional':'#14B8A6','p-carrera':'#22C55E','p-gym':'#A855F7','p-descanso':'#64748B','p-libre':'#F59E0B'};
 const TIPO_ICO={'p-hiit':'⚡','p-fuerza':'🏋️','p-funcional':'🤸','p-carrera':'🏃','p-gym':'💪','p-descanso':'😴','p-libre':'✏️'};
