@@ -74,6 +74,8 @@ export function madridNow(date = new Date()) {
   const get = t => parts.find(p => p.type === t).value;
   return { date: `${get('year')}-${get('month')}-${get('day')}`, hour: +get('hour'), minute: +get('minute') };
 }
+export function teamNorm(x){const alias={cadete:'cadet',cadet:'cadet',cad:'cadet',infantil:'infantil',inf:'infantil',juvenil:'juvenil',juv:'juvenil',senior:'senior',sr:'senior',masculino:'masc',masculi:'masc',masc:'masc',femenino:'fem',femeni:'fem',fem:'fem',vermell:'vermell',rojo:'vermell',blau:'blau',azul:'blau',negre:'negre',negro:'negre'};return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9|]+/g,' ').split('|').map(part=>part.trim().split(' ').filter(Boolean).map(w=>alias[w]||w).join(' ')).join('|');}
+export function sameTeam(a,b){return !!a&&!!b&&teamNorm(a)===teamNorm(b);}
 export function hasPending(team, sessions, feedbacks, partits, todayStr) {
   const today = Date.parse(todayStr + 'T00:00:00Z');
   for (const [fk, s] of Object.entries(sessions || {})) {
@@ -81,7 +83,7 @@ export function hasPending(team, sessions, feedbacks, partits, todayStr) {
     let key; try { key = decodeKey(fk); } catch (e) { continue; }
     const parts = key.split('|'); if (parts.length !== 4) continue;
     const [cat, eq, di, week] = parts;
-    if (cat + '|' + eq !== team) continue;
+    if (!sameTeam(cat + '|' + eq, team)) continue;
     const dayMs = Date.parse(week + 'T00:00:00Z') + (+di) * 86400000;
     if (isNaN(dayMs) || dayMs > today || today - dayMs > 14 * 86400000) continue;
     if (partits && partits[fk]) continue;
@@ -151,7 +153,7 @@ export async function handleFeedbackPush(request, env, fetchFn = fetch) {
     fbReq(env, '/users'), fbReq(env, '/pushSubs'), fbReq(env, '/pushLog'),
   ]);
   if (!sender || sender.estado !== 'aprobado') return Response.json({ error: 'no-aprobado' }, { status: 403 });
-  if (sender.rol !== 'admin' && sender.equipoAsignado !== team) return Response.json({ error: 'equipo' }, { status: 403 });
+  if (sender.rol !== 'admin' && !sameTeam(sender.equipoAsignado, team)) return Response.json({ error: 'equipo' }, { status: 403 });
   if (!session || !feedback || !feedback.status) return Response.json({ sent: 0, reason: 'sin-feedback' });
   const last = pushLog && pushLog.feedback && pushLog.feedback[key] && pushLog.feedback[key].at;
   if (last && Date.now() - last < 6 * 3600 * 1000) return Response.json({ sent: 0, reason: 'duplicado' });
