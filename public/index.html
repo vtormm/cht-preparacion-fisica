@@ -410,7 +410,7 @@ input[type=email]:focus,input[type=password]:focus{border-color:var(--brand);out
 
 /* Tanda pulido 2026-12-22: mismo diseño, arreglar pisados/cortes/contraste */
 :root{--text3:#4B5563}
-html[data-theme="dark"]{--text3:#C9C9C9}}
+html[data-theme="dark"]{--text3:#C9C9C9}
 /* 1 Toast humano, sobre navegación, nunca bloquea (solo la × recibe toques) */
 .toast{bottom:calc(var(--bot-h) + env(safe-area-inset-bottom) + 14px);left:12px;right:12px;transform:none;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:11px 12px 11px 18px;border-radius:16px;line-height:1.35;pointer-events:none;visibility:hidden}
 .toast.show{visibility:visible}
@@ -516,7 +516,7 @@ input[type=search]{width:100%;font-size:16px;padding:11px 12px;border:1.5px soli
 .ecard.off .etit{color:var(--text2)}
 .ecard.off .eday{color:var(--text2)}
 .ering{background:conic-gradient(#22C55E calc(var(--p)*1%),#C3CAD4 0);border:1px solid #9AA5B3}
-html[data-theme="dark"] .ering{background:conic-gradient(#22C55E calc(var(--p)*1%),#4B5563 0)}}
+html[data-theme="dark"] .ering{background:conic-gradient(#22C55E calc(var(--p)*1%),#4B5563 0)}
 .train-day-btn.active{box-shadow:0 0 0 3px var(--blue-l)}
 .bnav-item.active{box-shadow:inset 0 3px 0 var(--brand)}
 .sec-label{color:var(--text2)}
@@ -583,7 +583,7 @@ html[data-theme="dark"] .ering{background:conic-gradient(#22C55E calc(var(--p)*1
 /* cht-v11 auditoria 24-12: contrast fosc, seleccio, tactil, focus */
 .export-box,.lib-detail,.session-detail,.fb-row,.user-meta{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 html[data-theme="dark"]{--purple:#C4B5FD;--green:#86EFAC;--amber:#FCD34D;--coral:#FCA5A5;--red:#FCA5A5;--pink:#F9A8D4;--blue-d:#F08090}
-.auth-link{color:#F08090}.auth-err,.pin-error{color:#FCA5A5}}
+html[data-theme="dark"] .auth-link{color:#F08090}html[data-theme="dark"] .auth-err,html[data-theme="dark"] .pin-error{color:#FCA5A5}
 .rpe-track{height:44px!important}.rpe-track input[type=range]{height:44px}
 .vis-btn,.lib-edit-btn,.auth-btn.compact-btn,.mode-btn,.add-eq-btn{min-height:44px}
 .refresh-btn{min-width:44px;min-height:44px}
@@ -595,7 +595,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 
 /* cht-v12 detalls 24-12: comptes, xips, filtre, salutacio, KPI */
 #ent-selector .eq-btn:not(.active){background:var(--eqbg);color:#17202A;border-color:var(--eqc);border-style:solid;opacity:1}
-html[data-theme="dark"] #ent-selector .eq-btn:not(.active){background:color-mix(in srgb,var(--eqc) 30%,#1A1A1A);color:#FFFFFF;border-color:var(--eqc)}}
+html[data-theme="dark"] #ent-selector .eq-btn:not(.active){background:color-mix(in srgb,var(--eqc) 30%,#1A1A1A);color:#FFFFFF;border-color:var(--eqc)}
 .auth-banner.ok.compact .auth-banner-txt{display:flex;flex-direction:column;justify-content:center;white-space:normal;overflow:hidden;line-height:1.25}
 .auth-banner.ok.compact .auth-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .auth-banner.ok.compact .auth-compact-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
@@ -618,7 +618,7 @@ input[type=url]:focus,input[type=number]:focus{border-color:var(--brand);outline
 .cat-soft{background:color-mix(in srgb,var(--catc) 14%,var(--surface))!important;color:var(--text)!important;border-color:var(--catc)!important}
 .cat-chart-title.cat-soft{box-shadow:inset 4px 0 0 var(--catc)}
 html[data-theme="dark"] .cat-resumen-card{background:color-mix(in srgb,var(--catc) 14%,var(--surface));color:var(--text);border-radius:8px;padding:12px 14px;box-shadow:inset 4px 0 0 var(--catc)}
-html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#1A1A1A)!important;color:#FFFFFF!important}html[data-theme="dark"] .cat-resumen-card{background:color-mix(in srgb,var(--catc) 34%,#1A1A1A);color:#FFFFFF}}
+html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#1A1A1A)!important;color:#FFFFFF!important}html[data-theme="dark"] .cat-resumen-card{background:color-mix(in srgb,var(--catc) 34%,#1A1A1A);color:#FFFFFF}
 /* cht-v14 revisio real 30-12: contrast, rejilla, editor, seleccio i detall */
 .scroll-hint-wrap::after{display:none!important}
 .cat-pill{border-width:2px}
@@ -642,6 +642,19 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
   .ex-edit-row .ex-del{align-self:flex-end}
 }
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}.set-row:last-child{border-bottom:none}.set-row b{font-size:14px}.set-row small{display:block;color:var(--text2);font-size:12px;line-height:1.45;margin-top:2px}.seg{display:flex;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:3px}.seg button{min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--text2);font-weight:700;cursor:pointer}.seg button.active{background:var(--brand);color:#fff}.set-version{text-align:center;color:var(--text3);font-size:12px;padding:4px 0 12px}
+/* Tanda P1 2026-12-31 */
+.fb-seen-btn{padding:10px 14px;min-height:44px;font-size:12.5px;font-weight:800;border-radius:8px;cursor:pointer;border:1.5px solid var(--amber-b);background:var(--amber-l);color:var(--amber)}
+.fb-seen-btn.seen{border-color:var(--green-b);background:var(--green-l);color:var(--green)}
+.scell-stack{display:flex;flex-direction:column;gap:3px;width:100%}
+.legend-rpe{display:inline-block;width:18px;height:0;border-top:3px solid #7C3AED;border-radius:2px;position:relative;flex:0 0 18px}
+.legend-rpe::after{content:'';position:absolute;left:50%;top:-6px;width:9px;height:9px;border-radius:50%;background:#7C3AED;border:2px solid var(--surface);transform:translateX(-50%)}
+.set-train-days{padding:12px 0;border-bottom:1px solid var(--border)}
+.set-train-days .train-days-row{margin:8px 0 0}
+.fb-confirm-hint{font-size:12px;color:var(--amber);background:var(--amber-l);border:1px solid var(--amber-b);border-radius:8px;padding:8px 10px;margin-bottom:10px;line-height:1.45;font-weight:600}
+.train-days-row{gap:3px}
+.carga-table{min-width:0}
+.carga-table th,.carga-table td{padding-left:2px!important;padding-right:2px!important}
+.session-detail:empty{display:none}
 </style>
 </head>
 <body>
@@ -750,11 +763,11 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
       <!-- Vista selector: Global / per categoria -->
       <div id="carga-view-row" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap"></div>
       <div class="legend-row">
-        <div class="legend-item"><div class="legend-sq" style="background:#BBF7D0;border:2px solid #166534"></div>Baixa</div>
-        <div class="legend-item"><div class="legend-sq" style="background:#FDE68A;border:2px solid #92400E"></div>Mitjana</div>
-        <div class="legend-item"><div class="legend-sq" style="background:#FDBA74;border:2px solid #9A3412"></div>Alta</div>
-        <div class="legend-item"><div class="legend-sq" style="background:#FCA5A5;border:2px solid #991B1B"></div>Màxima</div>
-        <div class="legend-item"><div class="legend-sq" style="background:#86EFAC;border:2px solid #166534"></div>RPE</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#BBF7D0;border:2px solid #166534"></div>B · Baixa</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#FDE68A;border:2px solid #92400E"></div>M · Mitjana</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#FDBA74;border:2px solid #9A3412"></div>A · Alta</div>
+        <div class="legend-item"><div class="legend-sq" style="background:#FCA5A5;border:2px solid #991B1B"></div>MX · Màxima</div>
+        <div class="legend-item"><span class="legend-rpe" aria-hidden="true"></span>RPE mitjà (0–10, eix dret)</div>
       </div>
       <div id="cat-charts"></div>
     </div>
@@ -828,7 +841,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         <input type="checkbox" id="admin-feedback-push" aria-label="Rebre avisos quan arribi feedback" onchange="toggleAdminFeedbackPush(this.checked)" style="width:28px;height:28px;flex:0 0 auto">
       </div>
       <div id="admin-push-sub" style="font-size:12px;color:var(--text2);line-height:1.5;margin:6px 0 10px">Cal tenir els avisos activats en aquest mòbil.</div>
-      <button class="auth-btn alt" id="admin-push-btn" onclick="togglePush();setTimeout(renderAdminPushPref,600)">Activar avisos en aquest mòbil</button>
+      <button class="auth-btn alt" id="admin-push-btn" onclick="toggleAdminPushDevice()">Activar avisos en aquest mòbil</button>
     </div>
     <div class="card">
       <div class="cfg-section-title">🏟️ Club</div>
@@ -881,6 +894,10 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
       <div style="font-size:14px;font-weight:600;margin-bottom:6px">Encara no has triat equip</div>
       <div style="font-size:12px">Tria’l a dalt i veuràs la planificació, podràs deixar feedback i marcar partits</div>
     </div>
+    <div class="ent-tab-row">
+        <button class="ent-tab active" id="etab-s" onclick="setEntTab('setmana')">📅 Setmana</button>
+        <button class="ent-tab" id="etab-b" onclick="setEntTab('biblioteca')">📚 Biblioteca</button><button class="ent-tab" id="etab-a" onclick="setEntTab('ajustaments')">⚙️ Ajustos</button>
+      </div>
     <div id="ent-main" class="hidden">
       <div id="notif-banner" class="notif-banner hidden">
         <span class="notif-banner-icon">🔔</span>
@@ -898,15 +915,12 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         </div>
         <button class="notif-banner-close" onclick="event.stopPropagation();dismissPend()" aria-label="Amagar avís">×</button>
       </div>
-      <div class="ent-tab-row">
-        <button class="ent-tab active" id="etab-s" onclick="setEntTab('setmana')">📅 Setmana</button>
-        <button class="ent-tab" id="etab-b" onclick="setEntTab('biblioteca')">📚 Biblioteca</button><button class="ent-tab" id="etab-a" onclick="setEntTab('ajustaments')">⚙️ Ajustos</button>
-      </div>
       <div id="etab-setmana-content">
         <div style="position:relative"><div id="ent-home"></div><div id="ent-cal" class="cal-dropdown hidden" style="top:56px"></div></div>
         <div class="card hidden" id="ent-train-card" style="padding:10px 14px"><div class="sec-label" style="margin-bottom:6px">Dies d'entrenament del meu equip</div><div class="train-days-row" id="train-days-selector"></div></div>
         <div id="ent-content"></div>
       </div>
+    </div>
       <div id="etab-biblioteca-content" class="hidden">
         <div class="card"><div class="sec-label">Consulta de sessions</div>
         <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
@@ -929,14 +943,14 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
       </div>
           <div class="set-row"><div><b>Tema</b><small>Clar, fosc o com el mòbil.</small></div><div class="seg" id="theme-seg"><button data-theme-pref="light" onclick="setThemePref('light')">Clar</button><button data-theme-pref="dark" onclick="setThemePref('dark')">Fosc</button><button data-theme-pref="system" onclick="setThemePref('system')">Sistema</button></div></div>
           <div class="set-row"><div><b>El meu equip</b><small id="set-team">—</small></div><button class="auth-btn alt compact-btn hidden" id="set-team-btn" onclick="toggleEntCfg()">Canviar equip</button></div>
+          <div class="set-train-days"><b style="font-size:14px">📅 Dies d'entrenament</b><small id="set-train-hint" style="display:block;color:var(--text2);font-size:12px;line-height:1.45;margin-top:2px">Toca els dies que entrena el teu equip. Es desa a l'instant.</small><div class="train-days-row" id="settings-train-days"></div></div>
           <div id="fav-row" style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
         <button class="fav-btn" id="fav-toggle-btn" onclick="toggleFavEquip()">☆ Marcar com a favorit</button>
         <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
       </div>
           <div class="set-row"><div><b>Compte</b><small id="set-account">—</small></div><button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>
-        </div><div class="set-version">CHT Preparació Física · Versió 24</div>
+        </div><div class="set-version">CHT Preparació Física · Versió 25</div>
       </div>
-    </div>
   </div>
 </div>
 
@@ -996,7 +1010,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
     <div class="modal-title" id="bm-title">Nova sessió</div>
     <div class="bib-grid-2">
       <div><label class="mlbl">Nom</label><input type="text" id="bm-name" placeholder="Ex: HIIT 3"></div>
-      <div><label class="mlbl">Tipus</label><select id="bm-tipo"><option value="HIIT">HIIT</option><option value="Fuerza">Força</option><option value="Funcional">Funcional</option><option value="Carrera">Cursa</option><option value="Gym">Gimnàs</option><option value="Libre">Lliure</option></select></div>
+      <div><label class="mlbl">Tipus</label><select id="bm-tipo" onchange="syncBibHiitBox()"><option value="HIIT">HIIT</option><option value="Fuerza">Força</option><option value="Funcional">Funcional</option><option value="Carrera">Cursa</option><option value="Gym">Gimnàs</option><option value="Libre">Lliure</option></select></div>
     </div>
     <div class="bib-grid-2">
       <div><label class="mlbl">Subtítol</label><input type="text" id="bm-sub" placeholder="Ex: Parelles"></div>
@@ -1168,8 +1182,8 @@ function rpeSliderHTML(id,val,catName,team,di,wo){
     </div>
     <div class="rpe-track" style="margin-bottom:6px">
       <input type="range" min="1" max="10" value="${val}"
-        oninput="updateRpeDisplay('${id}',this.value)" aria-label="Esforç percebut (RPE), de 1 a 10" onpointerup="updateRpeDisplay('${id}',this.value);saveFbField('${esc(catName)}','${esc(team)}',${di},${wo},'rpe',parseInt(this.value))"
-        onchange="saveFbField('${esc(catName)}','${esc(team)}',${di},${wo},'rpe',parseInt(this.value))">
+        oninput="updateRpeDisplay('${id}',this.value)" aria-label="Esforç percebut (RPE), de 1 a 10"
+        onchange="updateRpeDisplay('${id}',this.value);saveFbField('${esc(catName)}','${esc(team)}',${di},${wo},'rpe',parseInt(this.value))">
       <div class="rpe-thumb" id="rpe-thumb-${id}" style="left:${pct}%;border-color:${col}"></div>
     </div>
     <div class="rpe-marks">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<span>${n}</span>`).join('')}</div>
@@ -1234,6 +1248,16 @@ function tipoLabel(x){return TIPO_LBL[x]||x||'';}
 function prefGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function prefSet(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
 function scrollTopNow(){try{window.scrollTo({top:0,behavior:'instant'});}catch(e){window.scrollTo(0,0);}}
+// ── Modales con cambios sin guardar ─────────────────────────────────────
+// Al abrir se guarda una foto del formulario; cerrar (cancel·lar, tocar
+// fora o Escape) con cambios pide confirmación. Guardar/borrar cierra
+// con force=true y no pregunta.
+const _modalSnap={};
+function _formSnapshot(rootId,extra){const root=document.getElementById(rootId);if(!root)return '';const parts=[typeof extra==='function'?extra():(extra||'')];root.querySelectorAll('input,select,textarea').forEach((el,i)=>{parts.push(i+':'+(el.id||el.className||el.type)+':'+(el.type==='checkbox'||el.type==='radio'?String(el.checked):el.value));});return parts.join('\u0001');}
+function markModalClean(rootId,extra){_modalSnap[rootId]={snap:_formSnapshot(rootId,extra),extra};}
+function modalDirty(rootId){const m=_modalSnap[rootId];if(!m)return false;const root=document.getElementById(rootId);if(!root||root.classList.contains('hidden'))return false;return _formSnapshot(rootId,m.extra)!==m.snap;}
+function confirmCloseModal(rootId,force){if(force||!modalDirty(rootId)){delete _modalSnap[rootId];return true;}if(confirm('Tens canvis sense desar. Si tanques ara, es perdran. Tancar igualment?')){delete _modalSnap[rootId];return true;}return false;}
+window.addEventListener('beforeunload',e=>{if(Object.keys(_modalSnap).some(id=>modalDirty(id))){e.preventDefault();e.returnValue='';}});
 
 // ══ Comptes d'entrenador (registre, espera, aprovació) ═════════════════════
 // Fitxa a /users/<uid>: {nombre, correo, equipoSolicitado, estado, equipoAsignado, rol, createdAt, updatedAt}
@@ -1250,7 +1274,7 @@ function syncRoleUI(){
   const coach=isApprovedCoach(),loggedCoach=!!AUTH.uid&&!isAdmin();
   const bv=document.getElementById('mbtn-victor'),be=document.getElementById('mbtn-ent'),mt=document.getElementById('mode-toggle');
   if(bv)bv.classList.toggle('hidden',loggedCoach);
-  if(be){be.classList.toggle('active',ST.mode!=='victor');be.innerHTML=coach?'👥 Entrenador ✓':'<span class="mode-ico">👥</span>Entrenador';}
+  if(be){be.classList.toggle('active',ST.mode!=='victor');be.innerHTML=coach?'👥 Entrenador':'<span class="mode-ico">👥</span>Entrenador';}
   if(mt)mt.classList.toggle('coach-only',coach);
   if(loggedCoach){ST.pinVerified=false;try{sessionStorage.removeItem('cht_pin');}catch(e){}const pm=document.getElementById('pin-modal');if(pm)pm.classList.add('hidden');if(ST.mode==='victor'){ST.mode='entrenador';prefSet('cht_mode','entrenador');}}
   const sel=document.getElementById('ent-sel-card');if(sel&&coach)sel.classList.add('hidden');
@@ -1260,7 +1284,7 @@ let _configLoaded=false;
 function _teamNorm(x){const alias={cadete:'cadet',cadet:'cadet',cad:'cadet',infantil:'infantil',inf:'infantil',juvenil:'juvenil',juv:'juvenil',senior:'senior',sr:'senior',masculino:'masc',masculi:'masc',masc:'masc',femenino:'fem',femeni:'fem',fem:'fem',vermell:'vermell',rojo:'vermell',blau:'blau',azul:'blau',negre:'negre',negro:'negre'};return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(' ').filter(Boolean).map(w=>alias[w]||w).join(' ');}
 function canonicalTeamValue(v){if(!v)return '';const opts=allTeamOptions();const exact=opts.find(o=>o.value===v);if(exact)return exact.value;const parts=String(v).split('|');const catN=_teamNorm(parts[0]),teamN=_teamNorm(parts.slice(1).join('|'));let hits=opts.filter(o=>{const q=o.value.split('|');return _teamNorm(q[0])===catN&&_teamNorm(q.slice(1).join('|'))===teamN;});if(hits.length===1)return hits[0].value;hits=opts.filter(o=>_teamNorm(o.value.split('|').slice(1).join('|'))===teamN);return hits.length===1?hits[0].value:'';}
 function assignedTeam(){if(!isApprovedCoach())return '';const raw=AUTH.profile.equipoAsignado||'';return canonicalTeamValue(raw)||raw;}
-function ensureAssignedTeamEntered(){if(!isApprovedCoach()||!canAccessData())return false;const raw=AUTH.profile.equipoAsignado||'';if(!raw)return false;const a=canonicalTeamValue(raw);if(a){if(ST.entEquipo!==a){const[cat,team]=a.split('|');selEntEquipo(cat,team);}else{const ph=document.getElementById('ent-placeholder');if(ph)ph.classList.add('hidden');}return true;}if(_configLoaded)showAssignedTeamMissing(raw);return false;}
+function ensureAssignedTeamEntered(){if(!isApprovedCoach()||!canAccessData())return false;const raw=AUTH.profile.equipoAsignado||'';if(!raw)return false;const a=canonicalTeamValue(raw);if(a){if(ST.entEquipo!==a){const[cat,team]=a.split('|');selEntEquipo(cat,team);}else setEntTab(ST.entTab||'setmana');return true;}if(_configLoaded)showAssignedTeamMissing(raw);return false;}
 function allTeamOptions(){return getCats().flatMap(cat=>(cat.equips||[]).map(eq=>({value:cat.name+'|'+eq.n,label:cat.name+' — '+eq.n})));}
 function allowedTeamOptions(){if(isApprovedCoach()){const a=assignedTeam();return allTeamOptions().filter(o=>o.value===a);}return allTeamOptions();}
 function teamLabel(v){const c=canonicalTeamValue(v);const o=allTeamOptions().find(x=>x.value===(c||v));return o?o.label:(v||'—');}
@@ -1486,6 +1510,7 @@ function teamSelectHTML(id,selected){
 }
 function openAuth(view){
   const box=document.getElementById('auth-box');const ov=document.getElementById('auth-overlay');if(!box||!ov)return;
+  if(!ov.classList.contains('hidden')&&!confirmCloseModal('auth-overlay'))return;
   const warn=authConfigured()?'':`<div class="lock-box">⚠️ Encara falta configurar l'accés (clau de Firebase). Avisa en Víctor; mentrestant l'app segueix funcionant com sempre.</div>`;
   if(view==='register'){
     box.innerHTML=`<div class="modal-title" id="auth-title">Registrar-me</div><div class="modal-sub">Un cop registrat/da, en Víctor aprovarà el teu compte i t'assignarà l'equip. La sessió queda guardada en aquest dispositiu.</div>${warn}
@@ -1517,19 +1542,19 @@ function openAuth(view){
     <button class="auth-link" onclick="openAuth('recover')">He oblidat la contrasenya</button>
     <button class="auth-link" onclick="openAuth('register')">Encara no tinc compte</button>`;
   }
-  ov.classList.remove('hidden');
+  ov.classList.remove('hidden');markModalClean('auth-overlay');
   const first=box.querySelector('input');if(first)setTimeout(()=>first.focus(),80);
 }
-function closeAuth(){const ov=document.getElementById('auth-overlay');if(ov)ov.classList.add('hidden');}
+function closeAuth(force){if(!confirmCloseModal('auth-overlay',force))return;const ov=document.getElementById('auth-overlay');if(ov)ov.classList.add('hidden');}
 function authFormError(e){const el=document.getElementById('auth-err');const msg=e.userMessage||authErrorMessage(e.code);if(el)el.textContent=msg;const b=document.getElementById('auth-submit');if(b)b.disabled=false;}
 function authFormBusy(){const b=document.getElementById('auth-submit');if(b)b.disabled=true;const el=document.getElementById('auth-err');if(el)el.textContent='';}
 async function submitRegister(){
   const _beforeUid=AUTH.uid;authFormBusy();
   try{
     await authRegister(document.getElementById('auth-nombre').value,document.getElementById('auth-correo').value,document.getElementById('auth-password').value,document.getElementById('auth-equipo').value);
-    closeAuth();await afterAuthChange(true);toast('✅ Registre enviat. En Víctor t\'ha d\'aprovar.');
+    closeAuth(true);await afterAuthChange(true);toast('✅ Registre enviat. En Víctor t\'ha d\'aprovar.');
   }catch(e){
-    if(AUTH.uid&&AUTH.uid!==_beforeUid&&AUTH.needsProfile){closeAuth();renderAuthZone();applyAccessGate();toast('⚠️ Compte creat, però falta completar el registre. Toca «Completar».',6000);return;}
+    if(AUTH.uid&&AUTH.uid!==_beforeUid&&AUTH.needsProfile){closeAuth(true);renderAuthZone();applyAccessGate();toast('⚠️ Compte creat, però falta completar el registre. Toca «Completar».',6000);return;}
     authFormError(e);renderAuthZone();applyAccessGate();
   }
 }
@@ -1537,10 +1562,10 @@ async function submitLogin(){
   const _beforeUid=AUTH.uid;authFormBusy();
   try{
     await authLogin(document.getElementById('auth-correo').value,document.getElementById('auth-password').value);
-    closeAuth();await afterAuthChange(true);if(isAdmin())activateVictor();
+    closeAuth(true);await afterAuthChange(true);if(isAdmin())activateVictor();
     toast(isAdmin()?'👋 Hola, Víctor':isApproved()?'✅ Benvingut/da!':AUTH.needsProfile?'⏳ Et falta completar el registre':'⏳ Compte en espera d\'aprovació');
   }catch(e){
-    if(AUTH.uid&&AUTH.uid!==_beforeUid){closeAuth();renderAuthZone();applyAccessGate();toast('⚠️ Sessió iniciada, però no s\'ha pogut llegir la fitxa. Toca «Comprovar».',6000);return;}
+    if(AUTH.uid&&AUTH.uid!==_beforeUid){closeAuth(true);renderAuthZone();applyAccessGate();toast('⚠️ Sessió iniciada, però no s\'ha pogut llegir la fitxa. Toca «Comprovar».',6000);return;}
     authFormError(e);
   }
 }
@@ -1549,12 +1574,12 @@ async function submitComplete(){
   const nombre=document.getElementById('auth-nombre').value;const equipo=document.getElementById('auth-equipo').value;
   const bad=validateRegister(nombre,AUTH.email||'a@b.cat','123456',equipo);
   if(bad){authFormError({userMessage:bad});return;}
-  try{await createOwnProfile(nombre,equipo);closeAuth();await afterAuthChange(true);toast('✅ Registre enviat. En Víctor t\'ha d\'aprovar.');}
+  try{await createOwnProfile(nombre,equipo);closeAuth(true);await afterAuthChange(true);toast('✅ Registre enviat. En Víctor t\'ha d\'aprovar.');}
   catch(e){authFormError(e);}
 }
 async function submitRecover(){
   authFormBusy();
-  try{await authRecover(document.getElementById('auth-correo').value);closeAuth();toast('📧 Si el correu té compte, rebràs un enllaç per canviar la contrasenya.');}
+  try{await authRecover(document.getElementById('auth-correo').value);closeAuth(true);toast('📧 Si el correu té compte, rebràs un enllaç per canviar la contrasenya.');}
   catch(e){authFormError(e);}
 }
 // ── Administració de comptes (només rol admin) ──────────────────────────────
@@ -1707,13 +1732,17 @@ async function setTrainDays(equipId,days){
   try{await fbSet('/traindays/'+fk(equipId),days);}catch(e){dbg('TRAINDAYS ERR: '+e.message);}
 }
 function renderTrainDaysSelector(){
-  if(!ST.entEquipo)return;const days=getTrainDays(ST.entEquipo);
-  document.getElementById('train-days-selector').innerHTML=DIAS.map((d,i)=>`<button class="train-day-btn${days.includes(i)?' active':''}" aria-pressed="${days.includes(i)}" aria-label="${DIAS_FULL[i]}" onclick="toggleTrainDay(${i},this)">${d}</button>`).join('');
+  const hint=document.getElementById('set-train-hint');
+  const html=ST.entEquipo?DIAS.map((d,i)=>{const on=getTrainDays(ST.entEquipo).includes(i);return `<button class="train-day-btn${on?' active':''}" aria-pressed="${on}" aria-label="${DIAS_FULL[i]}" onclick="toggleTrainDay(${i},this)">${d}</button>`;}).join(''):'';
+  ['train-days-selector','settings-train-days'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=html;});
+  if(hint)hint.textContent=ST.entEquipo?"Toca els dies que entrena el teu equip. Es desa a l'instant.":'Tria primer el teu equip per poder marcar els dies d\'entrenament.';
 }
 async function toggleTrainDay(di,btn){
-  if(!ST.entEquipo)return;const days=[...getTrainDays(ST.entEquipo)];
+  if(!ST.entEquipo){toast('⚠️ Tria primer el teu equip');return;}const days=[...getTrainDays(ST.entEquipo)];
   const idx=days.indexOf(di);if(idx>=0)days.splice(idx,1);else days.push(di);
-  btn.className='train-day-btn'+(days.includes(di)?' active':'');btn.setAttribute('aria-pressed',days.includes(di));await setTrainDays(ST.entEquipo,days);renderEntContent();
+  days.sort((a,b)=>a-b);
+  await setTrainDays(ST.entEquipo,days);renderTrainDaysSelector();renderEntContent();
+  toast('📅 Dies d\'entrenament desats');
 }
 
 function wLabel(o){
@@ -1731,6 +1760,7 @@ function renderAll(){
   applyOutbox();const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('fb-note')){ST.pendingRender=true;return;}
   if(ST.mode==='victor'){renderPlanner();renderFbList();if(ST.tab==='cargas')renderCargas();else if(ST.tab==='exportar')renderActiveExport();else if(ST.tab==='biblioteca')renderBiblioteca('v');}
   else if(ST.entEquipo)renderEntContent();
+  renderTrainDaysSelector();
   if(ST.entTab==='biblioteca')renderBiblioteca('e');
 }
 
@@ -2018,7 +2048,13 @@ function setTab(t){
   if(t==='cargas')setCargaView(cargaView);if(t==='biblioteca'){renderBiblioteca('v');refetchBibCfg();}if(t==='exportar'){renderExpCatSelect();renderExpEquipos();renderActiveExport();}if(t==='configuracio'){renderConfigTab();refetchBibCfg();renderAdminPushPref();}
 }
 function setEntTab(t){
-  ST.entTab=t;scrollTopNow();document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');document.getElementById('etab-ajustaments-content').classList.toggle('hidden',t!=='ajustaments');
+  ST.entTab=t;scrollTopNow();
+  const hasTeam=!!ST.entEquipo;
+  document.getElementById('etab-setmana-content').classList.toggle('hidden',t!=='setmana');
+  document.getElementById('etab-biblioteca-content').classList.toggle('hidden',t!=='biblioteca');
+  document.getElementById('etab-ajustaments-content').classList.toggle('hidden',t!=='ajustaments');
+  const main=document.getElementById('ent-main');if(main)main.classList.toggle('hidden',!(t==='setmana'&&hasTeam));
+  const ph=document.getElementById('ent-placeholder');if(ph)ph.classList.toggle('hidden',!(t==='setmana'&&!hasTeam));
   const col=ST.entCat?getCatByName(ST.entCat)||{color:'#C0152A',light:'#FDEAEA'}:{color:'#C0152A',light:'#FDEAEA'};
   [['s','setmana'],['b','biblioteca'],['a','ajustaments']].forEach(([x,v])=>{const el=document.getElementById('etab-'+x);const active=t===v;el.className='ent-tab'+(active?' active':'');const dark=document.documentElement.dataset.theme==='dark';el.style.background=active?col.color:(dark?`color-mix(in srgb,${col.color} 34%,#1A1A1A)`:col.light);el.style.color=active?contrastText(col.color):(dark?'#FFFFFF':'#17202A');el.style.borderColor=active?col.color:'transparent';});
   if(t==='biblioteca'){renderBiblioteca('e');refetchBibCfg();}if(t==='ajustaments')renderEntSettings();
@@ -2029,8 +2065,8 @@ function currentCat(){return getCats()[ST.catIdx]||getCats()[0];}
 function changeWeek(d){ST.selCells=[];updateSelToolbar();ST.weekOff+=d;updateLabels();renderPlanner();}
 function changeEntWeek(d){ST.entWeekOff+=d;ST.entDay=null;updateEntLabel();ST.expandedDays={};renderEntContent();}
 
-function openCopyWeekModal(){ST.copyTargetOff=ST.weekOff+1;document.getElementById('copy-target-lbl').textContent=wLabel(ST.copyTargetOff);document.getElementById('copy-week-overlay').classList.remove('hidden');}
-function closeCopyWeekModal(){document.getElementById('copy-week-overlay').classList.add('hidden');}
+function openCopyWeekModal(){ST.copyTargetOff=ST.weekOff+1;document.getElementById('copy-target-lbl').textContent=wLabel(ST.copyTargetOff);document.getElementById('copy-week-overlay').classList.remove('hidden');markModalClean('copy-week-overlay',()=>String(ST.copyTargetOff));}
+function closeCopyWeekModal(force){if(!confirmCloseModal('copy-week-overlay',force))return;document.getElementById('copy-week-overlay').classList.add('hidden');}
 function changeCopyTarget(d){ST.copyTargetOff+=d;document.getElementById('copy-target-lbl').textContent=wLabel(ST.copyTargetOff);}
 function confirmOverwriteFeedback(keys){
   const uniq=[...new Set(keys)];const n=uniq.filter(k=>gF(k)).length;
@@ -2046,7 +2082,7 @@ async function doCopyWeek(){
   if(!confirmOverwriteFeedback(ops.map(o=>o.dstKey)))return;
   const promises=[];
   ops.forEach(({dstKey,srcData})=>{DB.sessions[fk(dstKey)]={...srcData};delete DB.feedbacks[fk(dstKey)];promises.push(fbSet('/sessions/'+fk(dstKey),srcData));promises.push(fbDel('/feedbacks/'+fk(dstKey)));});
-  await Promise.allSettled(promises);closeCopyWeekModal();renderPlanner();
+  await Promise.allSettled(promises);closeCopyWeekModal(true);renderPlanner();
   toast(syncPendingCount()>0?`💾 ${ops.length} sessions copiades en aquest dispositiu (pendent de sincronitzar)`:`✅ ${ops.length} sessions copiades i sincronitzades`);
 }
 
@@ -2103,7 +2139,7 @@ function renderExport(){
   let txt=`🤾 *${CFG.club.name.toUpperCase()} — PREPARACIÓ FÍSICA*\n📋 Categoria: *${catName}*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n`;
   (cat.equips||[]).forEach(eq=>{
     if(ST.expEquipos[catName]&&ST.expEquipos[catName][eq.n]===false)return;txt+=`*${eq.n}*\n`;let hasSes=false;
-    DIAS_FULL.forEach((dia,di)=>{const key=sk(catName,eq.n,di,wo);const s=gS(key);const isP=gP(key);const fb=gF(key);if(isP){hasSes=true;txt+=`  ${dia}: 🤾 PARTIT\n`;}else if(s){hasSes=true;txt+=`  ${dia}: ${{baja:'🟢',media:'🟡',alta:'🟠',max:'🔴'}[s.carga]||'⚪'} ${s.tipo||'Sessió'}\n`;if(s.nota)txt+=`    📌 ${s.nota}\n`;if(fb&&fb.status){const st={ok:'✅',parcial:'⚠️',no:'❌'}[fb.status];txt+=`    ${st} Feedback`;if(fb.rpe)txt+=` · RPE: ${fb.rpe}/10`;txt+='\n';if(fb.note)txt+=`    💬 "${fb.note}"\n`;}}});
+    DIAS_FULL.forEach((dia,di)=>{const key=sk(catName,eq.n,di,wo);const s=gS(key);const isP=gP(key);const fb=gF(key);if(isP){hasSes=true;txt+=`  ${dia}: 🤾 PARTIT\n`;}if(s){hasSes=true;txt+=`  ${dia}${isP?' (sessió)':''}: ${{baja:'🟢',media:'🟡',alta:'🟠',max:'🔴'}[s.carga]||'⚪'} ${s.tipo||'Sessió'}\n`;if(s.nota)txt+=`    📌 ${s.nota}\n`;if(fb&&fb.status){const st={ok:'✅',parcial:'⚠️',no:'❌'}[fb.status];txt+=`    ${st} Feedback`;if(fb.rpe)txt+=` · RPE: ${fb.rpe}/10`;txt+='\n';if(fb.note)txt+=`    💬 "${fb.note}"\n`;}}});
     if(!hasSes)txt+=`  Sense sessions programades\n`;txt+='\n';
   });
   txt+=`━━━━━━━━━━━━━━━━━━\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('export-box').textContent=txt;requestAnimationFrame(()=>updateExportHint('export-box'));
@@ -2115,7 +2151,7 @@ function renderPartitsExport(){
 function renderFeedbackExport(){
   const wo=ST.weekOff;let txt=`✅ *COMPLIMENT DE FEEDBACK*\n📅 Setmana: ${wLabel(wo)}\n━━━━━━━━━━━━━━━━━━\n\n`;
   let totalSes=0,totalFb=0,rpeSum=0,rpeCnt=0;
-  getCats().forEach(cat=>{txt+=`*${cat.name}*\n`;(cat.equips||[]).forEach(eq=>{let sessions=0,feedback=0,eqRpeSum=0,eqRpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,wo);const s=gS(key);const fb=gF(key);if(gP(key))continue;if(s){sessions++;if(fb&&fb.status){feedback++;{const rv=Number(fb.rpe);if(rv>=1&&rv<=10){eqRpeSum+=rv;eqRpeCnt++;rpeSum+=rv;rpeCnt++;}}}}}totalSes+=sessions;totalFb+=feedback;const pct=sessions>0?Math.round(feedback/sessions*100):null;const icon=pct===null?'⚪':pct===100?'✅':pct>=50?'⚠️':'❌';txt+=`  ${icon} ${eq.n}: ${pct===null?'Sense sessions':`${feedback}/${sessions} (${pct}%)`}`;if(eqRpeCnt>0)txt+=` · RPE ${(eqRpeSum/eqRpeCnt).toFixed(1)}`;txt+='\n';});txt+='\n';});
+  getCats().forEach(cat=>{txt+=`*${cat.name}*\n`;(cat.equips||[]).forEach(eq=>{let sessions=0,feedback=0,eqRpeSum=0,eqRpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,wo);const s=gS(key);const fb=gF(key);if(s){sessions++;if(fb&&fb.status){feedback++;{const rv=Number(fb.rpe);if(fb.status&&rv>=1&&rv<=10){eqRpeSum+=rv;eqRpeCnt++;rpeSum+=rv;rpeCnt++;}}}}}totalSes+=sessions;totalFb+=feedback;const pct=sessions>0?Math.round(feedback/sessions*100):null;const icon=pct===null?'⚪':pct===100?'✅':pct>=50?'⚠️':'❌';txt+=`  ${icon} ${eq.n}: ${pct===null?'Sense sessions':`${feedback}/${sessions} (${pct}%)`}`;if(eqRpeCnt>0)txt+=` · RPE ${(eqRpeSum/eqRpeCnt).toFixed(1)}`;txt+='\n';});txt+='\n';});
   const pctG=totalSes>0?Math.round(totalFb/totalSes*100):0;txt+=`━━━━━━━━━━━━━━━━━━\n📊 *Global: ${totalFb}/${totalSes} (${pctG}%)*`;if(rpeCnt>0)txt+=` · RPE mitjà ${(rpeSum/rpeCnt).toFixed(1)}`;txt+=`\n_Víctor Martínez Muñoz · Preparador Físic_`;document.getElementById('feedback-box').textContent=txt;requestAnimationFrame(()=>updateExportHint('feedback-box'));
 }
 function updateExportHint(boxId){const b=document.getElementById(boxId);const hint=document.getElementById('hint-'+boxId);if(!b||!hint)return;const more=b.scrollHeight>b.clientHeight+4&&b.scrollTop+b.clientHeight<b.scrollHeight-4;hint.classList.toggle('hidden',!more);b.classList.toggle('has-more',more);}
@@ -2151,18 +2187,18 @@ function openModal(catName,team,di,wo){
   document.getElementById('m-libre-desc').value=ex&&isLibre?(ex.desc||''):'';document.getElementById('m-libre-save-bib').checked=false;
   document.getElementById('m-nota').value=ex?(ex.nota||''):'';ST.carga=ex?ex.carga:null;
   ['baja','media','alta','max'].forEach(v=>document.getElementById('cb-'+v).className='cbtn'+(ST.carga===v?' sel-'+v:''));
-  document.getElementById('m-del').style.display=ex?'flex':'none';document.getElementById('modal-overlay').classList.remove('hidden');
+  document.getElementById('m-del').style.display=ex?'flex':'none';document.getElementById('modal-overlay').classList.remove('hidden');markModalClean('modal-overlay',()=>ST.modalTab+'|'+(ST.carga||''));
 }
-function closeModal(){document.getElementById('modal-overlay').classList.add('hidden');ST.modal=null;ST.carga=null;}
+function closeModal(force){if(!confirmCloseModal('modal-overlay',force))return;document.getElementById('modal-overlay').classList.add('hidden');ST.modal=null;ST.carga=null;}
 function selC(v,btn){ST.carga=v;['baja','media','alta','max'].forEach(x=>document.getElementById('cb-'+x).className='cbtn');btn.className='cbtn sel-'+v;}
 async function doSaveSession(){
   if(!ST.carga){toast('⚠️ Selecciona la càrrega');return;}let data;
   if(ST.modalTab==='libre'){const titol=document.getElementById('m-libre-titol').value.trim();const desc=document.getElementById('m-libre-desc').value.trim();if(!titol){toast('⚠️ Escriu un títol');return;}data={tipo:titol,carga:ST.carga,nota:document.getElementById('m-nota').value||'',esLliure:true,desc};if(document.getElementById('m-libre-save-bib').checked)saveLibreToLibrary(titol,desc);}
   else{const tipo=document.getElementById('m-tipo').value;if(!tipo){toast('⚠️ Selecciona el tipus');return;}data={tipo,carga:ST.carga,nota:document.getElementById('m-nota').value||''};}
   const key=ST.modal.key;const prev=gS(key);if(prev&&gF(key)&&(prev.tipo!==data.tipo||prev.carga!==data.carga)){if(!confirm('⚠️ Aquesta sessió ja té feedback de l\'entrenador i estàs canviant el tipus o la càrrega. El feedback es conservarà. Continuar?'))return;}
-  DB.sessions[fk(key)]=data;closeModal();renderPlanner();await fbSet('/sessions/'+fk(key),data);toast(savedSyncText('Sessió',true));
+  DB.sessions[fk(key)]=data;closeModal(true);renderPlanner();await fbSet('/sessions/'+fk(key),data);toast(savedSyncText('Sessió',true));
 }
-async function doDelSession(){const key=ST.modal.key;if(!confirm(gF(key)?'Aquesta sessió té feedback de l\'entrenador i també s\'esborrarà. Continuar?':'Eliminar la sessió?'))return;delete DB.sessions[fk(key)];delete DB.feedbacks[fk(key)];closeModal();renderPlanner();toast('🗑️ Sessió eliminada');try{await fbDel('/sessions/'+fk(key));await fbDel('/feedbacks/'+fk(key));}catch(e){dbg('DEL ERR: '+e.message);}}
+async function doDelSession(){const key=ST.modal.key;if(!confirm(gF(key)?'Aquesta sessió té feedback de l\'entrenador i també s\'esborrarà. Continuar?':'Eliminar la sessió?'))return;delete DB.sessions[fk(key)];delete DB.feedbacks[fk(key)];closeModal(true);renderPlanner();toast('🗑️ Sessió eliminada');try{await fbDel('/sessions/'+fk(key));await fbDel('/feedbacks/'+fk(key));}catch(e){dbg('DEL ERR: '+e.message);}}
 
 // ── Biblioteca ─────────────────────────────────────────────────────
 let BIBLIOTECA=[
@@ -2199,7 +2235,7 @@ function loadLibreFromDB(bibData){
 async function toggleBibVisibility(id){
   const s=BIBLIOTECA.find(x=>x.id===id);if(!s)return;
   s.hidden=!s.hidden;
-  try{await fbSet('/biblioteca/'+id,s);renderBiblioteca('v');toast(s.hidden?'🙈 Oculta als entrenadors':'👁️ Visible als entrenadors');}
+  try{await fbSet('/biblioteca/'+id,s);renderBiblioteca('v');if(s.hidden&&ST.libSelE===id){ST.libSelE=null;const d=document.getElementById('lib-detail-e');if(d)d.innerHTML='';}if(ST.entEquipo)renderEntContent();toast(s.hidden?'🙈 Oculta als entrenadors':'👁️ Visible als entrenadors');}
   catch(e){dbg('VIS ERR: '+e.message);}
 }
 
@@ -2213,9 +2249,10 @@ function openBibModal(id){
   document.getElementById('bm-hiit-work').value=_hc.work;document.getElementById('bm-hiit-rest').value=_hc.rest;document.getElementById('bm-hiit-series').value=_hc.series;document.getElementById('bm-hiit-srest').value=_hc.sRest;document.getElementById('bm-pdf').value=s?(s.pdf||''):'';document.getElementById('bm-del').style.display=s?'flex':'none';
   const matList=document.getElementById('bm-mat-list');matList.innerHTML='';(s?s.mat:[]).forEach(m=>addMatRow(m));
   const exList=document.getElementById('bm-ex-list');exList.innerHTML='';(s?s.ex:[]).forEach(e=>addExRow(e.n,e.d,e.gif||''));
-  const _ov=document.getElementById('bib-modal-overlay');_ov.classList.remove('hidden');const _bm=_ov.querySelector('.bib-modal');if(_bm)_bm.scrollTop=0;_ov.scrollTop=0;requestAnimationFrame(()=>{if(_bm)_bm.scrollTop=0;});
+  syncBibHiitBox();const _ov=document.getElementById('bib-modal-overlay');_ov.classList.remove('hidden');markModalClean('bib-modal-overlay',()=>String(_bibEditId||''));const _bm=_ov.querySelector('.bib-modal');if(_bm)_bm.scrollTop=0;_ov.scrollTop=0;requestAnimationFrame(()=>{if(_bm)_bm.scrollTop=0;});
 }
-function closeBibModal(){document.getElementById('bib-modal-overlay').classList.add('hidden');_bibEditId=null;}
+function syncBibHiitBox(){const t=document.getElementById('bm-tipo');const box=document.getElementById('bm-hiit-box');if(t&&box)box.classList.toggle('hidden',t.value!=='HIIT');}
+function closeBibModal(force){if(!confirmCloseModal('bib-modal-overlay',force))return;document.getElementById('bib-modal-overlay').classList.add('hidden');_bibEditId=null;}
 function addMatRow(val=''){const row=document.createElement('div');row.className='mat-edit-row';row.innerHTML=`<input type="text" placeholder="Ex: TRX" value="${h(val)}"><button class="mat-del" onclick="this.parentElement.remove()">×</button>`;document.getElementById('bm-mat-list').appendChild(row);}
 function addExRow(n='',d='',gif=''){
   const row=document.createElement('div');row.className='ex-edit-row';row.style.cssText='flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:8px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border)';
@@ -2229,7 +2266,7 @@ async function doSaveBib(){
   const existing=BIBLIOTECA.find(x=>x.id===id);
   const entry={id,name,tipo:document.getElementById('bm-tipo').value,sub:document.getElementById('bm-sub').value.trim(),carga:document.getElementById('bm-carga').value.trim(),desc:document.getElementById('bm-desc').value.trim(),pdf:document.getElementById('bm-pdf').value.trim(),
     hidden:existing?.hidden||false,
-    hiit:{work:Math.min(600,Math.max(5,parseInt(document.getElementById('bm-hiit-work').value)||40)),rest:Math.min(600,Math.max(0,parseInt(document.getElementById('bm-hiit-rest').value)||0)),series:Math.min(20,Math.max(1,parseInt(document.getElementById('bm-hiit-series').value)||3)),sRest:Math.min(600,Math.max(0,parseInt(document.getElementById('bm-hiit-srest').value)||0))},
+    ...(document.getElementById('bm-tipo').value==='HIIT'?{hiit:{work:Math.min(600,Math.max(5,parseInt(document.getElementById('bm-hiit-work').value)||40)),rest:Math.min(600,Math.max(0,parseInt(document.getElementById('bm-hiit-rest').value)||0)),series:Math.min(20,Math.max(1,parseInt(document.getElementById('bm-hiit-series').value)||3)),sRest:Math.min(600,Math.max(0,parseInt(document.getElementById('bm-hiit-srest').value)||0))}}:{}),
     mat:[...document.getElementById('bm-mat-list').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean),
     ex:[...document.getElementById('bm-ex-list').querySelectorAll('.ex-edit-row')].map(row=>{const ins=[...row.querySelectorAll('input[type=text]')];return{n:ins[0]?.value.trim()||'',d:ins[1]?.value.trim()||'',gif:ins[2]?.value.trim()||''};}).filter(e=>e.n)
   };
@@ -2241,14 +2278,14 @@ async function doSaveBib(){
   if(dup){toast('⚠️ Ja hi ha una sessió amb aquest nom a la biblioteca');return;}
   if(existing&&existing.name!==name){const used=Object.values(DB.sessions||{}).filter(x=>x&&x.tipo===existing.name).length;if(used&&!confirm('Canviar el nom deixarà '+used+' sessió(ns) programada(es) sense detall. Continuar?'))return;}
   const idx=BIBLIOTECA.findIndex(x=>x.id===id);if(idx>=0)BIBLIOTECA[idx]=entry;else BIBLIOTECA.push(entry);
-  closeBibModal();renderBiblioteca('v');
+  closeBibModal(true);renderBiblioteca('v');
   await fbSet('/biblioteca/'+id,entry);toast(savedSyncText('Sessió',true));
 }
 async function doDelBib(){
   if(!_bibEditId)return;const id=_bibEditId;const s=BIBLIOTECA.find(x=>x.id===id);
   const used=s?Object.values(DB.sessions||{}).filter(x=>x&&x.tipo===s.name).length:0;
   if(!confirm('Eliminar la sessió «'+(s?s.name:id)+'» de la biblioteca?'+(used?'\n\n⚠️ Hi ha '+used+' sessió(ns) programada(es) amb aquest nom: es conservaran, però perdran el detall (descripció, exercicis, PDF).':'')))return;
-  BIBLIOTECA=BIBLIOTECA.filter(x=>x.id!==id);closeBibModal();renderBiblioteca('v');toast('🗑️ Sessió eliminada');
+  BIBLIOTECA=BIBLIOTECA.filter(x=>x.id!==id);closeBibModal(true);renderBiblioteca('v');toast('🗑️ Sessió eliminada');
   // Tomba persistent: sense això, les sessions predeterminades del codi reapareixien en recarregar.
   try{await fbSet('/biblioteca/'+id,{id,deleted:true,deletedAt:new Date().toISOString()});}catch(e){dbg('BIB DEL ERR: '+e.message);}
 }
@@ -2274,16 +2311,17 @@ function renderBiblioteca(t){
     const visBtn=t==='v'?`<button class="vis-btn ${s.hidden?'hidden-s':'visible'}" onclick="event.stopPropagation();toggleBibVisibility('${esc(s.id)}')">${s.hidden?'🙈 Oculta':'👁️ Visible'}</button>`:'';
     const editBtn=t==='v'?`<button class="lib-edit-btn" onclick="event.stopPropagation();openBibModal('${esc(s.id)}')">✏️ Edita</button>`:'';
     const mat=(s.mat||[]).length?(s.mat||[]).join(', '):'Sense material';
-    const dur=s.hiit?`${s.hiit.series}×${s.hiit.work}″/${s.hiit.rest}″`:(String(s.desc||'').match(/\d+(?:\s*[-–]\s*\d+)?\s*min(?:uts)?/i)||[])[0]||'';
+    const dur=s.tipo==='HIIT'&&s.hiit?`${s.hiit.series}×${s.hiit.work}″/${s.hiit.rest}″`:(String(s.desc||'').match(/\d+(?:\s*[-–]\s*\d+)?\s*min(?:uts)?/i)||[])[0]||'';
     const meta=[(s.ex||[]).length?`🏃 ${s.ex.length} exercicis`:'',dur?`⏱ ${dur}`:'',`📦 ${mat}`].filter(Boolean).map(x=>`<span>${h(x)}</span>`).join('');
     return `<div class="lib-card${sel===s.id?' sel':''}${s.hidden?' hidden-card':''}" style="--tc:${h(tc)};--tb:${h(tb)}" onclick="selLib('${esc(s.id)}','${t}')"><div class="lib-top"><span class="lib-type">${sel===s.id?'✓ ':''}${h(tipoLabel(s.tipo))}</span>${s.sub?`<span class="lib-chip">${h(s.sub)}</span>`:''}${s.carga?`<span class="lib-chip">Càrrega ${h(s.carga)}</span>`:''}${pdfUrl(s.pdf)?'<span class="lib-pdf">📄 PDF</span>':''}</div><div class="lib-name">${h(s.name)}</div>${s.desc?`<div class="lib-desc">${h(s.desc)}</div>`:''}<div class="lib-meta">${meta}</div>${t==='v'?`<div class="lib-actions">${visBtn}${editBtn}</div>`:''}</div>`;
   }).join('');
   if(sel)renderLibDetail(sel,t);
 }
-function selLib(id,t){if(t==='v')ST.libSelV=id;else ST.libSelE=id;renderBiblioteca(t);scrollLibDetail(t);}
+function selLib(id,t){const s=BIBLIOTECA.find(x=>x.id===id);if(t==='e'&&s&&s.hidden){ST.libSelE=null;renderBiblioteca('e');return;}if(t==='v')ST.libSelV=id;else ST.libSelE=id;renderBiblioteca(t);scrollLibDetail(t);}
 function closeLibDetail(t){if(t==='v')ST.libSelV=null;else ST.libSelE=null;const el=document.getElementById('lib-detail-'+t);if(el)el.innerHTML='';renderBiblioteca(t);}
 function renderLibDetail(id,t){
-  const s=BIBLIOTECA.find(x=>x.id===id);const _el=document.getElementById(t==='v'?'lib-detail-v':'lib-detail-e');if(!s){if(_el)_el.innerHTML='';return;}const tc=T_COL[s.tipo]||'#888';const tb=T_BG[s.tipo]||'#eee';
+  const s=BIBLIOTECA.find(x=>x.id===id);
+  if(t==='e'&&s&&s.hidden){const _e=document.getElementById('lib-detail-e');if(_e)_e.innerHTML='';if(ST.libSelE===id)ST.libSelE=null;return;}const _el=document.getElementById(t==='v'?'lib-detail-v':'lib-detail-e');if(!s){if(_el)_el.innerHTML='';return;}const tc=T_COL[s.tipo]||'#888';const tb=T_BG[s.tipo]||'#eee';
   const el=document.getElementById(t==='v'?'lib-detail-v':'lib-detail-e');if(!el)return;
   const pdfBtn=pdfUrl(s.pdf)?`<a href="${pdfUrl(s.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`:'';
   const presBtn=(s.ex||[]).length?`<button onclick="openPresFromLib('${esc(s.id)}')" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#DC2626;border:none;border-radius:8px;padding:10px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer">▶ Presentació</button>`:'';
@@ -2307,13 +2345,15 @@ function renderPlanner(){
       const dragAttrs=s&&!ST.selMode&&!ST.pasteMode?`draggable="true" ondragstart="onDragStart(event,'${esc(cat.name)}','${esc(eq.n)}',${di},${wo})" ondragend="onDragEnd()"` :'';
       const dropAttrs=!ST.selMode&&!ST.pasteMode?`ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event,'${esc(cat.name)}','${esc(eq.n)}',${di},${wo})"` :'';
       html+=`<div class="scell${isWE?' we-cell':''}${isSel?' selected':''}" style="${cellStyle}" ${dropAttrs} onclick="openModal('${esc(cat.name)}','${esc(eq.n)}',${di},${wo})">`;
-      if(isP)html+=`<div class="spill p-partido">🤾 Partit</div>`;
-      else if(s){
+      if(isP&&s)html+='<div class="scell-stack"><div class="spill p-partido">🤾 Partit</div>';
+      if(isP&&!s)html+=`<div class="spill p-partido">🤾 Partit</div>`;
+      if(s){
         const sd=fb?{ok:'✓',parcial:'~',no:'✗'}[fb.status]||'':'';const cls=sesCls(s);const short=s.tipo;
-        const rpeStr=fb?.rpe?` R:${fb.rpe}`:'';const rpeCol=fb?.rpe?rpeColor(fb.rpe):'';
-        html+=`<div class="spill ${cls}" ${dragAttrs}>${h(short)}${sd?' '+sd:''}${fb?.rpe?`<span style="color:${h(rpeCol)};font-weight:900"> ${h(fb.rpe)}</span>`:''}
+        const rpeCol=fb?.status&&fb?.rpe?rpeColor(fb.rpe):'';
+        html+=`<div class="spill ${cls}" ${dragAttrs}>${h(short)}${sd?' '+sd:''}${fb?.status&&fb?.rpe?`<span style="color:${h(rpeCol)};font-weight:900"> ${h(fb.rpe)}</span>`:''}
 <div class="cbar-wrap"><div class="cbar-fill" style="width:${(CV[s.carga]||0)*25}%;background:${CC[s.carga]||'#9ca3af'}"></div></div></div>`;
-      }else html+=`<span class="add-icon">+</span>`;
+      }else if(!isP)html+=`<span class="add-icon">+</span>`;
+      if(isP&&s)html+='</div>';
       html+='</div>';
     }
     html+='</div>';
@@ -2334,7 +2374,7 @@ function renderFbList(){
       const lbl={ok:'✅ Completada',parcial:'⚠️ Parcial',no:'❌ No realitzada'}[fb.status];
       const rpeCol=fb.rpe?rpeColor(fb.rpe):'var(--text)';
       const rpeStr=fb.rpe?` · RPE <strong style="color:${h(rpeCol)}">${h(fb.rpe)}</strong>`:'';
-      items.push(`<div class="fb-row"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-weight:700;font-size:12px">${h(eq.n)}</span><span style="font-size:11px;color:var(--text2)">${dia}</span><span style="font-size:11px;color:var(--text2)">${h(s.tipo)}</span><span style="margin-left:auto;font-size:11px">${lbl}${rpeStr}</span></div>${fb.note?`<div style="font-size:12px;font-style:italic;color:var(--text2);margin-top:3px">"${h(fb.note)}"</div>`:''}</div>`);
+      items.push(`<div class="fb-row"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-weight:700;font-size:12px">${h(eq.n)}</span><span style="font-size:11px;color:var(--text2)">${dia}</span><span style="font-size:11px;color:var(--text2)">${h(s.tipo)}</span><span style="margin-left:auto;font-size:11px">${lbl}${rpeStr}</span></div>${fb.note?`<div style="font-size:12px;font-style:italic;color:var(--text2);margin-top:3px">"${h(fb.note)}"</div>`:''}<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="fb-seen-btn${fb.seenAt?' seen':''}" aria-pressed="${!!fb.seenAt}" onclick="toggleFbSeen('${esc(cat.name)}','${esc(eq.n)}',${di},${wo})">${fb.seenAt?'👁 Vist · Desmarcar':'👁 Marcar vist'}</button>${fb.seenAt?`<span style="font-size:11px;color:var(--text2)">Vist el ${h(fmtSeen(fb.seenAt))}</span>`:'<span style="font-size:11px;color:var(--text2)">Encara no vist</span>'}</div></div>`);
     }
   }));
   el.innerHTML=items.length?items.join(''):'<span style="font-size:12px;color:var(--text3)">Sense feedback aquesta setmana.</span>';renderHorarisResum();
@@ -2365,60 +2405,68 @@ function setCargaView(view){
   renderCargas();
 }
 
+// Colores únicos de carga: leyenda, barras y tabla B/M/A/MX comparten
+// relleno y borde. El RPE va en morado con eje propio 0-10 (antes se
+// escalaba a 0-4 sobre el eje de carga y quedaba invisible abajo).
+const CARGA_COL={baja:{bg:'#BBF7D0',bd:'#166534'},media:{bg:'#FDE68A',bd:'#92400E'},alta:{bg:'#FDBA74',bd:'#9A3412'},max:{bg:'#FCA5A5',bd:'#991B1B'}};
+function cargaAvgKey(avg){return avg===0?null:avg<=1.5?'baja':avg<=2.5?'media':avg<=3.5?'alta':'max';}
+function makeCargaChart(idx,labels,dataCarga,bgColors,bdColors,dataRpe){
+  const dark=document.documentElement.dataset.theme==='dark';
+  return new Chart(document.getElementById('chart-'+idx),{type:'bar',data:{labels,datasets:[
+    {label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bdColors,borderWidth:2,borderRadius:4,order:2,yAxisID:'y'},
+    {label:'RPE',data:dataRpe,type:'line',borderColor:'#7C3AED',backgroundColor:'#7C3AED',borderWidth:3,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:'#7C3AED',pointBorderColor:dark?'#1A1A1A':'#FFFFFF',pointBorderWidth:2,tension:.3,order:1,spanGaps:false,yAxisID:'y1'}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE mitjà: ${Number(ctx.raw).toFixed(1)} / 10`:`Càrrega: ${ctx.raw}`}}},scales:{
+    x:{ticks:{color:dark?'#E5E7EB':'#374151',font:{size:10.5,weight:'600'},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const t=String(this.getLabelForValue(v));const w=t.split(' ');if(t.length<=13||w.length<2)return t;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},
+    y:{min:0,max:28,ticks:{stepSize:5,color:dark?'#D1D5DB':'#4B5563',font:{size:10,weight:'600'}},grid:{color:dark?'rgba(255,255,255,.14)':'rgba(0,0,0,.08)'},title:{display:true,text:'Càrrega',color:dark?'#D1D5DB':'#4B5563',font:{size:10,weight:'700'}}},
+    y1:{min:0,max:10,position:'right',ticks:{stepSize:2,color:dark?'#C4B5FD':'#6D28D9',font:{size:10,weight:'700'}},grid:{drawOnChartArea:false},title:{display:true,text:'RPE',color:dark?'#C4B5FD':'#6D28D9',font:{size:10,weight:'700'}}}
+  }}});
+}
 function renderCargas(){
   document.getElementById('c-week-lbl').textContent=wLabel(ST.weekOff);const container=document.getElementById('cat-charts');container.innerHTML='';
   Object.values(ST.catCharts).forEach(c=>{try{c.destroy();}catch(e){}});ST.catCharts={};const resumen={};
-  // Filtra per vista: global = totes les categories, altrement = una sola
-  const catsToShow = cargaView==='global' ? getCats() : getCats().filter(c=>c.name===cargaView);
+  const catsToShow=cargaView==='global'?getCats():getCats().filter(c=>c.name===cargaView);
+  const isSingleCat=cargaView!=='global';
   catsToShow.forEach((cat,catIdx)=>{
-    const labels=[];const dataCarga=[];const bgColors=[];const dataRpe=[];let catSum=0,catCnt=0;
-    // En vista de categoria: desplega per equip amb barra per dia de la setmana
-    const isSingleCat = cargaView!=='global';
+    const labels=[],dataCarga=[],bgColors=[],bdColors=[],dataRpe=[];
+    let catSum=0,catCnt=0,catRpeSum=0,catRpeCnt=0;
+    (cat.equips||[]).forEach(eq=>{
+      let sum=0,cnt=0,rpeSum=0,rpeCnt=0;
+      for(let di=0;di<7;di++){
+        const key=sk(cat.name,eq.n,di,ST.weekOff);const ses=gS(key);const fb=gF(key);
+        if(ses){sum+=(CV[ses.carga]||0);cnt++;}
+        if(fb?.status&&fb?.rpe){const rv=Number(fb.rpe);if(rv>=1&&rv<=10){rpeSum+=rv;rpeCnt++;}}
+      }
+      const avg=cnt>0?sum/cnt:0;const k=cargaAvgKey(avg);
+      labels.push(eq.n);dataCarga.push(sum);
+      bgColors.push(k?CARGA_COL[k].bg:'#E5E7EB');bdColors.push(k?CARGA_COL[k].bd:'#9CA3AF');
+      dataRpe.push(rpeCnt>0?parseFloat((rpeSum/rpeCnt).toFixed(1)):null);
+      catSum+=sum;catCnt+=cnt;catRpeSum+=rpeSum;catRpeCnt+=rpeCnt;
+    });
+    const avgCat=catCnt>0?Math.round(catSum/catCnt*10)/10:0;
+    const lblCat=avgCat===0?'Sense dades':avgCat<=1.5?'Baixa':avgCat<=2.5?'Mitjana':avgCat<=3.5?'Alta':'Màxima';
+    let tableHTML='';
     if(isSingleCat){
-      // Gràfic per equip amb detall de dies
-      (cat.equips||[]).forEach(eq=>{
-        let sum=0,cnt=0,rpeSum=0,rpeCnt=0;
+      tableHTML='<div style="overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch"><table class="carga-table" style="width:100%;border-collapse:collapse;font-size:11px">';
+      tableHTML+=`<tr style="background:var(--bg)"><th style="padding:5px 8px;text-align:left;font-weight:700;border-bottom:1px solid var(--border)">Equip</th>${DIAS.map(d=>`<th style="padding:5px 4px;text-align:center;font-weight:700;border-bottom:1px solid var(--border)">${d}</th>`).join('')}<th style="padding:5px 6px;text-align:center;font-weight:700;border-bottom:1px solid var(--border)">Total</th><th style="padding:5px 6px;text-align:center;font-weight:700;border-bottom:1px solid var(--border);color:#6D28D9">RPE</th></tr>`;
+      (cat.equips||[]).forEach((eq,eqIdx)=>{
+        let rowTotal=0;const cells=[];
         for(let di=0;di<7;di++){
-          const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);const fb=gF(key);
-          if(s){sum+=(CV[s.carga]||0);cnt++;}
-          if(fb?.rpe){const rv=Number(fb.rpe);if(rv>=1&&rv<=10){rpeSum+=rv;rpeCnt++;}}
+          const key=sk(cat.name,eq.n,di,ST.weekOff);const ses=gS(key);const isP=gP(key);
+          if(ses){const v=CV[ses.carga]||0;rowTotal+=v;const c=CARGA_COL[ses.carga]||{bg:'#E5E7EB',bd:'#9CA3AF'};cells.push(`<td style="padding:5px 4px;text-align:center;border-bottom:1px solid var(--border)"><span style="background:${c.bg};color:${c.bd};border:1.5px solid ${c.bd};padding:2px 5px;border-radius:4px;font-weight:800;font-size:12px">${{baja:'B',media:'M',alta:'A',max:'MX'}[ses.carga]||'—'}</span>${isP?'<div style="font-size:10px" title="Dia de partit">🤾</div>':''}</td>`);}
+          else cells.push(`<td style="padding:5px 4px;text-align:center;border-bottom:1px solid var(--border);color:var(--text3)">${isP?'🤾':'—'}</td>`);
         }
-        const avg=cnt>0?sum/cnt:0;
-        labels.push(eq.n);dataCarga.push(sum);
-        bgColors.push(avg===0?'#e5e7eb':avg<=1.5?'#EAF3DE':avg<=2.5?'#FAEEDA':avg<=3.5?'#FAECE7':'#FCEBEB');
-        dataRpe.push(rpeCnt>0?parseFloat((rpeSum/rpeCnt*4/10).toFixed(2)):null);
-        catSum+=sum;catCnt+=cnt;
-      });
-      // Afegeix taula de detall per dia sota el gràfic
-      const avgCat=catCnt>0?Math.round(catSum/catCnt*10)/10:0;const lblCat=avgCat===0?'Sense dades':avgCat<=1.5?'Baixa':avgCat<=2.5?'Mitjana':avgCat<=3.5?'Alta':'Màxima';
-      const block=document.createElement('div');block.className='cat-chart-block';
-      // Table detail per equip i dia
-      let tableHTML='<div style="overflow-x:auto;margin-top:10px;-webkit-overflow-scrolling:touch"><table class="carga-table" style="width:100%;border-collapse:collapse;font-size:11px">';
-      tableHTML+=`<tr style="background:var(--bg)"><th style="padding:5px 8px;text-align:left;font-weight:700;border-bottom:1px solid var(--border)">Equip</th>${['Dll','Dm','Dc','Dj','Dv','Ds','Dg'].map(d=>`<th style="padding:5px 4px;text-align:center;font-weight:700;border-bottom:1px solid var(--border)">${d}</th>`).join('')}<th style="padding:5px 6px;text-align:center;font-weight:700;border-bottom:1px solid var(--border)">Total</th></tr>`;
-      (cat.equips||[]).forEach(eq=>{
-        let rowTotal=0;
-        const cells=[];
-        for(let di=0;di<7;di++){
-          const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);
-          if(s){const v=CV[s.carga]||0;rowTotal+=v;const bg={baja:'#EAF3DE',media:'#FAEEDA',alta:'#FAECE7',max:'#FCEBEB'}[s.carga]||'#e5e7eb';const col={baja:'#3B6D11',media:'#854F0B',alta:'#993C1D',max:'#A32D2D'}[s.carga]||'#888';cells.push(`<td style="padding:5px 4px;text-align:center;border-bottom:1px solid var(--border)"><span style="background:${bg};color:${col};padding:2px 5px;border-radius:4px;font-weight:700;font-size:12px">${{baja:'B',media:'M',alta:'A',max:'MX'}[s.carga]}</span></td>`);}
-          else{cells.push(`<td style="padding:5px 4px;text-align:center;border-bottom:1px solid var(--border);color:var(--text3)">—</td>`);}
-        }
-        tableHTML+=`<tr><td style="padding:5px 8px;font-weight:600;border-bottom:1px solid var(--border)">${h(eq.n)}</td>${cells.join('')}<td style="padding:5px 6px;text-align:center;font-weight:900;border-bottom:1px solid var(--border);color:${h(cat.color)}">${rowTotal}</td></tr>`;
+        const rpe=dataRpe[eqIdx];
+        tableHTML+=`<tr><td style="padding:5px 8px;font-weight:600;border-bottom:1px solid var(--border)">${h(eq.n)}</td>${cells.join('')}<td style="padding:5px 6px;text-align:center;font-weight:900;border-bottom:1px solid var(--border);color:${h(cat.color)}">${rowTotal}</td><td style="padding:5px 6px;text-align:center;font-weight:900;border-bottom:1px solid var(--border);color:#6D28D9">${rpe==null?'—':rpe.toFixed(1)}</td></tr>`;
       });
       tableHTML+='</table></div>';
-      block.innerHTML=`<div class="cat-chart-title cat-soft" style="--catc:${h(cat.color)}">${h(cat.name)} — Detall per equip <span style="font-weight:400;font-size:11px;margin-left:6px">Mitjana: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${catIdx}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}${tableHTML}`;
-      container.appendChild(block);
-      if(catCnt&&window.Chart)ST.catCharts[catIdx]=new Chart(document.getElementById('chart-'+catIdx),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{color:document.documentElement.dataset.theme==='dark'?'#E5E7EB':'#374151',font:{size:10.5,weight:'600'},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,color:document.documentElement.dataset.theme==='dark'?'#D1D5DB':'#4B5563',font:{size:10,weight:'600'}},grid:{color:document.documentElement.dataset.theme==='dark'?'rgba(255,255,255,.14)':'rgba(0,0,0,.08)'}}}}});
-    } else {
-      // Vista global: gràfic per categoria (comportament original)
-      (cat.equips||[]).forEach(eq=>{let sum=0,cnt=0,rpeSum=0,rpeCnt=0;for(let di=0;di<7;di++){const key=sk(cat.name,eq.n,di,ST.weekOff);const s=gS(key);const fb=gF(key);if(s){sum+=(CV[s.carga]||0);cnt++;}if(fb?.rpe){const rv=Number(fb.rpe);if(rv>=1&&rv<=10){rpeSum+=rv;rpeCnt++;}}}const avg=cnt>0?sum/cnt:0;labels.push(eq.n);dataCarga.push(sum);bgColors.push(avg===0?'#e5e7eb':avg<=1.5?'#EAF3DE':avg<=2.5?'#FAEEDA':avg<=3.5?'#FAECE7':'#FCEBEB');dataRpe.push(rpeCnt>0?parseFloat((rpeSum/rpeCnt*4/10).toFixed(2)):null);catSum+=sum;catCnt+=cnt;});
-      const avgCat=catCnt>0?Math.round(catSum/catCnt*10)/10:0;const lblCat=avgCat===0?'Sense dades':avgCat<=1.5?'Baixa':avgCat<=2.5?'Mitjana':avgCat<=3.5?'Alta':'Màxima';
-      const block=document.createElement('div');block.className='cat-chart-block';block.innerHTML=`<div class="cat-chart-title cat-soft" style="--catc:${h(cat.color)}">${h(cat.name)} <span style="font-weight:400;font-size:11px;margin-left:6px">Mitjana: ${lblCat}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${catIdx}" role="img" aria-label="Gràfic de càrrega de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}`;container.appendChild(block);
-      if(catCnt&&window.Chart)ST.catCharts[catIdx]=new Chart(document.getElementById('chart-'+catIdx),{type:'bar',data:{labels,datasets:[{label:'Càrrega',data:dataCarga,backgroundColor:bgColors,borderColor:bgColors,borderWidth:1,borderRadius:4,order:2},{label:'RPE',data:dataRpe,type:'line',borderColor:'rgba(59,109,17,.6)',backgroundColor:'rgba(59,109,17,.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'rgba(59,109,17,.8)',tension:.3,order:1,spanGaps:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label==='RPE'&&ctx.raw!=null?`RPE: ${(ctx.raw*10/4).toFixed(1)}`:`Càrrega: ${ctx.raw}`}}},scales:{x:{ticks:{color:document.documentElement.dataset.theme==='dark'?'#E5E7EB':'#374151',font:{size:10.5,weight:'600'},autoSkip:false,maxRotation:0,minRotation:0,callback:function(v){const s=String(this.getLabelForValue(v));const w=s.split(' ');if(s.length<=13||w.length<2)return s;const mid=Math.ceil(w.length/2);return [w.slice(0,mid).join(' '),w.slice(mid).join(' ')];}},grid:{display:false}},y:{min:0,max:28,ticks:{stepSize:5,color:document.documentElement.dataset.theme==='dark'?'#D1D5DB':'#4B5563',font:{size:10,weight:'600'}},grid:{color:document.documentElement.dataset.theme==='dark'?'rgba(255,255,255,.14)':'rgba(0,0,0,.08)'}}}}});
     }
-    resumen[cat.id]={cat,sum:catSum,cnt:catCnt};
+    const block=document.createElement('div');block.className='cat-chart-block';
+    block.innerHTML=`<div class="cat-chart-title cat-soft" style="--catc:${h(cat.color)}">${h(cat.name)}${isSingleCat?' — Detall per equip':''} <span style="font-weight:400;font-size:11px;margin-left:6px">Mitjana: ${lblCat}${catRpeCnt?` · RPE ${(catRpeSum/catRpeCnt).toFixed(1)}`:''}</span></div>${catCnt?`<div class="chart-wrap-sm"><canvas id="chart-${catIdx}" role="img" aria-label="Gràfic de càrrega i RPE de ${h(cat.name)}"></canvas></div>`:`<div class="chart-empty">Sense sessions aquesta setmana<small>Quan programis sessions, aquí veuràs la càrrega per equip.</small></div>`}${tableHTML}`;
+    container.appendChild(block);
+    if(catCnt&&window.Chart)ST.catCharts[catIdx]=makeCargaChart(catIdx,labels,dataCarga,bgColors,bdColors,dataRpe);
+    resumen[cat.id]={cat,sum:catSum,cnt:catCnt,rpeSum:catRpeSum,rpeCnt:catRpeCnt};
   });
-  document.getElementById('carga-resumen').innerHTML=Object.values(resumen).map(({cat,sum,cnt})=>{const avg=cnt>0?Math.round(sum/cnt*10)/10:0;const lbl=avg===0?'Sense dades':avg<=1.5?'Baixa':avg<=2.5?'Mitjana':avg<=3.5?'Alta':'Màxima';return `<div class="cat-resumen-card" style="--catc:${h(cat.color)}"><div style="font-size:11px;font-weight:800;margin-bottom:3px">${h(cat.name)} · ${cnt} ${cnt===1?'sessió':'sessions'}</div><div style="font-size:20px;font-weight:800">${lbl}</div></div>`;}).join('');
+  document.getElementById('carga-resumen').innerHTML=Object.values(resumen).map(({cat,sum,cnt,rpeSum,rpeCnt})=>{const avg=cnt>0?Math.round(sum/cnt*10)/10:0;const lbl=avg===0?'Sense dades':avg<=1.5?'Baixa':avg<=2.5?'Mitjana':avg<=3.5?'Alta':'Màxima';return `<div class="cat-resumen-card" style="--catc:${h(cat.color)}"><div style="font-size:11px;font-weight:800;margin-bottom:3px">${h(cat.name)} · ${cnt} ${cnt===1?'sessió':'sessions'}</div><div style="font-size:20px;font-weight:800">${lbl}</div>${rpeCnt?`<div style="font-size:12px;font-weight:800;color:#6D28D9;margin-top:2px">RPE mitjà ${(rpeSum/rpeCnt).toFixed(1)} / 10</div>`:'<div style="font-size:12px;color:var(--text2);margin-top:2px">Sense RPE encara</div>'}</div>`;}).join('');
 }
 
 function renderEntSelector(){syncRoleUI();
@@ -2427,22 +2475,21 @@ function renderEntSelector(){syncRoleUI();
 }
 function showAssignedTeamMissing(a){
   const ph=document.getElementById('ent-placeholder');
-  if(ph){ph.classList.remove('hidden');ph.innerHTML='<div style="font-size:14px;font-weight:600;margin-bottom:6px">⚠️ El teu equip assignat ja no existeix</div><div style="font-size:12px">El compte té assignat «'+h(teamLabel(a))+'», que ja no és a la llista d\'equips (potser s\'ha renombrat). Avisa en Víctor perquè te\'l reassigni.</div>';}
+  if(ph){if((ST.entTab||'setmana')==='setmana')ph.classList.remove('hidden');ph.innerHTML='<div style="font-size:14px;font-weight:600;margin-bottom:6px">⚠️ El teu equip assignat ja no existeix</div><div style="font-size:12px">El compte té assignat «'+h(teamLabel(a))+'», que ja no és a la llista d\'equips (potser s\'ha renombrat). Avisa en Víctor perquè te\'l reassigni.</div>';}
   toast('⚠️ El teu equip assignat ja no existeix. Avisa en Víctor.',6000);
 }
 function selEntEquipo(catName,name){
   const a=assignedTeam();
   if(isApprovedCoach()&&a!==catName+'|'+name){toast(a?'🔐 El teu compte només té accés a '+teamLabel(a):'🔐 Encara no tens equip assignat. Parla amb en Víctor.');return;}
   _pendDismissed=false;ST.entEquipo=catName+'|'+name;ST.entCat=catName;prefSet('cht_ent_equip',ST.entEquipo);ST.expandedDays={};ST.entDay=null;if(!getFav())setFav(ST.entEquipo);
-  document.getElementById('ent-placeholder').classList.add('hidden');
-  document.getElementById('ent-main').classList.remove('hidden');
+
   document.getElementById('wa-fab').classList.toggle('hidden',ST.mode==='victor');
   updateEntLabel();setEntTab(ST.entTab);renderEntSelector();renderTrainDaysSelector();renderEntContent();
   renderFavBtn();hideEntCfg();
   setTimeout(checkNewSessions, 600);
 }
 function toggleDayDetail(keyId){ST.expandedDays[keyId]=ST.expandedDays[keyId]===false;renderEntContent();}
-async function clearFeedback(catName,team,di,wo){if(!confirm('Eliminar tot el feedback d\'aquesta sessió?'))return;const key=sk(catName,team,di,wo);delete DB.feedbacks[fk(key)];delete ST.drafts[fk(key)];renderEntContent();if(ST.mode==='victor')renderPlanner();toast('🗑️ Feedback eliminat');try{await fbDel('/feedbacks/'+fk(key));}catch(e){dbg('clearFb ERR: '+e.message);}}
+async function clearFeedback(catName,team,di,wo){if(!confirm('Eliminar tot el feedback d\'aquesta sessió?'))return;const key=sk(catName,team,di,wo);delete DB.feedbacks[fk(key)];delete ST.drafts[fk(key)];if(typeof _fbPushSent!=='undefined')delete _fbPushSent[fk(key)];renderEntContent();if(ST.mode==='victor')renderPlanner();toast('🗑️ Feedback eliminat');try{await fbDel('/feedbacks/'+fk(key));}catch(e){dbg('clearFb ERR: '+e.message);}}
 
 let _pendDismissed=false;let _pendFirst=null;
 function pendingFeedbacks(){
@@ -2451,7 +2498,7 @@ function pendingFeedbacks(){
   [-1,0].forEach(wo=>{for(let di=0;di<7;di++){
     if(wo===0&&di>today)continue;
     const key=sk(catName,team,di,wo);const s=gS(key);const fb=gF(key);
-    if(s&&!gP(key)&&!(fb&&fb.status))out.push({wo,di,tipo:s.tipo});
+    if(s&&!(fb&&fb.status))out.push({wo,di,tipo:s.tipo});
   }});
   return out;
 }
@@ -2484,12 +2531,13 @@ function renderEntContent(){
     const dia=DIAS_FULL[di];const isWE=WE.includes(di);const isTrainDay=trainDays.includes(di);const key=sk(catName,team,di,wo);const s=gS(key);const fb=gF(key);const isP=gP(key);const keyId=fk(key);const expanded=ST.expandedDays[keyId]!==false;
     const rowStyle=isTrainDay&&!isWE?`border-left:3px solid ${h(eqColor)};padding-left:8px;background:${h(eqLight)}`:'';
     html+=`<div class="wday-row" style="${rowStyle}"><div class="wday-top"><span class="wday-name${isWE?' we':''}">${dia}${isTrainDay&&!isWE?` <span style="font-size:11px;background:${h(eqColor)};color:${contrastText(eqColor)};padding:1px 5px;border-radius:8px;margin-left:3px">Entrena</span>`:''}</span>`;
-    if(isP){html+=`<span class="spill p-partido" style="flex:none;padding:4px 10px;font-size:11px">🤾 Partit</span><button class="partido-btn active" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">✅ Treure</button>`;}
-    else if(isWE&&!s){html+=`<span style="font-size:11px;color:var(--text3);font-style:italic">Cap activitat</span><button class="partido-btn" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">🤾 Marcar partit</button>`;}
-    else if(s){const cls=sesCls(s);html+=`<span class="spill ${cls}" style="flex:none;padding:4px 10px;font-size:11px">${h(s.tipo)}</span><button class="expand-btn" onclick="toggleDayDetail('${keyId}')" style="margin-left:6px">${expanded?'▲ Tancar':'▼ Detalls'}</button>${fb&&fb.status?`<span class="spill" style="margin-left:auto;flex:none;padding:4px 10px;font-size:11px;background:${fb.status==='ok'?'#15803d':fb.status==='parcial'?'#b45309':'#b91c1c'};color:#fff">${fb.status==='ok'?'✓ Feta':fb.status==='parcial'?'⚠ Parcial':'✕ No feta'}</span>`:''}`;}
-    else{html+=`<span style="font-size:11px;color:var(--text3)">Sense sessió</span>`;}
+    if(isP){html+=`<span class="spill p-partido" style="flex:none;padding:4px 10px;font-size:11px">🤾 Partit</span>`;}
+    if(s){const cls=sesCls(s);html+=`<span class="spill ${cls}" style="flex:none;padding:4px 10px;font-size:11px">${h(s.tipo)}</span><button class="expand-btn" onclick="toggleDayDetail('${keyId}')" style="margin-left:6px">${expanded?'▲ Tancar':'▼ Detalls'}</button>${fb&&fb.status?`<span class="spill" style="flex:none;padding:4px 10px;font-size:11px;background:${fb.status==='ok'?'#15803d':fb.status==='parcial'?'#b45309':'#b91c1c'};color:#fff">${fb.status==='ok'?'✓ Feta':fb.status==='parcial'?'⚠ Parcial':'✕ No feta'}</span>`:''}`;}
+    else if(!isP){html+=isWE?`<span style="font-size:11px;color:var(--text3);font-style:italic">Cap activitat</span>`:`<span style="font-size:11px;color:var(--text3)">Sense sessió</span>`;}
+    if(isP)html+=`<button class="partido-btn active" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">✅ Treure partit</button>`;
+    else if(isWE)html+=`<button class="partido-btn" style="margin-left:auto" onclick="togglePartit('${esc(catName)}','${esc(team)}',${di},${wo})">🤾 Marcar partit</button>`;
     html+='</div>';
-    if(s&&expanded){html+=`<div class="session-detail">`;if(s.nota)html+=`<div class="session-detail-title">📌 Nota</div><div style="font-size:12px;margin-bottom:10px;font-style:italic">${h(s.nota)}</div>`;if(s.esLliure&&s.desc)html+=`<div class="session-detail-title">📝 Prescripció</div><div style="font-size:12px;margin-bottom:10px;white-space:pre-wrap">${h(s.desc)}</div>`;if(!s.esLliure){const lib=bibByName(s.tipo);if(lib){if(pdfUrl(lib.pdf)||lib.ex?.length){html+=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">`;if(pdfUrl(lib.pdf))html+=`<a href="${pdfUrl(lib.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`;if(lib.ex?.length)html+=`<button onclick="openPres('${esc(catName)}','${esc(team)}',${di},${wo})" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#DC2626;border:1.5px solid #B91C1C;border-radius:8px;padding:10px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;border:none">▶ Presentació</button>`;html+=`</div>`;}if(lib.desc)html+=`<div class="session-detail-title">ℹ️ Descripció</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px">${h(lib.desc)}</div>`;if((lib.mat||[]).length)html+=`<div class="session-detail-title">🎒 Material</div><div style="margin-bottom:10px">${lib.mat.map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join('')}</div>`;if((lib.ex||[]).length)html+=`<div class="session-detail-title">💪 Exercicis</div><div class="ex-grid">${lib.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${safeUrl(e.gif)?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`;}}html+=`</div>`;}
+    if(s&&expanded){html+=`<div class="session-detail">`;if(s.nota)html+=`<div class="session-detail-title">📌 Nota</div><div style="font-size:12px;margin-bottom:10px;font-style:italic">${h(s.nota)}</div>`;if(s.esLliure&&s.desc)html+=`<div class="session-detail-title">📝 Prescripció</div><div style="font-size:12px;margin-bottom:10px;white-space:pre-wrap">${h(s.desc)}</div>`;if(!s.esLliure){const lib=bibVisibleByName(s.tipo);if(lib){if(pdfUrl(lib.pdf)||lib.ex?.length){html+=`<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">`;if(pdfUrl(lib.pdf))html+=`<a href="${pdfUrl(lib.pdf)}" target="_blank" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#1D4ED8;border:1.5px solid #1E40AF;border-radius:8px;padding:10px 14px;text-decoration:none;color:#fff;font-weight:700;font-size:13px">📄 PDF Sessió</a>`;if(lib.ex?.length)html+=`<button onclick="openPres('${esc(catName)}','${esc(team)}',${di},${wo})" style="flex:1;min-width:120px;display:flex;align-items:center;justify-content:center;gap:6px;background:#DC2626;border:1.5px solid #B91C1C;border-radius:8px;padding:10px 14px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;border:none">▶ Presentació</button>`;html+=`</div>`;}if(lib.desc)html+=`<div class="session-detail-title">ℹ️ Descripció</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px">${h(lib.desc)}</div>`;if((lib.mat||[]).length)html+=`<div class="session-detail-title">🎒 Material</div><div style="margin-bottom:10px">${lib.mat.map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join('')}</div>`;if((lib.ex||[]).length)html+=`<div class="session-detail-title">💪 Exercicis</div><div class="ex-grid">${lib.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${safeUrl(e.gif)?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`;}}html+=`</div>`;}
 
     // Feedback en un sol flux: estat + RPE + nota junts
     if(s){
@@ -2497,8 +2545,9 @@ function renderEntContent(){
       html+=`<div id="fb-card-${k2}" style="margin-top:8px;padding:12px;background:var(--bg);border-radius:var(--radius-sm);border:1px solid var(--border)">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
           <div class="session-detail-title" style="margin:0">📊 Valoració de la sessió</div>
-          ${fb&&fb.status?`<button class="clear-fb-btn" onclick="clearFeedback('${esc(catName)}','${esc(team)}',${di},${wo})">🗑️ Treure feedback</button>`:''}
+          ${fb&&(fb.status||fb.rpe||fb.note)?`<button class="clear-fb-btn" onclick="clearFeedback('${esc(catName)}','${esc(team)}',${di},${wo})">🗑️ Treure feedback</button>`:''}
         </div>
+        ${fb&&fb.status?'':'<div class="fb-confirm-hint">Tria <b>Feta</b>, <b>Parcial</b> o <b>No feta</b> per confirmar la valoració. L\'RPE i la nota sols no marquen la sessió com a feta.</div>'}
         <div class="fb-status-row" id="fb-status-${k2}">
           <button class="fbbtn${fb&&fb.status==='ok'?' ok':''}" onclick="setFb('${esc(catName)}','${esc(team)}',${di},${wo},'ok')">✅ Feta</button>
           <button class="fbbtn${fb&&fb.status==='parcial'?' parcial':''}" onclick="setFb('${esc(catName)}','${esc(team)}',${di},${wo},'parcial')">⚠️ Parcial</button>
@@ -2516,35 +2565,70 @@ function renderEntContent(){
 
 function fmtSeen(ts){try{return new Intl.DateTimeFormat('ca-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(ts));}catch(e){return '';}}
 async function toggleFbSeen(catName,team,di,wo){
-  if(!isAdmin()&&AUTH.locked){toast('⚠️ Només en Víctor pot marcar-ho com a vist');return;}
+  if(ST.mode!=='victor'||(!isAdmin()&&AUTH.locked)){toast('⚠️ Només en Víctor pot marcar-ho com a vist');return;}
   const key=sk(catName,team,di,wo);const prev=gF(key);if(!prev||!prev.status)return;
   if(prev.seenAt){const data={...prev};delete data.seenAt;delete data.seenBy;DB.feedbacks[fk(key)]=data;renderFbList();await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');toast('Feedback marcat com a no vist');}
   else{const at=Date.now();DB.feedbacks[fk(key)]={...prev,seenAt:at,seenBy:AUTH.uid||'victor'};renderFbList();await fbSet('/feedbacks/'+fk(key)+'/seenAt',at);await fbSet('/feedbacks/'+fk(key)+'/seenBy',AUTH.uid||'victor');toast('👁 Feedback vist');}
 }
 
-async function saveFbField(catName,team,di,wo,field,value){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const statusMissing=!prev.status;const data={...prev,[field]:value};delete data.seenAt;delete data.seenBy;if(!data.status)data.status='ok';DB.feedbacks[fk(key)]=data;try{await fbSet('/feedbacks/'+fk(key)+'/'+field,value);if(prev.seenAt){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}if(statusMissing&&field!=='status')await fbSet('/feedbacks/'+fk(key)+'/status','ok');notifyFeedbackPush(key);}catch(e){dbg('saveFbField ERR: '+e.message);}}
+// RPE/nota se guardan como borrador de valoración: NO marcan Feta ni
+// avisan a Víctor hasta que el entrenador confirma con Feta/Parcial/No
+// feta (o pulsa «Desa el feedback» con el estado ya elegido).
+async function saveFbField(catName,team,di,wo,field,value){
+  const key=sk(catName,team,di,wo);const prev=gF(key)||{};
+  if(prev[field]===value)return;
+  const data={...prev,[field]:value};delete data.seenAt;delete data.seenBy;
+  DB.feedbacks[fk(key)]=data;
+  try{await fbSet('/feedbacks/'+fk(key)+'/'+field,value);
+    if(prev.seenAt){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}
+  }catch(e){dbg('saveFbField ERR: '+e.message);}
+}
 async function togglePartit(catName,team,di,wo){const key=sk(catName,team,di,wo);const current=gP(key);if(current){delete DB.partits[fk(key)];toast('Partit eliminat');}else{DB.partits[fk(key)]=true;toast('🤾 Partit marcat!');}renderEntContent();if(ST.mode==='victor')renderPlanner();try{if(current)await fbDel('/partits/'+fk(key));else await fbSet('/partits/'+fk(key),true);}catch(e){dbg('togglePartit ERR: '+e.message);}}
-async function setFb(catName,team,di,wo,status){const key=sk(catName,team,di,wo);const prev=gF(key)||{};const data={...prev,status};delete data.seenAt;delete data.seenBy;DB.feedbacks[fk(key)]=data;renderEntContent();await fbSet('/feedbacks/'+fk(key)+'/status',status);if(prev.seenAt){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}notifyFeedbackPush(key);toast(savedSyncText('Feedback'));}
-async function saveFbNote(catName,team,di,wo,silent){const key=sk(catName,team,di,wo);const el=document.getElementById('fbn-'+fk(key));const val=el?el.value:ST.drafts[fk(key)];if(val===undefined)return;  const prev=gF(key)||{};
-  if(!val.trim()&&!prev.status){delete ST.drafts[fk(key)];if(!silent)toast('⚠️ Escriu una nota o tria Feta / Parcial / No feta');return;}
-  const data={...prev,note:val};if(val!==(prev.note||'')){delete data.seenAt;delete data.seenBy;}if(!data.status&&val.trim())data.status='ok';DB.feedbacks[fk(key)]=data;delete ST.drafts[fk(key)];await fbSet('/feedbacks/'+fk(key)+'/note',val);if(prev.seenAt&&val!==(prev.note||'')){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}if(data.status&&!prev.status)await fbSet('/feedbacks/'+fk(key)+'/status',data.status);notifyFeedbackPush(key);if(!silent)toast(savedSyncText('Nota',true));}
+async function setFb(catName,team,di,wo,status){
+  const key=sk(catName,team,di,wo);const prev=gF(key)||{};
+  if(prev.status===status){toast('Ja estava marcat així');return;}
+  const data={...prev,status};delete data.seenAt;delete data.seenBy;
+  DB.feedbacks[fk(key)]=data;renderEntContent();
+  await fbSet('/feedbacks/'+fk(key)+'/status',status);
+  if(prev.seenAt){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}
+  notifyFeedbackPush(key);toast(savedSyncText('Feedback'));
+}
+async function saveFbNote(catName,team,di,wo,silent){
+  const key=sk(catName,team,di,wo);const el=document.getElementById('fbn-'+fk(key));
+  const val=el?el.value:ST.drafts[fk(key)];if(val===undefined)return;
+  const prev=gF(key)||{};const changed=val!==(prev.note||'');
+  if(!changed&&silent)return;
+  if(!val.trim()&&!prev.status&&!prev.rpe){delete ST.drafts[fk(key)];if(!silent)toast('⚠️ Escriu una nota o tria Feta / Parcial / No feta');return;}
+  if(changed){
+    const data={...prev,note:val};delete data.seenAt;delete data.seenBy;
+    DB.feedbacks[fk(key)]=data;
+    await fbSet('/feedbacks/'+fk(key)+'/note',val);
+    if(prev.seenAt){await fbDel('/feedbacks/'+fk(key)+'/seenAt');await fbDel('/feedbacks/'+fk(key)+'/seenBy');}
+  }
+  delete ST.drafts[fk(key)];
+  if(silent)return;
+  const now=gF(key)||{};
+  if(now.status){notifyFeedbackPush(key);toast(savedSyncText('Feedback'));}
+  else toast('💾 Nota desada. Tria Feta / Parcial / No feta per confirmar la valoració.',4500);
+}
 
 // ── Mode Presentació ────────────────────────────────────────────────
 let PRES={exs:[],idx:0,session:null,timer:null,timerSec:0,timerTotal:0,timerRunning:false,phase:'work',wakeLock:null,started:false};
 
 function openPres(catName,team,di,wo){
   const key=sk(catName,team,di,wo);const s=gS(key);if(!s)return;
-  const lib=bibByName(s.tipo);
+  const lib=bibVisibleByName(s.tipo);
   const exs=lib?(lib.ex||[]):[];
   if(!exs.length){toast('Sense exercicis per presentar');return;}
-  _startPres({tipo:s.tipo,nota:s.nota||'',carga:s.carga,libTipo:lib?lib.tipo:'',hiit:lib?lib.hiit:null,ctx:{catName,team,di,wo}},exs);
+  _startPres({tipo:s.tipo,nota:s.nota||'',carga:s.carga,libTipo:lib?lib.tipo:'',hiit:lib&&lib.tipo==='HIIT'?lib.hiit:null,ctx:{catName,team,di,wo}},exs);
 }
 
 function openPresFromLib(libId){
   const lib=BIBLIOTECA.find(l=>l.id===libId);if(!lib)return;
+  if(ST.mode==='entrenador'&&lib.hidden){toast('Aquesta sessió no està disponible');return;}
   const exs=lib.ex||[];
   if(!exs.length){toast('Sense exercicis per presentar');return;}
-  _startPres({tipo:lib.name,nota:'',carga:lib.carga,libTipo:lib.tipo,hiit:lib.hiit||null,ctx:null},exs);
+  _startPres({tipo:lib.name,nota:'',carga:lib.carga,libTipo:lib.tipo,hiit:lib.tipo==='HIIT'?(lib.hiit||null):null,ctx:null},exs);
 }
 
 function _startPres(session,exs){
@@ -2718,6 +2802,7 @@ function normalizeBibEntry(entry){
   if(!entry||typeof entry!=='object')return entry;
   const e={...entry};
   ['name','sub','carga','desc'].forEach(k=>{if(typeof e[k]==='string')e[k]=fixTypos(e[k]);});
+  if(e.tipo!=='HIIT')delete e.hiit;
   e.mat=Array.isArray(e.mat)?e.mat.map(m=>fixTypos(m)):[];
   e.ex=Array.isArray(e.ex)?e.ex.map(x=>x&&typeof x==='object'?{...x,n:fixTypos(x.n||''),d:fixTypos(x.d||'')}:x):[];
   // Duplicat vist en real a HIIT 1: dues planxes laterals dretes -> dreta + esquerra.
@@ -2749,6 +2834,9 @@ function isPlaceholderPdfUrl(u){
 }
 function pdfUrl(u){return isPlaceholderPdfUrl(u)?'':safeUrl(u);}
 function bibByName(name){const n=fixTypos(name||'');return BIBLIOTECA.find(x=>fixTypos(x.name)===n);}
+// Detalle visible para el entrenador: una sesión oculta en biblioteca no
+// enseña descripción, ejercicios, PDF ni presentación aunque esté programada.
+function bibVisibleByName(name){const b=bibByName(name);return b&&!b.hidden?b:undefined;}
 function updateSelToolbar(){
   const n=(ST.selCells||[]).length;
   const lbl=document.getElementById('sel-count-lbl');
@@ -2870,9 +2958,14 @@ function applyOutbox(){
 }
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  const pres=document.getElementById('pres-overlay');
-  if(pres&&!pres.classList.contains('hidden')){closePres();return;}
-  closeAuth();closePinModal();closeSyncPanel();closeCopyWeekModal();closeBibModal();closeModal();
+  const vis=id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden');};
+  if(vis('pres-overlay')){closePres();return;}
+  if(vis('auth-overlay')){closeAuth();return;}
+  if(vis('bib-modal-overlay')){closeBibModal();return;}
+  if(vis('modal-overlay')){closeModal();return;}
+  if(vis('copy-week-overlay')){closeCopyWeekModal();return;}
+  if(vis('sync-overlay')){closeSyncPanel();return;}
+  if(vis('pin-modal'))closePinModal();
 });
 window.addEventListener('online',flushOutbox);setInterval(flushOutbox,20000);
 function applyAll(data){
@@ -2974,6 +3067,7 @@ function setFav(id){ try{localStorage.setItem(FAV_KEY,id);}catch(e){} }
 function clearFav(){ try{localStorage.removeItem(FAV_KEY);}catch(e){} }
 
 function toggleFavEquip(){
+  if(!ST.entEquipo){toast('⚠️ Tria primer el teu equip');return;}
   const cur=getFav();
   if(cur===ST.entEquipo){ clearFav(); toast('Favorit eliminat'); }
   else { setFav(ST.entEquipo); toast('⭐ Equip guardat com a favorit!'); }
@@ -2981,6 +3075,7 @@ function toggleFavEquip(){
 }
 
 function renderFavBtn(){
+  const row=document.getElementById('fav-row');if(row)row.classList.toggle('hidden',isApprovedCoach()||!ST.entEquipo);
   const btn=document.getElementById('fav-toggle-btn'); if(!btn) return;
   const isFav=getFav()===ST.entEquipo;
   btn.className='fav-btn'+(isFav?' active':'');
@@ -3003,7 +3098,7 @@ const TIPO_COL={'p-hiit':'#EF4444','p-fuerza':'#3B82F6','p-funcional':'#14B8A6',
 const TIPO_ICO={'p-hiit':'⚡','p-fuerza':'🏋️','p-funcional':'🤸','p-carrera':'🏃','p-gym':'💪','p-descanso':'😴','p-libre':'✏️'};
 const CAT_CLS={HIIT:'p-hiit',Fuerza:'p-fuerza',Funcional:'p-funcional',Carrera:'p-carrera',Gym:'p-gym',Libre:'p-libre'};
 const ID_ICO={hiit1:'⚡',hiit2:'🤝',fp:'🦵',ft:'💪',fn1:'🤸',fn2:'🔄',cc:'🏃',ci:'⏱️',cl:'🛣️',sp:'💨',cod:'🔀',gym:'🏋️'};
-function sesBib(s){return (typeof BIBLIOTECA!=='undefined'?bibByName(s.tipo):undefined);}
+function sesBib(s){if(typeof BIBLIOTECA==='undefined')return undefined;const b=bibByName(s.tipo);return b&&ST.mode==='entrenador'&&b.hidden?undefined:b;}
 function sesCls(s){const b=sesBib(s);return s.esLliure?'p-libre':(b&&CAT_CLS[b.tipo])||TIPO_CLS[s.tipo]||'p-libre';}
 function sesIco(s){const b=sesBib(s);if(b&&ID_ICO[b.id])return ID_ICO[b.id];if(/joc/i.test(s.tipo||''))return '🎲';return TIPO_ICO[sesCls(s)]||'✏️';}
 function renderEntHome(){
@@ -3015,13 +3110,13 @@ function renderEntHome(){
   const today=entToday();let plan=0,done=0,strip='',cards='';
   for(let di=0;di<7;di++){
     const k=sk(catName,team,di,wo);const s=gS(k),fb=gF(k),p=gP(k);const ans=!!(fb&&fb.status);
-    if(s&&!p){plan++;if(ans)done++;}
+    if(s){plan++;if(ans)done++;}
     const isTrain=getTrainDays(ST.entEquipo).includes(di);
-    const cls=(p?'match':s?(ans?'done':'pend'):'')+(isTrain?' train':'');
+    const cls=(p?'match':'')+(s?(ans?' done':' pend'):'')+(isTrain?' train':'');
     const _dd=new Date();_dd.setDate(_dd.getDate()-(_dd.getDay()||7)+1+wo*7+di);strip+=`<button class="hd ${cls}${di===today?' today':''}${di===ST.entDay?' sel':''}" aria-label="${DIAS_FULL[di]} ${_dd.getDate()}${isTrain?', dia d\'entrenament':''}${p?', dia de partit':''}" aria-pressed="${di===ST.entDay}" onclick="selEntDay(${di})"><span class="hc">${_dd.getDate()}${p?'<i class="hd-match-dot" aria-hidden="true">🤾</i>':''}</span><small>${DIAS[di]}</small></button>`;
     let kc='#475569',ico='😴',title='Descans',extra='',stat='<span class="est" style="background:#E2E8F0;color:#334155">Sense sessió</span>',cl=' off';
-    if(p){kc='#EAB308';ico='🤾';title='Partit';cl='';stat='<span class="est" style="background:#EAB308;color:#422006">Dia de partit</span>';}
-    else if(s){const tc=sesCls(s);kc=TIPO_COL[tc]||'#F59E0B';ico=sesIco(s);title=s.tipo;cl='';
+    if(p&&!s){kc='#EAB308';ico='🤾';title='Partit';cl='';stat='<span class="est" style="background:#EAB308;color:#422006">Dia de partit</span>';}
+    else if(s){const tc=sesCls(s);kc=p?'#EAB308':(TIPO_COL[tc]||'#F59E0B');ico=p?'🤾':sesIco(s);title=p?('Partit + '+s.tipo):s.tipo;cl='';
       const lv=['baja','media','alta','max'].indexOf(s.carga);
       extra=s.carga?`<div class="epips">${[0,1,2,3].map(i=>`<i style="background:${i<=lv?CC[s.carga]:'rgba(128,128,128,.3)'}"></i>`).join('')}<small>${h(CARGA_LBL[s.carga]||s.carga)}</small></div>`:'';
       stat=ans?(fb.status==='ok'?'<span class="est" style="background:#15803d;color:#fff">✓ Feta</span>':fb.status==='parcial'?'<span class="est" style="background:#b45309;color:#fff">⚠ Parcial</span>':'<span class="est" style="background:#b91c1c;color:#fff">✕ No feta</span>'):'<span class="est" style="background:rgba(128,128,128,.25);color:var(--text2)">⏳ Pendent</span>';}
@@ -3033,14 +3128,15 @@ function renderEntHome(){
   let todayCard='';
   if(wo===0&&today>=0){
     const tk=sk(catName,team,today,0);const ts=gS(tk),tfb=gF(tk),tp=gP(tk);
-    const lib=ts?bibByName(ts.tipo):null;
+    const lib=ts?bibVisibleByName(ts.tipo):null;
     const hasEx=!!(lib&&(lib.ex||[]).length);
     const kc2=tp?'#B45309':ts?(TIPO_COL[sesCls(ts)]||'#F59E0B'):'#64748B';
-    const tit=tp?'🤾 Partit':ts?(sesIco(ts)+' '+ts.tipo):'😴 Descans';
-    const sub=tp?'Avui toca partit. Molta sort!':ts?(tfb&&tfb.status?('Feedback: '+(tfb.status==='ok'?'✓ Feta':tfb.status==='parcial'?'⚠ Parcial':'✕ No feta')+(tfb.rpe?' · RPE '+tfb.rpe:'')):'Sessió d\'avui pendent de valorar'):'Avui no hi ha sessió programada';
+    const tit=tp&&ts?('🤾 Partit + '+ts.tipo):tp?'🤾 Partit':ts?(sesIco(ts)+' '+ts.tipo):'😴 Descans';
+    const sub=tp&&!ts?'Avui toca partit. Molta sort!':ts?(tfb&&tfb.status?('Feedback: '+(tfb.status==='ok'?'✓ Feta':tfb.status==='parcial'?'⚠ Parcial':'✕ No feta')+(tfb.rpe?' · RPE '+tfb.rpe:'')):'Sessió d\'avui pendent de valorar'):'Avui no hi ha sessió programada';
+    const subFinal=tp&&ts?('Avui també hi ha partit. '+sub):sub;
     todayCard=`<div class="today-card" style="background:linear-gradient(150deg,${kc2},color-mix(in srgb,${kc2} 55%,#000))" onclick="selEntDay(${today})">
       <div class="tc-lbl">AVUI · ${DIAS_FULL[today].toUpperCase()}</div>
-      <div class="tc-tit">${h(tit)}</div><div class="tc-sub">${h(sub)}</div>
+      <div class="tc-tit">${h(tit)}</div><div class="tc-sub">${h(subFinal)}</div>
       ${ts?`<div class="tc-btns">${hasEx?`<button onclick="event.stopPropagation();openPres('${esc(catName)}','${esc(team)}',${today},0)">▶ Presentació</button>`:''}<button class="${hasEx?'alt':''}" onclick="event.stopPropagation();selEntDay(${today});setTimeout(()=>{const e=document.getElementById('fb-card-${fk(tk)}');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});},150)">⭐ Valorar</button></div>`:''}
     </div>`;
   }
@@ -3110,7 +3206,7 @@ function dismissNotif(){
 
 function setThemePref(pref){try{localStorage.setItem('cht_theme',pref)}catch(e){}document.documentElement.dataset.themePref=pref;document.documentElement.dataset.theme=pref==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):pref;renderEntSettings();setEntTab(ST.entTab||'setmana');}
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(document.documentElement.dataset.themePref==='system')setThemePref('system')});
-function renderEntSettings(){const p=AUTH.profile||{};const team=document.getElementById('set-team');if(team)team.textContent=isAdmin()?('Administrador · veient '+(ST.entEquipo?teamLabel(ST.entEquipo):'cap equip')):teamLabel(p.equipoAsignado);const b=document.getElementById('set-team-btn');if(b)b.classList.toggle('hidden',!isAdmin());const a=document.getElementById('set-account');if(a)a.textContent=(p.nombre||'')+(AUTH.email?' · '+AUTH.email:'');document.querySelectorAll('#theme-seg button').forEach(x=>x.classList.toggle('active',x.dataset.themePref===(document.documentElement.dataset.themePref||'system')));renderPushCard();}
+function renderEntSettings(){const p=AUTH.profile||{};const team=document.getElementById('set-team');if(team)team.textContent=isAdmin()?('Administrador · veient '+(ST.entEquipo?teamLabel(ST.entEquipo):'cap equip')):((p.equipoAsignado||ST.entEquipo)?teamLabel(p.equipoAsignado||ST.entEquipo):'Cap equip triat encara');const b=document.getElementById('set-team-btn');if(b)b.classList.toggle('hidden',!isAdmin());const a=document.getElementById('set-account');if(a)a.textContent=(p.nombre||'')+(AUTH.email?' · '+AUTH.email:'')||'Sense compte';document.querySelectorAll('#theme-seg button').forEach(x=>x.classList.toggle('active',x.dataset.themePref===(document.documentElement.dataset.themePref||'system')));renderTrainDaysSelector();renderFavBtn();renderPushCard();}
 // ── Avisos push (Web Push VAPID) ──────────────────────────────────────────
 // Solo aviso genérico de valoración pendiente, máximo 1/día (lo impone el
 // Worker). La suscripción se guarda en /pushSubs/<uid>/<deviceId>.
@@ -3144,13 +3240,14 @@ async function pushSaveSub(subsc){
   await fbDirectSet('/pushSubs/'+AUTH.uid+'/'+pushDeviceId(),{endpoint:j.endpoint,keys:{p256dh:j.keys.p256dh,auth:j.keys.auth},createdAt:Date.now(),ua:(navigator.userAgent||'').slice(0,180)});
 }
 async function pushSubscribe(){
-  if(VAPID_PUBLIC_KEY.startsWith('__')){toast('⚠️ Els avisos encara no estan configurats. Avisa en Víctor.');return;}
+  if(VAPID_PUBLIC_KEY.startsWith('__')){toast('⚠️ Els avisos encara no estan configurats. Avisa en Víctor.');return null;}
   const perm=await Notification.requestPermission();
-  if(perm!=='granted'){toast('Avisos no activats.');renderPushCard();return;}
+  if(perm!=='granted'){toast('Avisos no activats.');renderPushCard();return null;}
   const reg=await navigator.serviceWorker.ready;
   const subsc=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToBytes(VAPID_PUBLIC_KEY)});
   await pushSaveSub(subsc);
   toast('🔔 Avisos activats');
+  return subsc;
 }
 async function pushUnsubscribe(silent){
   const subsc=await pushCurrentSub().catch(()=>null);
@@ -3163,33 +3260,47 @@ async function togglePush(){
     const subsc=await pushCurrentSub().catch(()=>null);
     if(subsc)await pushUnsubscribe(false);else await pushSubscribe();
   }catch(e){toast('❌ No s\u2019han pogut canviar els avisos. Torna-ho a provar.');}
-  renderPushCard();
+  renderPushCard();if(isAdmin())renderAdminPushPref();
 }
+async function toggleAdminPushDevice(){await togglePush();}
+const _fbPushSent={};
 async function notifyFeedbackPush(key){
   try{
     if(!AUTH.uid||!isApproved())return;
+    const fb=gF(key);if(!fb||!fb.status)return;
+    const sig=[fb.status,fb.rpe||'',fb.note||''].join('|');
+    if(_fbPushSent[fk(key)]===sig)return;
+    _fbPushSent[fk(key)]=sig;
     await ensureFreshToken();
-    if(!AUTH.idToken)return;
-    await fetch('/api/feedback-push',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+AUTH.idToken},body:JSON.stringify({key:fk(key)})});
-  }catch(e){}
+    if(!AUTH.idToken){delete _fbPushSent[fk(key)];return;}
+    const res=await fetch('/api/feedback-push',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+AUTH.idToken},body:JSON.stringify({key:fk(key)})});
+    if(!res.ok)delete _fbPushSent[fk(key)];
+  }catch(e){delete _fbPushSent[fk(key)];}
 }
 async function renderAdminPushPref(){
   const card=document.getElementById('admin-push-card');if(!card)return;
   if(!isAdmin()){card.classList.add('hidden');return;}
   card.classList.remove('hidden');
   const box=document.getElementById('admin-feedback-push'),sub=document.getElementById('admin-push-sub'),btn=document.getElementById('admin-push-btn');
-  try{box.checked=!!(await fbGet('/pushLog/adminFeedback/'+AUTH.uid));}catch(e){}
+  let pref=false;try{pref=!!(await fbGet('/pushLog/adminFeedback/'+AUTH.uid));}catch(e){}
   const subsc=await pushCurrentSub().catch(()=>null);
-  if(subsc){sub.textContent='Avisos activats en aquest mòbil ✅';btn.textContent='Desactivar avisos en aquest mòbil';}
+  box.checked=pref&&!!subsc;
+  if(subsc){sub.textContent=pref?'Avisos activats en aquest mòbil ✅':'Aquest mòbil té els avisos activats; marca la casella per rebre el feedback.';btn.textContent='Desactivar avisos en aquest mòbil';}
+  else if(pref){sub.textContent='La preferència està desada, però aquest mòbil no té subscripció: no hi arribarà cap avís fins que activis els avisos aquí.';btn.textContent='Activar avisos en aquest mòbil';}
   else{sub.textContent=pushIsIOS()&&!pushStandalone()?'A l\u2019iPhone obre l\u2019app des de la icona de la pantalla d\u2019inici per activar-los.':'Activa els avisos en aquest mòbil perquè t\u2019arribin.';btn.textContent='Activar avisos en aquest mòbil';}
 }
 async function toggleAdminFeedbackPush(on){
   if(!isAdmin())return;
+  const box=document.getElementById('admin-feedback-push');
   try{
+    if(on){
+      let subsc=await pushCurrentSub().catch(()=>null);
+      if(!subsc)subsc=await pushSubscribe().catch(()=>null);
+      if(!subsc){if(box)box.checked=false;toast('⚠️ Sense subscripció en aquest mòbil no s\u2019ha activat cap avís.');renderAdminPushPref();return;}
+    }
     await fbDirectSet('/pushLog/adminFeedback/'+AUTH.uid,!!on);
-    if(on){const subsc=await pushCurrentSub().catch(()=>null);if(!subsc)await pushSubscribe();}
     toast(on?'🔔 T\u2019avisarem quan arribi feedback':'Avisos de feedback desactivats');
-  }catch(e){toast('❌ No s\u2019ha pogut desar. Revisa la connexió.');}
+  }catch(e){if(box)box.checked=false;toast('❌ No s\u2019ha pogut desar. Revisa la connexió.');}
   renderAdminPushPref();
 }
 

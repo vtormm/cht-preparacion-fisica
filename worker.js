@@ -86,7 +86,7 @@ export function hasPending(team, sessions, feedbacks, partits, todayStr) {
     if (!sameTeam(cat + '|' + eq, team)) continue;
     const dayMs = Date.parse(week + 'T00:00:00Z') + (+di) * 86400000;
     if (isNaN(dayMs) || dayMs > today || today - dayMs > 14 * 86400000) continue;
-    if (partits && partits[fk]) continue;
+    // Partido + sesión: la sesión sigue pendiente de valorar.
     const fb = feedbacks && feedbacks[fk];
     if (fb && fb.status) continue;
     return true;

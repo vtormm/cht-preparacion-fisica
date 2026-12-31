@@ -35,7 +35,7 @@ const fk=k=>Buffer.from(k,'utf8').toString('base64url');
 const sessions={[fk('Cadete|Cad. Masc Negre|1|2026-12-28')]:{tipo:'HIIT 1'}};
 assert.equal(hasPending('Cadete|Cad. Masc Negre',sessions,{}, {},'2026-12-30'),true);
 assert.equal(hasPending('Cadete|Cad. Masc Negre',sessions,{[fk('Cadete|Cad. Masc Negre|1|2026-12-28')]:{status:'ok'}},{},'2026-12-30'),false);
-assert.equal(hasPending('Cadete|Cad. Masc Negre',sessions,{},{[fk('Cadete|Cad. Masc Negre|1|2026-12-28')]:true},'2026-12-30'),false);
+assert.equal(hasPending('Cadete|Cad. Masc Negre',sessions,{},{[fk('Cadete|Cad. Masc Negre|1|2026-12-28')]:true},'2026-12-30'),true); // partido+sesión: sigue pendiente
 assert.equal(hasPending('Juvenil|Juv. Fem',sessions,{},{},'2026-12-30'),false);
 console.log('pendientes: OK');
 // Hora Madrid: 20:30 UTC invierno = 21:30; 19:30 UTC verano = 21:30
