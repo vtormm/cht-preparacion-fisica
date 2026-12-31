@@ -474,14 +474,22 @@ input[type=color]{width:46px!important;height:46px!important;flex:0 0 46px;paddi
 .spinner{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--brand);animation:spin .7s linear infinite}
 .user-actions{display:grid;grid-template-columns:1fr 1fr}
 .user-actions .auth-btn{min-width:0}
-/* 7 Biblioteca */
-.lib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
-.lib-card{display:flex;flex-direction:column;height:100%}
-.lib-meta{flex:1;color:inherit;font-weight:600;line-height:1.35}
-.lib-card .vis-btn{margin-top:10px}
-.lib-card .lib-edit-btn{margin-top:7px;width:100%;min-height:40px;padding:7px;font-size:12.5px;font-weight:800;border:1.5px solid currentColor;border-radius:6px;background:var(--surface);color:inherit;cursor:pointer}
-.lib-card.sel{box-shadow:0 0 0 2px currentColor}
-.lib-card.hidden-card{opacity:.82}
+/* 7 Biblioteca: llista compacta d'una columna, sense huecos */
+.lib-grid{display:flex;flex-direction:column;gap:8px}
+.lib-card{display:block;height:auto;padding:11px 12px;border-radius:12px;background:var(--tb,#eee);color:var(--tc,#333);border:1.5px solid color-mix(in srgb,var(--tc,#888) 35%,transparent);box-shadow:inset 4px 0 0 var(--tc,#888)}
+html[data-theme="dark"] .lib-card{background:color-mix(in srgb,var(--tc,#888) 22%,#171717);color:#fff}
+.lib-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px}
+.lib-type{margin:0;background:color-mix(in srgb,var(--tc,#888) 18%,transparent);color:inherit;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.lib-chip{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(127,127,127,.16);color:inherit}
+.lib-pdf{margin-left:auto;font-size:11px;font-weight:900}
+.lib-name{font-size:16px;font-weight:900;line-height:1.2;margin:0 0 3px;color:inherit}
+.lib-desc{font-size:13px;line-height:1.4;color:inherit;opacity:.88;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:7px}
+.lib-meta{flex:none;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:700;line-height:1.35;color:inherit;opacity:.92}
+.lib-actions{display:flex;gap:7px;margin-top:9px}
+.lib-card .vis-btn{margin:0;flex:1;min-height:44px}
+.lib-card .lib-edit-btn{margin:0;flex:1;min-height:44px;padding:7px;font-size:12.5px;font-weight:800;border:1.5px solid currentColor;border-radius:6px;background:var(--surface);color:inherit;cursor:pointer}
+.lib-card.sel{box-shadow:inset 4px 0 0 var(--tc,#888),0 0 0 2px var(--tc,#888)}
+.lib-card.hidden-card{opacity:.72}
 .vis-btn.visible{background:#DCFCE7;color:#166534;border-color:#15803D}
 .vis-btn.hidden-s{background:#FEE2E2;color:#991B1B;border-color:#B91C1C}
 .lib-detail{scroll-margin-top:calc(84px + env(safe-area-inset-top))}
@@ -926,7 +934,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
       </div>
           <div class="set-row"><div><b>Compte</b><small id="set-account">—</small></div><button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>
-        </div><div class="set-version">CHT Preparació Física · Versió 23</div>
+        </div><div class="set-version">CHT Preparació Física · Versió 24</div>
       </div>
     </div>
   </div>
@@ -2265,7 +2273,10 @@ function renderBiblioteca(t){
     const tc=T_COL[s.tipo]||'#888';const tb=T_BG[s.tipo]||'#eee';
     const visBtn=t==='v'?`<button class="vis-btn ${s.hidden?'hidden-s':'visible'}" onclick="event.stopPropagation();toggleBibVisibility('${esc(s.id)}')">${s.hidden?'🙈 Oculta':'👁️ Visible'}</button>`:'';
     const editBtn=t==='v'?`<button class="lib-edit-btn" onclick="event.stopPropagation();openBibModal('${esc(s.id)}')">✏️ Edita</button>`:'';
-    return `<div class="lib-card${sel===s.id?' sel':''}${s.hidden?' hidden-card':''}" style="background:${h(tb)};color:${h(tc)}" onclick="selLib('${esc(s.id)}','${t}')"><div class="lib-type" style="background:rgba(0,0,0,.1);color:${h(tc)}">${sel===s.id?'✓ ':''}${h(tipoLabel(s.tipo))}</div><div class="lib-name">${h(s.name)}</div><div class="lib-meta">${h(s.sub)} · ${h(s.carga)}</div>${visBtn}${editBtn}</div>`;
+    const mat=(s.mat||[]).length?(s.mat||[]).join(', '):'Sense material';
+    const dur=s.hiit?`${s.hiit.series}×${s.hiit.work}″/${s.hiit.rest}″`:(String(s.desc||'').match(/\d+(?:\s*[-–]\s*\d+)?\s*min(?:uts)?/i)||[])[0]||'';
+    const meta=[(s.ex||[]).length?`🏃 ${s.ex.length} exercicis`:'',dur?`⏱ ${dur}`:'',`📦 ${mat}`].filter(Boolean).map(x=>`<span>${h(x)}</span>`).join('');
+    return `<div class="lib-card${sel===s.id?' sel':''}${s.hidden?' hidden-card':''}" style="--tc:${h(tc)};--tb:${h(tb)}" onclick="selLib('${esc(s.id)}','${t}')"><div class="lib-top"><span class="lib-type">${sel===s.id?'✓ ':''}${h(tipoLabel(s.tipo))}</span>${s.sub?`<span class="lib-chip">${h(s.sub)}</span>`:''}${s.carga?`<span class="lib-chip">Càrrega ${h(s.carga)}</span>`:''}${pdfUrl(s.pdf)?'<span class="lib-pdf">📄 PDF</span>':''}</div><div class="lib-name">${h(s.name)}</div>${s.desc?`<div class="lib-desc">${h(s.desc)}</div>`:''}<div class="lib-meta">${meta}</div>${t==='v'?`<div class="lib-actions">${visBtn}${editBtn}</div>`:''}</div>`;
   }).join('');
   if(sel)renderLibDetail(sel,t);
 }
