@@ -27,5 +27,5 @@ has(/recuperació caminant entre un i altre/,'sprints recuperació caminant');
 hasnt(/Caminar 20-30/,'sprints sense 20-30');
 has(/nm==='gym divendres'\)\{e\.carga='Baixa-Mitjana'/,'Gym divendres càrrega tranquil·la');
 has(/millora forca i estabilitat de espatlla/,'espatlla força normalitzada');
-has(/Versió 27/,'versió local 27');
+has(/Versió 28/,'versió local 28');
 console.log('TODAS LAS PRUEBAS PULIDO OK');

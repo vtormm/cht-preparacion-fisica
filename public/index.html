@@ -970,7 +970,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
       </div>
           <div class="set-row"><div><b>Compte</b><small id="set-account">—</small></div><button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>
-        </div><div class="set-version">CHT Preparació Física · Versió 27</div>
+        </div><div class="set-version">CHT Preparació Física · Versió 28</div>
       </div>
   </div>
 </div>
@@ -2326,6 +2326,8 @@ function saveLibreToLibrary(titol,desc){if(BIBLIOTECA.some(x=>!x.deleted&&x.name
 
 function _normTxt(x){return String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function setLibFilter(t,kind,val){ST.libFilter[t][kind]=val;renderBiblioteca(t);}
+function hiitTotalMin(s){const h=s&&s.hiit;const n=(s&&s.ex||[]).length;if(!h||!n)return 0;const sec=h.series*(n*h.work+Math.max(0,n-1)*h.rest)+Math.max(0,h.series-1)*(h.sRest||0);return Math.round(sec/60);}
+function hiitDoseLabel(s){const h=s&&s.hiit;if(!h)return '';const tot=hiitTotalMin(s);return h.series+'×'+h.work+'″/'+h.rest+'″'+(tot?' · '+tot+' min':'');}
 function renderBiblioteca(t){
   const gid=t==='v'?'lib-grid-v':'lib-grid-e';const sel=t==='v'?ST.libSelV:ST.libSelE;const el=document.getElementById(gid);if(!el)return;
   // Entrenadors: només sessions visibles (hidden !== true)
@@ -2345,7 +2347,7 @@ function renderBiblioteca(t){
     const visBtn=t==='v'?`<button class="vis-btn ${s.hidden?'hidden-s':'visible'}" onclick="event.stopPropagation();toggleBibVisibility('${esc(s.id)}')">${s.hidden?'🙈 Oculta':'👁️ Visible'}</button>`:'';
     const editBtn=t==='v'?`<button class="lib-edit-btn" onclick="event.stopPropagation();openBibModal('${esc(s.id)}')">✏️ Edita</button>`:'';
     const mat=(s.mat||[]).length?(s.mat||[]).join(', '):'Sense material';
-    const dur=s.tipo==='HIIT'&&s.hiit?`${s.hiit.series}×${s.hiit.work}″/${s.hiit.rest}″`:(String(s.desc||'').match(/\d+(?:\s*[-–]\s*\d+)?\s*min(?:uts)?/i)||[])[0]||'';
+    const dur=s.tipo==='HIIT'&&s.hiit?hiitDoseLabel(s):(String(s.desc||'').match(/\d+(?:\s*[-–]\s*\d+)?\s*min(?:uts)?/i)||[])[0]||'';
     const meta=[(s.ex||[]).length?`🏃 ${s.ex.length} exercicis`:'',dur?`⏱ ${dur}`:'',`📦 ${mat}`].filter(Boolean).map(x=>`<span>${h(x)}</span>`).join('');
     return `<div class="lib-card${sel===s.id?' sel':''}${s.hidden?' hidden-card':''}" style="--tc:${h(tc)};--tb:${h(tb)}" tabindex="0" role="button" aria-pressed="${sel===s.id}" aria-label="${h(s.name)}, ${h(tipoLabel(s.tipo))}, càrrega ${h(s.carga||'')}" onclick="selLib('${esc(s.id)}','${t}')"><div class="lib-top"><span class="lib-type">${sel===s.id?'✓ ':''}${h(tipoLabel(s.tipo))}</span>${s.sub?`<span class="lib-chip">${h(s.sub)}</span>`:''}${s.carga?`<span class="lib-chip">Càrrega ${h(s.carga)}</span>`:''}${pdfUrl(s.pdf)?'<span class="lib-pdf">📄 PDF</span>':''}</div><div class="lib-name">${h(s.name)}</div>${s.desc?`<div class="lib-desc">${h(s.desc)}</div>${String(s.desc).length>150?`<button type="button" class="lib-desc-toggle" aria-expanded="false" onclick="event.stopPropagation();const d=this.previousElementSibling;const open=d.classList.toggle('expanded');this.textContent=open?'Mostra menys':'Llegeix tota la descripció';this.setAttribute('aria-expanded',open)">Llegeix tota la descripció</button>`:''}`:''}<div class="lib-meta">${meta}</div>${t==='v'?`<div class="lib-actions">${visBtn}${editBtn}</div>`:''}</div>`;
   }).join('');
@@ -2362,7 +2364,7 @@ function renderLibDetail(id,t){
   const actionBtns=(pdfBtn||presBtn)?`<div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">${pdfBtn}${presBtn}</div>`:'';
   const pdfPending=(t==='v'&&s.pdf&&!pdfUrl(s.pdf))?`<div class="pdf-pending">⚠️ PDF pendent: l'enllaç guardat sembla de relleno o no és vàlid, per això no es mostra als entrenadors. Posa l'enllaç real o esborra'l des d'«Edita».</div>`:'';
   const noContent=(!String(s.desc||'').trim()&&!(s.ex||[]).length)?`<div class="lib-empty">Encara no hi ha contingut en aquesta sessió${t==='v'?' — omple descripció i exercicis des d\'«Edita»':''}.</div>`:'';
-  el.innerHTML=`<div class="lib-detail"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="lib-type" style="background:${h(tb)};color:${h(tc)}">${h(tipoLabel(s.tipo))}</span><h3 style="flex:1;min-width:120px">${h(s.name)}</h3><span style="font-size:11px;color:var(--text2);font-weight:700">${h(s.carga)}</span><button class="expand-btn" onclick="closeLibDetail('${t}')">× Tanca</button></div>${actionBtns}${pdfPending}${noContent}${s.desc?`<p>${h(s.desc)}</p>`:''}<div class="sec-label">Material</div><div style="margin-bottom:12px">${(s.mat||[]).length?(s.mat||[]).map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join(''):'<span class="mat-tag">Sense material</span>'}</div>${(s.ex||[]).length?`<div class="sec-label">Exercicis (${s.ex.length})</div><div class="ex-grid">${s.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${safeUrl(e.gif)?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`:''}</div>`;
+  el.innerHTML=`<div class="lib-detail"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap"><span class="lib-type" style="background:${h(tb)};color:${h(tc)}">${h(tipoLabel(s.tipo))}</span><h3 style="flex:1;min-width:120px">${h(s.name)}</h3><span style="font-size:11px;color:var(--text2);font-weight:700">${h(s.carga)}</span><button class="expand-btn" onclick="closeLibDetail('${t}')">× Tanca</button></div>${actionBtns}${pdfPending}${noContent}${s.desc?`<p>${h(s.desc)}</p>`:''}${s.tipo==='HIIT'&&s.hiit?`<div class="sec-label">Dosi</div><div style="margin-bottom:12px"><span class="mat-tag">⏱ ${h(hiitDoseLabel(s))}</span></div>`:''}<div class="sec-label">Material</div><div style="margin-bottom:12px">${(s.mat||[]).length?(s.mat||[]).map(m=>`<span class="mat-tag">📦 ${h(m)}</span>`).join(''):'<span class="mat-tag">Sense material</span>'}</div>${(s.ex||[]).length?`<div class="sec-label">Exercicis (${s.ex.length})</div><div class="ex-grid">${s.ex.map(e=>`<div class="ex-item">${h(e.n)}${e.d?`<div class="ex-sub">${h(e.d)}</div>`:''}${safeUrl(e.gif)?`<img src="${safeUrl(e.gif)}" style="width:100%;margin-top:6px;border-radius:4px;max-height:120px;object-fit:contain;background:#000" onerror="this.style.display='none'">`:''}</div>`).join('')}</div>`:''}</div>`;
 }
 
 function renderPlanner(){
@@ -2655,7 +2657,7 @@ function openPres(catName,team,di,wo){
   const lib=bibVisibleByName(s.tipo);
   const exs=lib?(lib.ex||[]):[];
   if(!exs.length){toast('Sense exercicis per presentar');return;}
-  _startPres({tipo:s.tipo,nota:s.nota||'',carga:s.carga,libTipo:lib?lib.tipo:'',hiit:lib&&lib.tipo==='HIIT'?lib.hiit:null,ctx:{catName,team,di,wo}},exs);
+  _startPres({tipo:s.tipo,nota:s.nota||'',carga:s.carga,libTipo:lib?lib.tipo:'',hiit:lib&&lib.tipo==='HIIT'?lib.hiit:null,dose:lib&&lib.tipo==='HIIT'?hiitDoseLabel(lib):'',ctx:{catName,team,di,wo}},exs);
 }
 
 function openPresFromLib(libId){
@@ -2663,7 +2665,7 @@ function openPresFromLib(libId){
   if(ST.mode==='entrenador'&&lib.hidden){toast('Aquesta sessió no està disponible');return;}
   const exs=lib.ex||[];
   if(!exs.length){toast('Sense exercicis per presentar');return;}
-  _startPres({tipo:lib.name,nota:'',carga:lib.carga,libTipo:lib.tipo,hiit:lib.tipo==='HIIT'?(lib.hiit||null):null,ctx:null},exs);
+  _startPres({tipo:lib.name,nota:'',carga:lib.carga,libTipo:lib.tipo,hiit:lib.tipo==='HIIT'?(lib.hiit||null):null,dose:lib.tipo==='HIIT'?hiitDoseLabel(lib):'',ctx:null},exs);
 }
 
 function _startPres(session,exs){
@@ -2717,7 +2719,7 @@ function renderPresBody(){
       <div style="font-size:60px">🤾</div>
       <div style="font-size:28px;font-weight:900">${h(PRES.session.tipo)}</div>
       ${PRES.session.nota?`<div style="font-size:14px;opacity:.65;font-style:italic">📌 ${h(PRES.session.nota)}</div>`:''}
-      <div style="font-size:15px;opacity:.6">${total} exercici${total!==1?'s':''} · ${cIcon} ${h(PRES.session.carga||'')}</div>
+      <div style="font-size:15px;opacity:.6">${total} exercici${total!==1?'s':''}${PRES.session.dose?' · ⏱ '+h(PRES.session.dose):''} · ${cIcon} ${h(PRES.session.carga||'')}</div>
       <button style="margin-top:16px;padding:16px 40px;font-size:17px;font-weight:900;border:none;border-radius:12px;background:#DC2626;color:#fff;cursor:pointer;width:100%;max-width:280px" onclick="presBegin()">▶ Començar</button>
     </div>`;
     return;
@@ -2859,8 +2861,9 @@ function normalizeBibEntry(entry){
   if(nm==='forca cames')ensureEx([
     {n:'Esquats',d:'3×10'},{n:'Salts unilaterals',d:'3×10'},{n:'Rotació de cames amb pes',d:'3×10'},{n:'Good morning',d:'3×10'},{n:'Caigudes nòrdiques',d:'3×10'},{n:'Rotacions amb goma',d:'3×10'},{n:'Hip thrust',d:'3×10'},{n:'Planxa amb peu elevat (cama inferior)',d:'3×10'},{n:'Equilibri unilateral',d:'3×10'},{n:'Gambada llarga i curta amb discs',d:'3×10'},{n:'Planxa amb peu elevat (cama superior)',d:'3×10'},{n:'Planxa inestable',d:'3×10'}]);
   if(nm==='gym divendres'&&!e.mat.length)e.mat=['Barra olímpica','Discs','Caixa 40 cm','Gomes'];
+  if(nm==='gym divendres'&&!e.ex.length)e.ex=[{n:'Press banca explosiu',d:'4×4 · 70-80% 1RM'},{n:'Sentadella jump',d:'6×4'},{n:'Olímpic',d:'3-4×4'},{n:'Depth jumps',d:'6×4 · caixa 40 cm'},{n:'Rotadors / Face pull',d:'Com marca la guia'},{n:'Core',d:'Com marca la guia'}];
   if(nm==='espatlla del llancador'&&!e.mat.length)e.mat=['Gomes llargues','Paret lliure'];
-  if(nm==='hiit 1'){e.hiit={work:40,rest:20,series:3,sRest:60};if(!/28 min/.test(e.desc||''))e.desc=(e.desc||'Nou estacions sense material, 3 sèries de 40 segons treballant i 20 descansant, 1 minut entre sèries.')+' En total, uns 28 minuts de circuit, sense comptar l\'escalfament.';}
+  if(nm==='hiit 1'){e.hiit={work:40,rest:20,series:3,sRest:60};e.sub='Individual · Sense material';e.desc='Nou estacions sense material, 3 sèries de 40 segons treballant i 20 descansant, 1 minut entre sèries. En total, uns 28 minuts de circuit, sense comptar l\'escalfament. Escalfa 3 o 4 minuts abans. Si perds la postura, baixa el ritme, no passa res.';e.ex=e.ex.map(x=>({...x,d:'40″'}));}
   if(nm==='hiit 2'){e.hiit={work:60,rest:20,series:2,sRest:90,changeAt:30};e.desc='Per parelles al pavelló, 8 estacions. 2 sèries de 60 segons per estació, 30 segons cadascú i canvi al xiulet, amb 90 segons entre sèries. Contacte controlat sempre, que ens coneixem tots.';ensureEx([{n:'Planxa picar mà',d:'30″ cadascú'},{n:'Flexions tocar mà',d:'30″ cadascú'},{n:'Córrer amb llastre',d:'30″ cadascú'},{n:'Passada medicinal amb abdominals',d:'30″ cadascú'},{n:'Esquats agafats de les mans',d:'30″ cadascú'},{n:'Caigudes nòrdiques',d:'30″ cadascú'},{n:'Abdominals inferiors amb empenta del company',d:'30″ cadascú'},{n:'Mirall',d:'30″ cadascú'}]);}
   if(nm==='sprints repetits'){e.desc='Sprints curts amb recuperació caminant entre un i altre. Has de poder repetir cada sprint igual de ràpid; si ja no arribes, descanses més.';e.ex=e.ex.map(x=>/recuper/i.test(x.n)?{...x,d:'Caminant fins a poder repetir igual de ràpid; si no, descansa més'}:x);}
   if(nm==='gym divendres'){e.carga='Baixa-Mitjana';if(!/divendres ha de ser tranquil/i.test(e.desc||''))e.desc=((e.desc||'Sessió de gimnàs com marca la guia.')+' El divendres ha de ser tranquil: tècnica i velocitat sense destrossar; si hi ha partit el cap de setmana, baixa volum i càrrega.').trim();}
