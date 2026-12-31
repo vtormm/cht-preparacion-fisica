@@ -655,6 +655,24 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
 .carga-table{min-width:0}
 .carga-table th,.carga-table td{padding-left:2px!important;padding-right:2px!important}
 .session-detail:empty{display:none}
+
+/* Tanda post-auditoria 2026-12-31: nav entrenador, modales, scrollbars */
+.ent-tab-row{width:100%;max-width:100%}
+.ent-tab{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--surface);color:var(--text2)}
+.ent-tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media(min-width:760px){.ent-tab-row{max-width:720px}.ent-tab{flex:1 1 0}}
+.modal-overlay{overflow:hidden}
+.modal,.bib-modal,.copy-week-modal{box-sizing:border-box;width:min(640px,100vw);max-width:100vw;overflow-x:hidden;overflow-wrap:anywhere}
+.modal *, .bib-modal *, .copy-week-modal *{min-width:0;box-sizing:border-box}
+.bib-grid-2,.bm-hiit-grid,.carga-row,.modal-tabs,.modal-actions{max-width:100%}
+.bib-modal input,.bib-modal select,.bib-modal textarea,.modal input,.modal select,.modal textarea{max-width:100%}
+.ex-edit-row>div{max-width:100%}
+.cat-row,.ecar,.exp-tab-row,.pgrid,.eq-selector{scrollbar-width:none;-ms-overflow-style:none}
+.cat-row::-webkit-scrollbar,.ecar::-webkit-scrollbar,.exp-tab-row::-webkit-scrollbar,.pgrid::-webkit-scrollbar,.eq-selector::-webkit-scrollbar{display:none;width:0;height:0}
+.modal,.bib-modal,.copy-week-modal,.export-box{scrollbar-width:thin}
+.lib-desc.expanded{display:block;-webkit-line-clamp:unset;overflow:visible}
+.lib-desc-toggle{border:0;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:900;text-decoration:underline;cursor:pointer;padding:6px 0 8px;min-height:32px}
+.bnav-item{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -801,7 +819,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         <button class="exp-tab" id="etab-feedback" onclick="setExpTab('feedback')">✅ Feedback</button>
       </div>
       <div id="epanel-resum">
-        <label class="mlbl">Categoria</label><select id="exp-cat" onchange="renderExpEquipos();renderExport()"></select>
+        <label class="mlbl">Categoria</label><select id="exp-cat" onchange="setExpCat(this.value)"></select>
         <label class="mlbl">Equips</label><div class="eq-selector" id="exp-equipos" style="margin-bottom:14px"></div>
         <button onclick="renderExport()" style="width:100%;padding:13px;font-size:14px;border:none;border-radius:var(--radius-sm);background:var(--brand);color:#fff;cursor:pointer;font-weight:700;margin-bottom:12px">Generar resum</button>
         <div class="export-box" id="export-box">El resum apareixerà aquí…</div><div class="export-hint hidden" id="hint-export-box">Desplaça dins del quadre per veure-ho tot ↓</div>
@@ -949,7 +967,7 @@ html[data-theme="dark"] .cat-soft{background:color-mix(in srgb,var(--catc) 34%,#
         <span style="font-size:12px;color:var(--text3)">L'app s'obrirà directament aquí</span><button class="auth-btn alt compact-btn hidden" id="ent-logout-btn" onclick="authLogout()" style="margin-left:auto">Sortir</button>
       </div>
           <div class="set-row"><div><b>Compte</b><small id="set-account">—</small></div><button class="auth-btn alt compact-btn" onclick="authLogout()">Sortir</button></div>
-        </div><div class="set-version">CHT Preparació Física · Versió 25</div>
+        </div><div class="set-version">CHT Preparació Física · Versió 26</div>
       </div>
   </div>
 </div>
@@ -2131,7 +2149,8 @@ async function onDrop(e,catName,team,di,wo){
 
 function setExpTab(t){ST.expTab=t;['resum','partits','feedback'].forEach(x=>{document.getElementById('etab-'+x).className='exp-tab'+(x===t?' active':'');document.getElementById('epanel-'+x).classList.toggle('hidden',x!==t);});renderActiveExport();}
 function renderActiveExport(){updateLabels();if(ST.expTab==='resum'){renderExpCatSelect();renderExpEquipos();renderExport();}else if(ST.expTab==='partits')renderPartitsExport();else if(ST.expTab==='feedback')renderFeedbackExport();}
-function renderExpCatSelect(){const sel=document.getElementById('exp-cat');const cur=sel.value;sel.innerHTML=getCats().map(c=>`<option value="${h(c.name)}">${h(c.name)}</option>`).join('');if(cur&&getCats().find(c=>c.name===cur))sel.value=cur;}
+function renderExpCatSelect(){const sel=document.getElementById('exp-cat');sel.innerHTML=getCats().map(c=>`<option value="${h(c.name)}">${h(c.name)}</option>`).join('');const cur=currentCat();if(cur)sel.value=cur.name;}
+function setExpCat(name){const sel=document.getElementById('exp-cat');if(sel)sel.value=name;const i=getCats().findIndex(c=>c.name===name);if(i>=0){ST.catIdx=i;prefSet('cht_cat',name);initCatRow();renderPlanner();}renderExpEquipos();renderExport();}
 function renderExpEquipos(){const catName=document.getElementById('exp-cat').value;const cat=getCatByName(catName);if(!cat)return;if(!ST.expEquipos[catName])ST.expEquipos[catName]={};document.getElementById('exp-equipos').innerHTML=(cat.equips||[]).map(eq=>{const sel=ST.expEquipos[catName][eq.n]!==false;return `<button class="eq-btn${sel?' active':''}" aria-pressed="${sel}" data-name="${h(eq.n)}" onclick="toggleExpEq('${esc(catName)}','${esc(eq.n)}',this)">${sel?'✓ ':''}${h(eq.n)}</button>`;}).join('');}
 function toggleExpEq(cat,name,btn){if(!ST.expEquipos[cat])ST.expEquipos[cat]={};ST.expEquipos[cat][name]=ST.expEquipos[cat][name]===false?true:false;const sel=ST.expEquipos[cat][name]!==false;btn.className='eq-btn'+(sel?' active':'');btn.setAttribute('aria-pressed',sel);btn.textContent=(sel?'✓ ':'')+name;renderExport();}
 function renderExport(){
@@ -2187,7 +2206,7 @@ function openModal(catName,team,di,wo){
   document.getElementById('m-libre-desc').value=ex&&isLibre?(ex.desc||''):'';document.getElementById('m-libre-save-bib').checked=false;
   document.getElementById('m-nota').value=ex?(ex.nota||''):'';ST.carga=ex?ex.carga:null;
   ['baja','media','alta','max'].forEach(v=>document.getElementById('cb-'+v).className='cbtn'+(ST.carga===v?' sel-'+v:''));
-  document.getElementById('m-del').style.display=ex?'flex':'none';document.getElementById('modal-overlay').classList.remove('hidden');markModalClean('modal-overlay',()=>ST.modalTab+'|'+(ST.carga||''));
+  document.getElementById('m-del').style.display=ex?'flex':'none';document.getElementById('modal-overlay').classList.remove('hidden');markModalClean('modal-overlay',()=>String(ST.carga||''));
 }
 function closeModal(force){if(!confirmCloseModal('modal-overlay',force))return;document.getElementById('modal-overlay').classList.add('hidden');ST.modal=null;ST.carga=null;}
 function selC(v,btn){ST.carga=v;['baja','media','alta','max'].forEach(x=>document.getElementById('cb-'+x).className='cbtn');btn.className='cbtn sel-'+v;}
@@ -2202,9 +2221,9 @@ async function doDelSession(){const key=ST.modal.key;if(!confirm(gF(key)?'Aquest
 
 // ── Biblioteca ─────────────────────────────────────────────────────
 let BIBLIOTECA=[
-  {id:'hiit1',name:'HIIT 1',tipo:'HIIT',sub:'Individual',carga:'Alta-Màxima',mat:[],desc:'3 sèries de 40" treball / 20" descans.',hiit:{work:40,rest:20,series:3,sRest:60},ex:[{n:'Sentadella amb salt',d:''},{n:'Escalador',d:''},{n:'Soldadets',d:''},{n:'Planxa lateral',d:'40"'},{n:'Zancada amb salt',d:''},{n:'Flexions diamant',d:''},{n:'Elevació isquios',d:''}]},
+  {id:'hiit1',name:'HIIT 1',tipo:'HIIT',sub:'Individual · Sense material',carga:'Alta',mat:[],desc:'Nou estacions sense material, 3 sèries de 40 segons treballant i 20 descansant, 1 minut entre sèries. Escalfa 3 o 4 minuts abans. Si perds la postura, baixa el ritme, no passa res.',hiit:{work:40,rest:20,series:3,sRest:60},ex:[{n:'Esquats amb salt',d:'Mans a la cintura; aterra suau'},{n:'Escalador',d:'Tronc ferm'},{n:'Lumbars',d:'Moviment controlat'},{n:'Soldadets',d:'Ritme viu, tronc dret'},{n:'Planxa lateral dreta',d:'Cos en línia recta'},{n:'Planxa lateral esquerra',d:'Cos en línia recta'},{n:'Gambada amb salt',d:'Canviant de cama'},{n:'Flexions diamant',d:'Amb genolls si cal'},{n:'Elevació d\'isquios',d:'Puja el maluc prement glutis'}]},
   {id:'hiit2',name:'HIIT 2',tipo:'HIIT',sub:'Parelles',carga:'Alta-Màxima',mat:['Pilota medicinal','Cons'],desc:"Treball per parelles. 3 sèries de 40\"/20\".",hiit:{work:40,rest:20,series:3,sRest:60},ex:[{n:'Planxa picar mà',d:''},{n:'Flexions tocar mà',d:''},{n:'Passada medicinal',d:''},{n:'Squat agafats',d:''},{n:'Caigudes nòrdiques',d:''},{n:'Mirall COD',d:''}]},
-  {id:'fp',name:'Força cames',tipo:'Fuerza',sub:'Cames',carga:'Mitjana-Alta',mat:['Gomes llargues','Barra llarga','Discs x8','Fitball'],desc:'Circuit de força del tren inferior. 3x10.',ex:[{n:'Sentadelles',d:'3x10'},{n:'Hip thrust',d:'3x10'},{n:'Salts unilaterals',d:''},{n:'Caigudes nòrdiques',d:''}]},
+  {id:'fp',name:'Força cames',tipo:'Fuerza',sub:'Cames',carga:'Mitjana-Alta',mat:['Gomes llargues','Barra llarga','Discs x8','Fitball','Bosu','Pilota d\'handbol','Cinturó rus'],desc:'Dotze exercicis de cama, 3×10, amb el material de la guia. És un dia demandant, de dimarts o dijous. Si el dijous jugueu dissabte, baixa una mica la intensitat.',ex:[{n:'Esquats',d:'3×10'},{n:'Salts unilaterals',d:'3×10'},{n:'Rotació de cames amb pes',d:'3×10'},{n:'Good morning',d:'3×10'},{n:'Caigudes nòrdiques',d:'3×10'},{n:'Rotacions amb goma',d:'3×10'},{n:'Hip thrust',d:'3×10'},{n:'Planxa amb peu elevat (cama inferior)',d:'3×10'},{n:'Equilibri unilateral',d:'3×10'},{n:'Gambada llarga i curta amb discs',d:'3×10'},{n:'Planxa amb peu elevat (cama superior)',d:'3×10'},{n:'Planxa inestable',d:'3×10'}]},
   {id:'ft',name:'Força tors',tipo:'Fuerza',sub:'Tors',carga:'Mitjana-Alta',mat:['TRX','Gomes llargues','Barra llarga','Discs x5'],desc:'Circuit de força del tren superior i core. 3x10.',ex:[{n:'Landmine rotation',d:'3x10'},{n:'Tríceps TRX',d:'3x10'},{n:'Face pull goma',d:'3x10'},{n:'Flexions obertes',d:'3x10'}]},
   {id:'fn1',name:'Funcional 1',tipo:'Funcional',sub:'Sessió 1',carga:'Mitjana',mat:['TRX','Gomes','Barra','Pilota medicinal'],desc:'Entrenament funcional complet. 3x10.',ex:[{n:'Salts unilaterals',d:'3x10'},{n:'Isquio unilateral',d:'3x10'},{n:'Rem TRX',d:'3x10'},{n:'Abdominals',d:'3x10'}]},
   {id:'fn2',name:'Funcional 2',tipo:'Funcional',sub:'Sessió 2',carga:'Mitjana',mat:['TRX','Gomes','Barra','Pilota medicinal'],desc:'Focus en rotació i potència.',ex:[{n:'Landmine rotation',d:'3x10'},{n:'Pont gluti',d:'3x10'},{n:'Planxa inestable',d:''},{n:'Llançament medicinal',d:''}]},
@@ -2301,6 +2320,7 @@ function renderBiblioteca(t){
   if(tipoSel){const tipos=[...new Set(list.map(s=>s.tipo).filter(Boolean))].sort();const cur=ST.libFilter[t].tipo;
     tipoSel.innerHTML='<option value="">Tots els tipus</option>'+tipos.map(x=>`<option value="${h(x)}"${x===cur?' selected':''}>${h(tipoLabel(x))}</option>`).join('');
     if(cur&&!tipos.includes(cur))ST.libFilter[t].tipo='';}
+  const _ord=new Map(DEFAULT_BIB.map((x,i)=>[x.id,i]));list.sort((a,b)=>(_ord.get(a.id)??999)-(_ord.get(b.id)??999)||String(a.name).localeCompare(String(b.name),'ca'));
   const f=ST.libFilter[t];const q=_normTxt(f.q).trim();
   if(f.tipo)list=list.filter(s=>s.tipo===f.tipo);
   if(q)list=list.filter(s=>_normTxt([s.name,s.tipo,s.sub,s.desc,(s.mat||[]).join(' ')].join(' ')).includes(q));
@@ -2313,7 +2333,7 @@ function renderBiblioteca(t){
     const mat=(s.mat||[]).length?(s.mat||[]).join(', '):'Sense material';
     const dur=s.tipo==='HIIT'&&s.hiit?`${s.hiit.series}×${s.hiit.work}″/${s.hiit.rest}″`:(String(s.desc||'').match(/\d+(?:\s*[-–]\s*\d+)?\s*min(?:uts)?/i)||[])[0]||'';
     const meta=[(s.ex||[]).length?`🏃 ${s.ex.length} exercicis`:'',dur?`⏱ ${dur}`:'',`📦 ${mat}`].filter(Boolean).map(x=>`<span>${h(x)}</span>`).join('');
-    return `<div class="lib-card${sel===s.id?' sel':''}${s.hidden?' hidden-card':''}" style="--tc:${h(tc)};--tb:${h(tb)}" onclick="selLib('${esc(s.id)}','${t}')"><div class="lib-top"><span class="lib-type">${sel===s.id?'✓ ':''}${h(tipoLabel(s.tipo))}</span>${s.sub?`<span class="lib-chip">${h(s.sub)}</span>`:''}${s.carga?`<span class="lib-chip">Càrrega ${h(s.carga)}</span>`:''}${pdfUrl(s.pdf)?'<span class="lib-pdf">📄 PDF</span>':''}</div><div class="lib-name">${h(s.name)}</div>${s.desc?`<div class="lib-desc">${h(s.desc)}</div>`:''}<div class="lib-meta">${meta}</div>${t==='v'?`<div class="lib-actions">${visBtn}${editBtn}</div>`:''}</div>`;
+    return `<div class="lib-card${sel===s.id?' sel':''}${s.hidden?' hidden-card':''}" style="--tc:${h(tc)};--tb:${h(tb)}" onclick="selLib('${esc(s.id)}','${t}')"><div class="lib-top"><span class="lib-type">${sel===s.id?'✓ ':''}${h(tipoLabel(s.tipo))}</span>${s.sub?`<span class="lib-chip">${h(s.sub)}</span>`:''}${s.carga?`<span class="lib-chip">Càrrega ${h(s.carga)}</span>`:''}${pdfUrl(s.pdf)?'<span class="lib-pdf">📄 PDF</span>':''}</div><div class="lib-name">${h(s.name)}</div>${s.desc?`<div class="lib-desc">${h(s.desc)}</div>${String(s.desc).length>150?`<button type="button" class="lib-desc-toggle" aria-expanded="false" onclick="event.stopPropagation();const d=this.previousElementSibling;const open=d.classList.toggle('expanded');this.textContent=open?'Mostra menys':'Llegeix tota la descripció';this.setAttribute('aria-expanded',open)">Llegeix tota la descripció</button>`:''}`:''}<div class="lib-meta">${meta}</div>${t==='v'?`<div class="lib-actions">${visBtn}${editBtn}</div>`:''}</div>`;
   }).join('');
   if(sel)renderLibDetail(sel,t);
 }
@@ -2812,6 +2832,20 @@ function normalizeBibEntry(entry){
     if(/planxa lateral dreta/.test(n)){dreta++;if(dreta>1)x.n=String(x.n).replace(/dreta/i,'esquerra');}
     else if(/^\s*planxa lateral\s*$/.test(n)){generic++;if(generic===1)x.n='Planxa lateral dreta';else if(generic===2)x.n='Planxa lateral esquerra';}
   });
+  const nm=_normTxt(e.name);
+  const fixMat=m=>String(m||'').replace(/Gomesllargues/gi,'Gomes llargues').replace(/Paretlliure/gi,'Paret lliure').replace(/\s+/g,' ').trim();
+  e.mat=e.mat.map(fixMat).filter(Boolean);
+  const ensureEx=(canonical)=>{
+    const byNorm=new Map(e.ex.map(x=>[_normTxt(x.n),x]));
+    e.ex=canonical.map(c=>{const old=byNorm.get(_normTxt(c.n));return old?{...c,...old,n:c.n,d:old.d||c.d}:c;});
+  };
+  if(nm==='hiit 1')ensureEx([
+    {n:'Esquats amb salt',d:'Mans a la cintura; aterra suau'},{n:'Escalador',d:'Tronc ferm'},{n:'Lumbars',d:'Moviment controlat'},{n:'Soldadets',d:'Ritme viu, tronc dret'},{n:'Planxa lateral dreta',d:'Cos en línia recta'},{n:'Planxa lateral esquerra',d:'Cos en línia recta'},{n:'Gambada amb salt',d:'Canviant de cama'},{n:'Flexions diamant',d:'Amb genolls si cal'},{n:"Elevació d'isquios",d:'Puja el maluc prement glutis'}]);
+  if(nm==='forca cames')ensureEx([
+    {n:'Esquats',d:'3×10'},{n:'Salts unilaterals',d:'3×10'},{n:'Rotació de cames amb pes',d:'3×10'},{n:'Good morning',d:'3×10'},{n:'Caigudes nòrdiques',d:'3×10'},{n:'Rotacions amb goma',d:'3×10'},{n:'Hip thrust',d:'3×10'},{n:'Planxa amb peu elevat (cama inferior)',d:'3×10'},{n:'Equilibri unilateral',d:'3×10'},{n:'Gambada llarga i curta amb discs',d:'3×10'},{n:'Planxa amb peu elevat (cama superior)',d:'3×10'},{n:'Planxa inestable',d:'3×10'}]);
+  if(nm==='gym divendres'&&!e.mat.length)e.mat=['Barra olímpica','Discs','Caixa 40 cm','Gomes'];
+  if(nm==='espatlla del llancador'&&!e.mat.length)e.mat=['Gomes llargues','Paret lliure'];
+  if(nm==='intervals curts'&&!e.pdf)e.pdf='https://drive.google.com/file/d/17jsSTrbWh7xgC1M_5YI9PSk6a31-LBkO/view?usp=drivesdk';
   return e;
 }
 function isPlaceholderPdfUrl(u){
@@ -2957,7 +2991,7 @@ function applyOutbox(){
     const last=parts[parts.length-1];if(it.m==='DELETE')delete o[last];else o[last]=it.d;}
 }
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape')return;
+  if(e.key!=='Escape')return;e.preventDefault();
   const vis=id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden');};
   if(vis('pres-overlay')){closePres();return;}
   if(vis('auth-overlay')){closeAuth();return;}

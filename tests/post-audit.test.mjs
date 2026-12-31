@@ -1,0 +1,17 @@
+import assert from 'node:assert';
+import { readFileSync } from 'node:fs';
+const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
+const has=(re,label)=>{assert.match(html,re,label);console.log('OK',label)};
+has(/markModalClean\('modal-overlay',\(\)=>String\(ST\.carga\|\|''\)\)/,'cambiar pestaña Sessió lliure no marca cambios');
+has(/e\.preventDefault\(\);[\s\S]{0,500}closeModal\(\)/,'Escape cierra modal sesión');
+has(/\.ent-tab\.active\{background:var\(--brand\);color:#fff/,'nav entrenador activa legible');
+has(/\.modal,\.bib-modal,\.copy-week-modal\{box-sizing:border-box;width:min\(640px,100vw\)/,'modales sin desborde');
+has(/scrollbar-width:none/,'scrollbars horizontales ocultas');
+has(/Llegeix tota la descripció/,'descripción expandible');
+has(/function setExpCat/,'categoría Exportar sincronizada');
+has(/nm==='hiit 1'[\s\S]*?Lumbars/,'HIIT 1 canonical 9');
+has(/nm==='forca cames'[\s\S]*?Planxa inestable/,'Força cames canonical 12');
+has(/nm==='gym divendres'&&!e\.mat\.length/,'Gym material si vacío');
+has(/Gomesllargues/,'Espatlla espacios material');
+has(/nm==='intervals curts'&&!e\.pdf/,'Intervals curts PDF Carrera si falta');
+console.log('TODAS LAS PRUEBAS POST-AUDITORIA OK');
